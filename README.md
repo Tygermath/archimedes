@@ -1,6 +1,9 @@
 # 測量阿基米德 · Measuring Archimedes · Mesurer Archimède
 
-依「115-1 Curiosity Sparks G7-05」設計稿製作的互動課堂 app。單一 `index.html`,不需建置,直接開啟。
+依「115-1 Curiosity Sparks G7-05」設計稿製作的互動課堂 app。
+
+**線上版 / Live:** <https://tygermath.github.io/archimedes/>(英文 <https://tygermath.github.io/archimedes/?lang=en>、法文 <https://tygermath.github.io/archimedes/?lang=fr>)
+單一 `index.html`,不需建置,直接開啟。
 
 - **Act 1**:阿基米德走進空浴缸,加水淹過頭,喊出 Eureka!
 - **Act 2**:可調底面積與高的圓柱容器。工具箱有抓取物件(磁鐵)、皮尺(自動對齊邊緣)、計算機、三視圖(可旋轉的 3D 檢視器)、放大鏡、鑰匙、瓢子;舞台左上角切換待測物(立方體、長方體、阿基米德公仔,依任務逐步出現)。五個任務:皮尺量立方體、用水量立方體、換個方法量立方體、長方體、阿基米德。需要說明的題目要先上傳數學作文,再檢查答案。
