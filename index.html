@@ -649,7 +649,7 @@ s2.addEventListener('pointerdown',e=>{if(fall||e.target.closest('#tvTok,#valve,#
 s2.addEventListener('pointermove',e=>{if(S.tool!=='grab')return;place(e);if(D){move(pt(e));return}const over=!!e.target.closest('#tvTok');mag.classList.toggle('in',!over);mag.classList.toggle('res',!over&&!!hitK(pt(e)))});
 s2.addEventListener('pointerleave',()=>{if(!D)mag.classList.remove('in','res')});
 let fall=0;
-const end=e=>{if(!D)return;const z=inZone(D.x,D.y),k=D.k,o=OBJ[k],y0=D.y,lo=10+Math.sqrt(S.A/Math.PI)+6.5+o.w/2,x=z?10:Math.min(48-o.w/2-o.d*.22,Math.max(lo,D.x));D=null;gh.innerHTML='';document.body.classList.remove('grabbing');mag.classList.remove('hold');if(e.pointerType!=='mouse')mag.classList.remove('in','res');
+const end=e=>{if(!D)return;const z=inZone(D.x,D.y),k=D.k,o=OBJ[k],y0=D.y,r=Math.sqrt(S.A/Math.PI),m=s2.getScreenCTM(),b=s2.getBoundingClientRect(),L=(b.left-m.e)/m.a+o.w/2+.3,Rt=(b.right-m.e)/m.a-o.w/2-o.d*.22-.3,a=10-r-.4-o.w/2-o.d*.22,c=10+r+6.5+o.w/2;let x=Math.min(Rt,Math.max(L,D.x));if(z)x=10;else if(x>a&&x<c)x=a>=L&&x-a<c-x?a:c;D=null;gh.innerHTML='';document.body.classList.remove('grabbing');mag.classList.remove('hold');if(e.pointerType!=='mouse')mag.classList.remove('in','res');
 let t0=0;const land=()=>{fall=0;S.dragK=null;gh.innerHTML='';if(z){if(S.inC!==k)toggle(k);else renderStage()}else{o.x=x;if(S.inC===k)toggle(k);else renderStage()}};
 const step=t=>{if(!t0)t0=t;const s=(t-t0)/1000,y=Math.min(0,y0+60*s*s);gh.innerHTML=`<g transform="translate(${x} ${y})">${objSvg(k,0)}</g>`;if(y<0)fall=requestAnimationFrame(step);else land()};
 if(y0>=-.05)land();else fall=requestAnimationFrame(step)};
