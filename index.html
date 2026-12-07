@@ -128,6 +128,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .sym{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 .sym button{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
 textarea{width:100%;min-height:7em;resize:vertical;font-family:var(--hand);font-size:18px;line-height:1.6}
+textarea::placeholder{color:var(--muted);opacity:.45}
 .wall{display:grid;gap:8px;margin-top:10px}
 .essay{border-left:4px solid var(--gold);background:var(--panel);padding:8px 10px;border-radius:0 8px 8px 0;font-size:14px}
 .essay pre{margin:4px 0 0;font:17px/1.55 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -340,7 +341,7 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <section class="panel" id="pEd" hidden><h3>數學作文(上傳答案與詳解)</h3>
 <select id="edM" hidden aria-label="題目"><option value="m2">Mission 2 用水量立方體</option><option value="m3">Mission 3 換個方法</option><option value="m5">Mission 5 阿基米德</option><option value="a3">Act 3 新浴缸</option></select>
 <div class="sym" id="sym"></div>
-<textarea id="edT" rows="6" placeholder="例:立方體放進水裡前,水高 8 cm;放進去後,水高 10.16 cm。&#10;水位上升 10.16 − 8 = 2.16 cm&#10;體積 = 100 × 2.16 = 216 cm³"></textarea>
+<textarea id="edT" rows="6" placeholder="請在此填入你的計算與推理過程,所有算式會自動計算出答案。"></textarea>
 <div class="ans"><button class="btn gold" id="edUp">上傳</button><span id="edFb" class="fb"></span></div>
 <div class="wall" id="wall"></div></section>
 </div>
@@ -421,7 +422,7 @@ const I18N=new Map([
 ["關閉三視圖",["Close 3 views","Fermer les 3 vues"]],
 ["立體模型,拖曳旋轉",["3D model, drag to rotate","Modèle 3D, glisser pour tourner"]],
 ["題目",["Question","Question"]],
-["例:立方體放進水裡前,水高 8 cm;放進去後,水高 10.16 cm。\n水位上升 10.16 − 8 = 2.16 cm\n體積 = 100 × 2.16 = 216 cm³",["e.g. Before the cube goes in, the water is 8 cm high; after, it is 10.16 cm.\nRise = 10.16 − 8 = 2.16 cm\nVolume = 100 × 2.16 = 216 cm³","ex. : Avant le cube, l’eau est à 8 cm ; après, à 10.16 cm.\nHausse = 10.16 − 8 = 2.16 cm\nVolume = 100 × 2.16 = 216 cm³"]],
+["請在此填入你的計算與推理過程,所有算式會自動計算出答案。",["Write your calculations and reasoning here. Every expression is calculated for you automatically.","Écrivez ici vos calculs et votre raisonnement. Chaque expression est calculée automatiquement."]],
 ["立方體",["Cube","Cube"]],
 ["長方體",["Cuboid","Pavé droit"]],
 ["阿基米德公仔",["Archimedes figurine","Figurine d’Archimède"]],
