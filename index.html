@@ -29,6 +29,14 @@ h1{margin:0;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.05;lett
 .langs button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:8px;padding:6px 10px;min-height:36px;font:600 14px/1 inherit;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:var(--blue)}
 nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+.prog{display:flex;align-items:center;margin-left:auto;align-self:center;padding:4px 0}
+.prog i{width:16px;height:2px;background:rgba(255,255,255,.35)}
+.prog i.on{background:var(--gold)}
+.dot{position:relative;width:16px;height:16px;border-radius:50%;background:#9aa6b2;border:2px solid rgba(255,255,255,.6);cursor:default;flex:none}
+.dot.on{background:var(--gold);border-color:#fff;box-shadow:0 0 8px var(--gold)}
+.dot::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:-6px;white-space:nowrap;background:var(--ink);color:#fff;font:600 13px/1.3 inherit;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.dot:hover::after,.dot:focus-visible::after{opacity:1}
+
 nav button{flex:none;border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;font:700 16px/1 inherit;padding:13px 18px;min-height:44px;cursor:pointer;opacity:.8}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
 nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -218,11 +226,11 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 </head>
 <body>
 <header>
-<div class="top"><h1>測量阿基米德</h1><div class="langs" translate="no"><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button></div></div>
+<div class="top"><h1>測量阿基米德</h1><div class="langs" translate="no"><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button></div><div class="prog" id="prog" role="list" aria-label="學習進度"></div></div>
 <nav role="tablist">
-<button role="tab" data-act="act1" aria-selected="true">Act 1 故事</button>
-<button role="tab" data-act="act2" aria-selected="false">Act 2 測量</button>
-<button role="tab" data-act="act3" aria-selected="false">Act 3 換浴缸</button>
+<button role="tab" data-act="act1" aria-selected="true">故事</button>
+<button role="tab" data-act="act2" aria-selected="false">測量</button>
+<button role="tab" data-act="act3" aria-selected="false">換浴缸</button>
 <button role="tab" data-act="eureka" aria-selected="false">Eureka!</button>
 </nav>
 </header>
@@ -353,9 +361,10 @@ const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(['z
 const LI=LANG==='en'?0:LANG==='fr'?1:-1;
 const I18N=new Map([
 ["測量阿基米德",["Measuring Archimedes","Mesurer Archimède"]],
-["Act 1 故事",["Act 1 Story","Acte 1 Histoire"]],
-["Act 2 測量",["Act 2 Measure","Acte 2 Mesurer"]],
-["Act 3 換浴缸",["Act 3 New bathtub","Acte 3 Nouvelle baignoire"]],
+["故事",["Story","Histoire"]],
+["測量",["Measure","Mesurer"]],
+["換浴缸",["New bathtub","Nouvelle baignoire"]],
+["學習進度",["Progress","Progression"]],
 ["按「播放」看故事。",["Press “Play” to watch the story.","Appuyez sur « Lecture » pour voir l’histoire."]],
 ["播放",["Play","Lecture"]],
 ["再播一次",["Play again","Rejouer"]],
@@ -873,7 +882,9 @@ const up=()=>{d=null};hd.addEventListener('pointerup',up);hd.addEventListener('p
 $('#act2 .stage').appendChild($('#pThree'));
 const LZ={on:false};
 
-function renderMission(){
+function renderProg(){const L=[['story','Story'],...MS.map(m=>[m.id,m.t]),['eu','Eureka!']];$('#prog').innerHTML=L.map(([k,t],i)=>(i?`<i class="${S.done[k]?'on':''}"></i>`:'')+`<span class="dot${S.done[k]?' on':''}" role="listitem" tabindex="0" data-tip="${esc(tr(t))}" aria-label="${esc(tr(t))}"></span>`).join('')}
+function passStory(){if(!S.done.story){S.done.story=true;save();renderProg()}}
+function renderMission(){renderProg();
 const m=curMission();
 $('#mList').innerHTML=MS.map(x=>`<li class="${S.done[x.id]?'done':''}${x===m?' cur':''}">${esc(x.t)}</li>`).join('');
 if(!m){$('#mT').textContent='Act 2 完成!';$('#mX').innerHTML='阿基米德的體積 = <b>400 cm³</b>。帶著這個數字前往 Act 3。<br><button class="btn gold" data-go="act3" style="margin-top:8px">前往 Act 3 →</button>';$('#mRow').hidden=true;syncEdM();return}
@@ -969,7 +980,7 @@ if(!anim||reduce||n===1){iFrame(n,1);return}const t0=performance.now();const f=t
 $('#steps').innerHTML=[1,2,3,4].map(i=>`<button class="btn" data-s="${i}">Step ${i}</button>`).join('');
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)goStep(+b.dataset.s)});
 $('#sp').innerHTML=floor(-2,32)+vessel({cx:8,A:100,Hc:14,L:6,obj:'cube',label:'Base area 100 cm²'})+objSvg('cube',22)+`<text x="22" y="2.6" class="lab" text-anchor="middle">6 cm</text>`;
-$('#pChk').addEventListener('click',()=>{const a=parseFloat($('#p1').value),b=parseFloat($('#p2').value),fb=$('#pFb');const ok1=Math.abs(a-384)<.5,ok2=Math.abs(b-3.84)<.005;fb.className='fb '+(ok1&&ok2?'ok':'no');fb.textContent=ok1&&ok2?'兩題都對!Eureka!':`(1) ${ok1?'正確':'再想想:目標水位 6 cm,扣掉立方體'};(2) ${ok2?'正確':'再想想:水量不變,除以底面積'}`});
+$('#pChk').addEventListener('click',()=>{const a=parseFloat($('#p1').value),b=parseFloat($('#p2').value),fb=$('#pFb');const ok1=Math.abs(a-384)<.5,ok2=Math.abs(b-3.84)<.005;fb.className='fb '+(ok1&&ok2?'ok':'no');if(ok1&&ok2&&!S.done.eu){S.done.eu=true;save();renderProg()}fb.textContent=ok1&&ok2?'兩題都對!Eureka!':`(1) ${ok1?'正確':'再想想:目標水位 6 cm,扣掉立方體'};(2) ${ok2?'正確':'再想想:水量不變,除以底面積'}`});
 
 const s1=$('#s1');let a1Raf=0;
 const BG1=`<rect width="160" height="50" fill="var(--wall)"/><rect y="6" width="160" height="4" fill="url(#key)"/>${[6,144].map(x=>`<rect x="${x}" y="12" width="10" height="38" fill="var(--marble)" stroke="var(--marble2)" stroke-width=".4"/><rect x="${x-1.5}" y="10" width="13" height="3" fill="var(--marble2)"/>${[2.5,5,7.5].map(d=>`<line x1="${x+d}" y1="14" x2="${x+d}" y2="49" stroke="var(--marble2)" stroke-width=".3"/>`).join('')}`).join('')}<rect y="50" width="160" height="42" fill="var(--marble)"/><rect x="60" y="50" width="74" height="38" fill="var(--wall)" opacity=".7"/><path d="M60 62H68V88H60ZM68 75H76V88H68Z" fill="var(--marble2)"/>`;
@@ -983,7 +994,7 @@ else if(t<10.2){wy=88-33*(t-5.2)/5;fig=seat(88,88);open=true;cap='開始加水,�
 else if(t<11.8){wy=55;fig=seat(88,88);cap='水淹過了他的頭!';for(let i=0;i<5;i++){const y=74-((t*16+i*4.5)%18);ex+=`<circle cx="${87+i%3*1.6}" cy="${y}" r="${.7+i%2*.4}" fill="none" stroke="#fff" stroke-width=".4"/>`}}
 else{wy=55;fig=stand(88,88,0,true);cap='「Eureka!」(我發現了!)';ex=`<path d="M100 30L94 40L106 32Z" fill="#fff" stroke="var(--ink)" stroke-width=".5"/><ellipse cx="118" cy="22" rx="24" ry="11" fill="#fff" stroke="var(--ink)" stroke-width=".5"/><text x="118" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#b77d00">Eureka!</text>`}
 s1.innerHTML=BG1+fig+`<rect x="60" y="${wy}" width="74" height="${88-wy}" fill="var(--water)" fill-opacity=".45"/>${wy<88?`<line x1="60" y1="${wy}" x2="134" y2="${wy}" stroke="var(--water)" stroke-width=".5"/>`:''}`+(open?`<rect x="127.3" y="45" width="1.4" height="${wy-45}" class="stream"/>`:'')+FRONT1+ex;$('#cap1').textContent=cap}
-function play1(){cancelAnimationFrame(a1Raf);if(reduce){a1(99);return}const t0=performance.now();const f=t=>{const s=(t-t0)/1000;a1(s);if(s<12.5)a1Raf=requestAnimationFrame(f)};a1Raf=requestAnimationFrame(f)}
+function play1(){cancelAnimationFrame(a1Raf);if(reduce){a1(99);passStory();return}const t0=performance.now();const f=t=>{const s=(t-t0)/1000;a1(s);if(s<12.5)a1Raf=requestAnimationFrame(f);else passStory()};a1Raf=requestAnimationFrame(f)}
 $('#play1').addEventListener('click',()=>{$('#play1').textContent='再播一次';play1()});
 a1(0);$('#cap1').textContent='按「播放」看故事。';
 
@@ -992,7 +1003,7 @@ function show(act){if(!['act1','act2','act3','eureka'].includes(act))act='act1';
 $$('.act').forEach(s=>s.hidden=s.id!==act);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.act===act));
 if(host[act]){$(host[act]).appendChild($('#panels'));$('#pThree').hidden=act==='act3'||!TV.on;if(act==='act2'&&TV.on&&V3)V3.wake()}
 if(act==='act3'){renderA3();hgStart()}if(act==='eureka')goStep(iStep,false);syncEdM();renderTools();if(location.hash!=='#'+act)history.replaceState(null,'','#'+act)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go],nav button');if(b){show(b.dataset.go||b.dataset.act);if(b.dataset.go)scrollTo(0,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],nav button');if(b){if(b.dataset.go==='act2'&&b.closest('#act1'))passStory();show(b.dataset.go||b.dataset.act);if(b.dataset.go)scrollTo(0,0)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let rs=0;$('#reset').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='再按一次確認重設';setTimeout(()=>{rs=0;e.target.textContent='重設全部進度'},3000);return}try{localStorage.removeItem(KEY)}catch(_){}location.hash='';location.reload()});
 
