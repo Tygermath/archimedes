@@ -630,7 +630,7 @@ $$('.fctl input').forEach(i=>i.addEventListener('input',()=>{const w=i.parentNod
 $$('.fctl input').forEach(i=>i.addEventListener('change',()=>{if(+i.value===0)i.parentNode.hidden=true}));
 addEventListener('resize',posCtl);
 $('#dump').addEventListener('click',()=>{S.V=0;setV('tap',0);setV('dr',0);renderStage();msg('水倒光了。')});
-s2.addEventListener('click',e=>{if(e.target.closest('#lens,#tvTok,.tape'))return;if(e.target.closest('#valve'))ctlClick('tap');else if(e.target.closest('#drain'))ctlClick('dr')});
+s2.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('#lens,#tvTok,.tape'))return;if(e.target.closest('#valve'))ctlClick('tap');else if(e.target.closest('#drain'))ctlClick('dr')});
 {let D=null;const gh=$('#ghost'),mag=$('#mag'),stg=$('#act2 .stage');const pt=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse())};
 const inZone=(x,y)=>{const r=Math.sqrt(S.A/Math.PI);return Math.abs(x-10)<=r+1.5&&y>=-S.Hc-5&&y<=2.5};
 const hitK=p=>{const k=S.cur,o=OBJ[k],x=S.inC===k?10:o.x;return p.x>=x-o.w/2-.3&&p.x<=x+o.w/2+o.d*.22+.3&&p.y>=-o.h-o.d*.16-.3&&p.y<=.3?k:null};

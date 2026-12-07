@@ -14,6 +14,8 @@
 ## 維護
 - 在本資料夾 commit/push（`main`），GitHub Pages 會自動更新。
 - 改完先在瀏覽器實際打開確認，再推送。
+- 舞台 SVG（`#sc2`）在水流動時每一幀都由 `renderStage()` 用 `innerHTML` 重建，真人點擊（按下到放開約 0.1 秒）中途元素會被換掉，`click` 不會觸發。舞台上可點的東西（水龍頭、排水閥等）一律用 `pointerdown`，不要用 `click`。
+- 測試舞台互動不能只用 `dispatchEvent(click)` 或瞬間點擊（Claude 的瀏覽器面板 rAF 被降到每秒幾幀，測不出來）；要在 `#s2` 加 capture 的 `pointerdown` 掛鉤，按下時先重建 `#sc2`，再用真的滑鼠點擊驗證。
 - 三語 app：新增或修改任何顯示文字，中、英、法三種都要一起改。
 
 ## 待辦
