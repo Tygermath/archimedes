@@ -21,25 +21,24 @@
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--blue);color:#fff;padding:18px max(4vw,16px) 0}
+header{background:var(--blue);color:#fff;padding:18px max(4vw,16px) 16px;margin-bottom:16px}
 .top{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 .top p{margin:0;opacity:.85}
 .langs{margin-left:auto;display:flex;gap:4px}
 .langs button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:8px;padding:6px 10px;min-height:36px;font:600 14px/1 inherit;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:var(--blue)}
-nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
 .prog{display:flex;align-items:center;margin-left:auto;align-self:center;padding:4px 0}
 .prog i{width:16px;height:2px;background:rgba(255,255,255,.35)}
 .prog i.on{background:var(--gold)}
-.dot{position:relative;width:16px;height:16px;border-radius:50%;background:#9aa6b2;border:2px solid rgba(255,255,255,.6);cursor:default;flex:none}
+.dot{position:relative;width:16px;height:16px;border-radius:50%;background:#9aa6b2;border:2px solid rgba(255,255,255,.6);cursor:pointer;flex:none}
+.dot.cur{outline:3px solid #fff;outline-offset:3px}
+.dot:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .dot.on{background:var(--gold);border-color:#fff;box-shadow:0 0 8px var(--gold)}
 .dot::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:-6px;white-space:nowrap;background:var(--ink);color:#fff;font:600 13px/1.3 inherit;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
 .dot:hover::after,.dot:focus-visible::after{opacity:1}
 
-nav button{flex:none;border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;font:700 16px/1 inherit;padding:13px 18px;min-height:44px;cursor:pointer;opacity:.8}
-nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
-nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{padding:18px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -220,19 +219,13 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 .tape [data-part=lock]{cursor:pointer}
 @media(min-width:981px) and (min-height:700px){.kit{position:sticky;top:0;z-index:5}}
 @media(max-width:980px){.app,.story{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stage svg{height:clamp(260px,52vh,420px)}#s2{height:auto;aspect-ratio:50/38.5}nav button{padding:12px 12px}.bar{font-size:14px}}
+@media(max-width:600px){.stage svg{height:clamp(260px,52vh,420px)}#s2{height:auto;aspect-ratio:50/38.5}.bar{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.tool.new{animation:none}}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>測量阿基米德</h1><div class="langs" translate="no"><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button></div><div class="prog" id="prog" role="list" aria-label="學習進度"></div></div>
-<nav role="tablist">
-<button role="tab" data-act="act1" aria-selected="true">故事</button>
-<button role="tab" data-act="act2" aria-selected="false">測量</button>
-<button role="tab" data-act="act3" aria-selected="false">換浴缸</button>
-<button role="tab" data-act="eureka" aria-selected="false">Eureka!</button>
-</nav>
+<div class="top"><h1>測量阿基米德</h1><div class="langs" translate="no"><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button></div><nav class="prog" id="prog" aria-label="學習進度"></nav></div>
 </header>
 <main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -361,9 +354,6 @@ const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(['z
 const LI=LANG==='en'?0:LANG==='fr'?1:-1;
 const I18N=new Map([
 ["測量阿基米德",["Measuring Archimedes","Mesurer Archimède"]],
-["故事",["Story","Histoire"]],
-["測量",["Measure","Mesurer"]],
-["換浴缸",["New bathtub","Nouvelle baignoire"]],
 ["學習進度",["Progress","Progression"]],
 ["按「播放」看故事。",["Press “Play” to watch the story.","Appuyez sur « Lecture » pour voir l’histoire."]],
 ["播放",["Play","Lecture"]],
@@ -882,7 +872,8 @@ const up=()=>{d=null};hd.addEventListener('pointerup',up);hd.addEventListener('p
 $('#act2 .stage').appendChild($('#pThree'));
 const LZ={on:false};
 
-function renderProg(){const L=[['story','Story'],...MS.map(m=>[m.id,m.t]),['a3','Mission:換一個浴缸'],['eu','Eureka!']],ok=k=>k==='a3'?!!S.a3.q2:!!S.done[k];$('#prog').innerHTML=L.map(([k,t],i)=>(i?`<i class="${ok(k)?'on':''}"></i>`:'')+`<span class="dot${ok(k)?' on':''}" role="listitem" tabindex="0" data-tip="${esc(tr(t))}" aria-label="${esc(tr(t))}"></span>`).join('')}
+function renderProg(){const L=[['story','Story'],...MS.map(m=>[m.id,m.t]),['a3','Mission:換一個浴缸'],['eu','Eureka!']],ok=k=>k==='a3'?!!S.a3.q2:!!S.done[k],go=k=>k==='story'?'act1':k==='a3'?'act3':k==='eu'?'eureka':'act2',act=([...document.querySelectorAll('.act')].find(x=>!x.hidden)||{}).id,cur={act1:'story',act2:(curMission()||{id:'m5'}).id,act3:'a3',eureka:'eu'}[act];$('#prog').innerHTML=L.map(([k,t],i)=>(i?`<i class="${ok(k)?'on':''}"></i>`:'')+`<span class="dot${ok(k)?' on':''}${k===cur?' cur':''}" role="link" tabindex="0" data-go="${go(k)}"${k===cur?' aria-current="page"':''} data-tip="${esc(tr(t))}" aria-label="${esc(tr(t))}"></span>`).join('')}
+$('#prog').addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}});
 function passStory(){if(!S.done.story){S.done.story=true;save();renderProg()}}
 function renderMission(){renderProg();
 const m=curMission();
@@ -1000,10 +991,10 @@ a1(0);$('#cap1').textContent='按「播放」看故事。';
 
 const host={act2:'#panelHost2',act3:'#panelHost3'};
 function show(act){if(!['act1','act2','act3','eureka'].includes(act))act='act1';
-$$('.act').forEach(s=>s.hidden=s.id!==act);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.act===act));
+$$('.act').forEach(s=>s.hidden=s.id!==act);renderProg();
 if(host[act]){$(host[act]).appendChild($('#panels'));$('#pThree').hidden=act==='act3'||!TV.on;if(act==='act2'&&TV.on&&V3)V3.wake()}
 if(act==='act3'){renderA3();hgStart()}if(act==='eureka')goStep(iStep,false);syncEdM();renderTools();if(location.hash!=='#'+act)history.replaceState(null,'','#'+act)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go],nav button');if(b){if(b.dataset.go==='act2'&&b.closest('#act1'))passStory();show(b.dataset.go||b.dataset.act);if(b.dataset.go)scrollTo(0,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='act2'&&b.closest('#act1'))passStory();show(b.dataset.go);scrollTo(0,0)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let rs=0;$('#reset').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='再按一次確認重設';setTimeout(()=>{rs=0;e.target.textContent='重設全部進度'},3000);return}try{localStorage.removeItem(KEY)}catch(_){}location.hash='';location.reload()});
 
