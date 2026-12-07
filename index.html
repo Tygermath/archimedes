@@ -140,7 +140,7 @@ textarea::placeholder{color:var(--muted);opacity:.45}
 .clock{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
 .hints{margin:8px 0 0;padding-left:1.2em}
 .hints li{margin:6px 0;background:var(--goldbg);border-radius:8px;padding:6px 10px}
-.eureka{font:900 clamp(40px,7vw,72px)/1 "Noto Sans TC",sans-serif;color:var(--gold);letter-spacing:-.02em;margin:0}
+.hints li:not(.on){background:none;outline:1px dashed var(--line);color:var(--muted)}
 .story{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
 .story svg{display:block;width:100%;height:auto;background:var(--wall);border-radius:14px}
 .cap{font-size:20px;font-weight:700;min-height:2.4em;margin:12px 0}
@@ -277,11 +277,6 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <div class="app">
 <div>
 <div class="stage"><svg id="s3" viewBox="-1 -21 41 25" role="img" aria-label="原來的浴缸與新浴缸"><g class="sc"></g></svg>
-<p class="msg" id="msg3">左:原來的浴缸(底面積 100 cm²)。右:新浴缸(底面積 160 cm²)。兩個浴缸裡都坐著阿基米德,頭頂高 12 cm。</p></div>
-<div class="card" style="margin-top:14px" id="win3" hidden>
-<p class="eureka">Eureka!</p>
-<p>水量 = 160 × 12 − 400 = 1520 cm³。到「Eureka!」頁看看怎麼「想像」出這個算式。</p>
-<button class="btn gold" data-go="eureka">看 Imagination →</button>
 </div>
 </div>
 <aside>
@@ -291,15 +286,17 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <p><b>Q1.</b> 比起原來的浴缸(底面積 100 cm²),需要比較多的水還是比較少?</p>
 <div class="choice" id="q1"><button class="btn" data-v="more">比較多</button><button class="btn" data-v="less">比較少</button><button class="btn" data-v="same">一樣多</button></div>
 <p class="fb" id="q1Fb"></p>
-<p><b>Q2.</b> 所需的水量為何?先用數學作文寫下過程並上傳。</p>
-<div id="edHost3"></div>
-<div class="ans"><label for="q2">水量</label><input type="text" id="q2" inputmode="decimal" autocomplete="off"><span>cm³</span><button class="btn pri" id="q2Chk">檢查</button><button class="btn" id="q2Pour">倒倒看</button></div>
-<p class="fb" id="q2Fb"></p>
-</div>
-<div class="card">
+<p><b>Q2.</b> 所需的水量為何?</p>
 <div class="glass"><svg id="hg" viewBox="0 0 40 60" aria-hidden="true"></svg>
-<div><div class="clock" id="clock">2:00</div><p style="margin:2px 0;color:var(--muted)">沙漏每 2 分鐘給一個提示(離開 Act 3 時暫停)</p></div></div>
+<div><div class="clock" id="clock">5:00</div><p style="margin:2px 0;color:var(--muted)">計時 5 分鐘,每過 1 分鐘會給 1 個提示。</p></div></div>
 <ol class="hints" id="hints"></ol>
+<div class="ans"><label for="q2">(1) 答案:</label><input type="text" id="q2" inputmode="decimal" autocomplete="off"><span>cm³</span><button class="btn" id="q2Pour">倒倒看</button></div>
+<div class="ans"><span>(2) 說明你的理由或算式。</span><button class="btn" id="q2Ed" aria-pressed="false">數學文字編輯器</button></div>
+<div id="edHost3"></div>
+<div class="ans"><span>(3) 上傳答案與理由。</span><button class="btn gold" id="q2Chk">上傳</button></div>
+<p class="fb" id="q2Fb"></p>
+<p id="q2Next" hidden>可以修改答案或理由後重新上傳,或直接看詳解。 <button class="btn" id="q2SolB">看詳解</button></p>
+<p class="hand" id="q2Sol" hidden>目標:水要淹到阿基米德的頭頂,水位 12 cm。<br>如果浴缸裡全部都是水:160 × 12 = 1920 cm³。<br>阿基米德的體積是 400 cm³,這部分不用裝水。<br>所需的水量 = 1920 − 400 = 1520 cm³。</p>
 </div>
 <div id="panelHost3"></div>
 </aside>
@@ -368,9 +365,6 @@ const I18N=new Map([
 ["答案",["Answer","Réponse"]],
 ["檢查",["Check","Vérifier"]],
 ["觀測紀錄",["Observation log","Journal des mesures"]],
-["左:原來的浴缸(底面積 100 cm²)。右:新浴缸(底面積 160 cm²)。兩個浴缸裡都坐著阿基米德,頭頂高 12 cm。",["Left: the old bathtub (base area 100 cm²). Right: the new bathtub (base area 160 cm²). Archimedes sits in both; the top of his head is 12 cm high.","À gauche : l’ancienne baignoire (aire de base 100 cm²). À droite : la nouvelle (aire de base 160 cm²). Archimède est assis dans les deux ; le haut de sa tête est à 12 cm."]],
-["水量 = 160 × 12 − 400 = 1520 cm³。到「Eureka!」頁看看怎麼「想像」出這個算式。",["Water = 160 × 12 − 400 = 1520 cm³. Go to the “Eureka!” page to see how to imagine this calculation.","Eau = 160 × 12 − 400 = 1520 cm³. Allez à la page « Eureka! » pour voir comment imaginer ce calcul."]],
-["看 Imagination →",["See Imagination →","Voir Imagination →"]],
 ["Mission:換一個浴缸",["Mission: a new bathtub","Mission : une nouvelle baignoire"]],
 ["在 Act 2 中已知阿基米德的體積為",["In Act 2 we found that the volume of Archimedes is","Dans l’acte 2, on a trouvé que le volume d’Archimède est"]],
 ["。在新浴缸(底面積 160 cm²)中,要讓水剛好淹過阿基米德(頭頂高 12 cm)。",[". In the new bathtub (base area 160 cm²), the water must just cover Archimedes (top of head 12 cm).",". Dans la nouvelle baignoire (aire de base 160 cm²), l’eau doit juste recouvrir Archimède (haut de la tête à 12 cm)."]],
@@ -378,10 +372,22 @@ const I18N=new Map([
 ["比較多",["More","Plus"]],
 ["比較少",["Less","Moins"]],
 ["一樣多",["The same","Autant"]],
-["所需的水量為何?先用數學作文寫下過程並上傳。",["How much water is needed? First write your working in the math writing box and upload it.","Quelle quantité d’eau faut-il ? Écrivez d’abord votre démarche dans la rédaction mathématique et envoyez-la."]],
-["水量",["Water","Eau"]],
 ["倒倒看",["Pour it","Verser"]],
-["沙漏每 2 分鐘給一個提示(離開 Act 3 時暫停)",["The hourglass gives a hint every 2 minutes (paused when you leave Act 3)","Le sablier donne un indice toutes les 2 minutes (en pause hors de l’acte 3)"]],
+["所需的水量為何?",["How much water is needed?","Quelle quantité d’eau faut-il ?"]],
+["計時 5 分鐘,每過 1 分鐘會給 1 個提示。",["5-minute timer: one hint appears every minute.","Minuteur de 5 minutes : un indice apparaît chaque minute."]],
+["時間到",["Time’s up","Temps écoulé"]],
+["(1) 答案:",["(1) Answer:","(1) Réponse :"]],
+["(2) 說明你的理由或算式。",["(2) Explain your reasoning or calculation.","(2) Expliquez votre raisonnement ou votre calcul."]],
+["數學文字編輯器",["Math text editor","Éditeur de texte mathématique"]],
+["(3) 上傳答案與理由。",["(3) Upload your answer and reasoning.","(3) Envoyez votre réponse et votre raisonnement."]],
+["請在 (1) 填入答案。",["Enter your answer in (1).","Saisissez votre réponse en (1)."]],
+["請在 (2) 按「數學文字編輯器」寫下你的理由或算式。",["In (2), press “Math text editor” and write your reasoning or calculation.","En (2), appuyez sur « Éditeur de texte mathématique » et écrivez votre raisonnement ou votre calcul."]],
+["可以修改答案或理由後重新上傳,或直接看詳解。",["You can fix your answer or reasoning and upload again, or see the solution.","Vous pouvez corriger votre réponse ou votre raisonnement et renvoyer, ou voir la solution."]],
+["目標:水要淹到阿基米德的頭頂,水位 12 cm。",["Goal: the water must cover Archimedes’ head, a level of 12 cm.","Objectif : l’eau doit recouvrir la tête d’Archimède, un niveau de 12 cm."]],
+["如果浴缸裡全部都是水:160 × 12 = 1920 cm³。",["If the tub were all water: 160 × 12 = 1920 cm³.","Si la baignoire n’était que de l’eau : 160 × 12 = 1920 cm³."]],
+["阿基米德的體積是 400 cm³,這部分不用裝水。",["Archimedes’ volume is 400 cm³; that part needs no water.","Le volume d’Archimède est de 400 cm³ ; cette partie n’a pas besoin d’eau."]],
+["所需的水量 = 1920 − 400 = 1520 cm³。",["Water needed = 1920 − 400 = 1520 cm³.","Eau nécessaire = 1920 − 400 = 1520 cm³."]],
+["阿基米德頭頂的高度為 12 cm",["The top of Archimedes’ head is 12 cm high","Le haut de la tête d’Archimède est à 12 cm"]],
 ["目標",["Goal","But"]],
 ["= 現況 + 所需的變化",["= Now + Change needed","= Situation actuelle + Changement nécessaire"]],
 ["回到原題",["Back to the problem","Retour au problème"]],
@@ -490,14 +496,12 @@ const I18N=new Map([
 ["正確!1520 cm³。",["Correct! 1520 cm³.","Correct ! 1520 cm³."]],
 ["1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。",["1920 is the amount if the tub were all water; subtract the volume of Archimedes.","1920 est la quantité si la baignoire n’était que de l’eau ; retirez le volume d’Archimède."]],
 ["800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。",["800 is the water for the old bathtub. The new one has a base area of 160 cm².","800 est l’eau de l’ancienne baignoire. La nouvelle a une aire de base de 160 cm²."]],
-["再試一次,可以看看沙漏給的提示。",["Try again. Look at the hourglass hints.","Réessayez. Regardez les indices du sablier."]],
 ["水太多,溢出浴缸了!",["Too much water: the bathtub overflowed!","Trop d’eau : la baignoire déborde !"]],
 ["先輸入你算出的水量。",["First enter the amount of water you calculated.","Entrez d’abord la quantité d’eau calculée."]],
 ["需要的水位高度為何?",["What water level is needed?","Quel niveau d’eau faut-il ?"]],
 ["如果全部都是水,水量有多少?",["If it were all water, how much water would that be?","Si tout était de l’eau, quelle quantité d’eau cela ferait-il ?"]],
 ["如果阿基米德變成液體,但不改變體積,阿基米德的形狀變成容器的形狀,此時的高度為何?",["If Archimedes turned into a liquid with the same volume, taking the shape of the container, how high would he be?","Si Archimède devenait liquide sans changer de volume, en prenant la forme du récipient, quelle serait sa hauteur ?"]],
 ["浴缸中原本有阿基米德,把水加到淹過阿基米德的頭,高度 H。想像阿基米德溶化為水,高度為 h,水位變化從 h 升高為 H。",["Archimedes is in the tub; add water up to just over his head, height H. Imagine he melts into a liquid of height h. The water fills the change from h up to H.","Archimède est dans la baignoire ; on ajoute de l’eau jusqu’au-dessus de sa tête, hauteur H. Imaginez qu’il fond en un liquide de hauteur h. L’eau comble le passage de h à H."]],
-["提示都出現了",["All hints shown","Tous les indices sont affichés"]],
 ["阿基米德坐在浴缸中(底面積 160 cm²),浴缸還沒有水。",["Archimedes sits in the bathtub (base area 160 cm²). There is no water yet.","Archimède est assis dans la baignoire (aire de base 160 cm²). Il n’y a pas encore d’eau."]],
 ["把水加到剛好淹過阿基米德的頭,水位 H = 12 cm。",["Add water until it just covers his head: water level H = 12 cm.","Ajoutez de l’eau jusqu’à recouvrir juste sa tête : niveau H = 12 cm."]],
 ["想像阿基米德融化成液體,沉到浴缸底。體積不變:400 ÷ 160 = 2.5 cm,總高度還是 12 cm。",["Imagine Archimedes melts into a liquid and sinks to the bottom. Same volume: 400 ÷ 160 = 2.5 cm, and the total height is still 12 cm.","Imaginez qu’Archimède fond et coule au fond. Même volume : 400 ÷ 160 = 2.5 cm, et la hauteur totale reste 12 cm."]],
@@ -526,6 +530,8 @@ const PAT=[
 [/^還沒淹過頭,水位只有 ([\d.]+) cm。$/,m=>[`Not over his head yet: the level is only ${m[1]} cm.`,`Pas encore au-dessus de sa tête : le niveau n’est que de ${m[1]} cm.`]],
 [/^水太多,水位 ([\d.]+) cm。$/,m=>[`Too much water: level ${m[1]} cm.`,`Trop d’eau : niveau ${m[1]} cm.`]],
 [/^提示 (\d+)$/,m=>[`Hint ${m[1]}`,`Indice ${m[1]}`]],
+[/^剩 (\d+) 分鐘時出現$/,m=>[`Shown with ${m[1]} min left`,`Affiché à ${m[1]} min de la fin`]],
+[/^不正確。(.*)$/,m=>{const r=m[1]?' '+tr(m[1]):'';return[`Not correct.${r}`,`Incorrect.${r}`]}],
 [/^\(1\) (.+?);\(2\) (.+)$/,m=>{const a=tr(m[1]),b=tr(m[2]);return[`(1) ${a}; (2) ${b}`,`(1) ${a} ; (2) ${b}`]}],
 [/^(立方體|長方體|阿基米德公仔)高 ([\d.]+) cm$/,m=>{const n=tr(m[1]);return[`${n} height ${m[2]} cm`,`${n} : hauteur ${m[2]} cm`]}],
 [/^高 ([\d.]+) cm$/,m=>[`Height ${m[1]} cm`,`Hauteur ${m[1]} cm`]],
@@ -890,12 +896,14 @@ function essayIssue(id){return S.essays.some(x=>x.m===id)?'':'請先在上面的
 $('#edT').addEventListener('input',e=>{if(e.inputType==='insertText'&&(e.data==='='||e.data==='＝'))autoEq(e.target)});
 try{$('#edT').value=localStorage.getItem(KEY+'-draft')||''}catch(e){}
 $('#edT').addEventListener('input',e=>{try{localStorage.setItem(KEY+'-draft',e.target.value)}catch(_){}});
+const stamp=()=>{const d=new Date();return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 $('#edUp').addEventListener('click',()=>{const t=$('#edT').value.trim();if(t.length<8){$('#edFb').className='fb no';$('#edFb').textContent='寫完整一點再上傳。';return}
-const d=new Date();S.essays.unshift({m:$('#edM').value,t,at:`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`});$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}$('#edFb').className='fb ok';$('#edFb').textContent='已上傳到下方作文牆(存在這台裝置)。';save();renderWall()});
+S.essays.unshift({m:$('#edM').value,t,at:stamp()});$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}$('#edFb').className='fb ok';$('#edFb').textContent='已上傳到下方作文牆(存在這台裝置)。';save();renderWall()});
 const MN={m2:'Mission 2',m3:'Mission 3',m5:'Mission 5',a3:'Act 3'};
 function renderWall(){const cm=$('#edM').value;$('#wall').innerHTML=S.essays.map((e,i)=>e.m!==cm?'':`<div class="essay"><button class="x" data-i="${i}" aria-label="刪除">刪除</button><b>${MN[e.m]||esc(e.m)}</b> · ${esc(e.at)}<pre translate="no">${esc(e.t)}</pre></div>`).join('')}
 $('#wall').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){S.essays.splice(+b.dataset.i,1);save();renderWall()}});
-function syncEdM(){const ed=$('#pEd');if(!$('#act3').hidden){$('#edHost3').appendChild(ed);ed.hidden=false;$('#edM').value='a3'}else{const m=curMission();$('#edHost2').appendChild(ed);ed.hidden=!(m&&m.essay);if(m&&m.essay)$('#edM').value=m.id}renderWall()}
+let ed3=false;
+function syncEdM(){const ed=$('#pEd'),a3=!$('#act3').hidden;$('#edUp').parentNode.hidden=a3;if(a3){$('#edHost3').appendChild(ed);ed.hidden=!ed3;$('#edM').value='a3'}else{const m=curMission();$('#edHost2').appendChild(ed);ed.hidden=!(m&&m.essay);if(m&&m.essay)$('#edM').value=m.id}renderWall()}
 
 const KEYS=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C','⌫','(',')'];
 $('#calc').insertAdjacentHTML('beforeend',KEYS.map(k=>`<button type="button">${k}</button>`).join(''));
@@ -906,28 +914,33 @@ $('#cD').addEventListener('keydown',e=>{if(e.key==='Enter')calcEval()});
 const s3=$('#s3').querySelector('.sc');let a3L=0;
 function renderA3(){
 const v=S.done.m5?'400 cm³':'___(先完成 Act 2 的 Mission 5)';$('#aVol').textContent=v;
-let s=floor(-40,80)+vessel({cx:9,A:100,Hc:16,L:0,obj:'arch',label:'原來 100 cm²'})+vessel({cx:28,A:160,Hc:16,L:a3L,obj:'arch',label:'新浴缸 160 cm²'});
+let s=floor(-40,80)+vessel({cx:9,A:100,Hc:16,L:0,obj:'arch',ticks:false,label:'原來 100 cm²'})+vessel({cx:28,A:160,Hc:16,L:a3L,obj:'arch',ticks:false,label:'新浴缸 160 cm²'});
 s+=`<line x1="19.5" y1="-12" x2="37" y2="-12" stroke="var(--gold)" stroke-width=".12" stroke-dasharray=".5 .3"/><text x="37.3" y="-11.6" class="tl" style="fill:var(--ink)">12</text>`;
-s3.innerHTML=s;$('#win3').hidden=!S.a3.q2}
+s+=`<line x1="3.4" y1="-18.9" x2="5.6" y2="-18.9" stroke="var(--gold)" stroke-width=".12" stroke-dasharray=".5 .3"/><text x="6" y="-18.45" class="lab">阿基米德頭頂的高度為 12 cm</text>`;
+s3.innerHTML=s}
 $('#q1').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const fb=$('#q1Fb');$$('#q1 .btn').forEach(x=>x.classList.toggle('on',x===b));
 if(b.dataset.v==='more'){fb.className='fb ok';fb.textContent='對!新浴缸比較寬,同樣淹到 12 cm,要裝更多水(阿基米德占掉的體積一樣)。';S.a3.q1=1;save()}else{fb.className='fb no';fb.textContent='想想看:兩個浴缸都要淹到 12 cm,哪一個比較寬?'}});
-$('#q2Chk').addEventListener('click',()=>{const v=parseFloat($('#q2').value),fb=$('#q2Fb');fb.className='fb no';
-if(isNaN(v)){fb.textContent='請輸入數字。';return}
-{const er=essayIssue('a3');if(er){fb.textContent=er;return}}
-if(Math.abs(v-1520)<=1){fb.className='fb ok';fb.textContent='正確!1520 cm³。';S.a3.q2=1;save();renderA3();pour(1520)}
-else fb.textContent=v===1920?'1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。':v===800?'800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。':'再試一次,可以看看沙漏給的提示。'});
+function toggleEd3(){ed3=!ed3;$('#q2Ed').classList.toggle('on',ed3);$('#q2Ed').setAttribute('aria-pressed',ed3);syncEdM();if(ed3)$('#edT').focus()}
+$('#q2Ed').addEventListener('click',toggleEd3);
+$('#q2SolB').addEventListener('click',()=>{$('#q2Sol').hidden=false});
+$('#q2Chk').addEventListener('click',()=>{const v=parseFloat($('#q2').value),t=$('#edT').value.trim(),fb=$('#q2Fb');fb.className='fb no';$('#q2Next').hidden=true;
+if(isNaN(v)){fb.textContent='請在 (1) 填入答案。';return}
+if(t.length<8){fb.textContent='請在 (2) 按「數學文字編輯器」寫下你的理由或算式。';if(!ed3)toggleEd3();return}
+S.essays.unshift({m:'a3',t:`(1) ${v} cm³\n(2) ${t}`,at:stamp()});save();renderWall();
+if(Math.abs(v-1520)<=1){fb.className='fb ok';fb.textContent='正確!1520 cm³。';$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}S.a3.q2=1;save();renderA3();pour(1520)}
+else{fb.textContent='不正確。'+(v===1920?'1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。':v===800?'800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。':'');$('#q2Next').hidden=false}});
 let pr=0;function pour(V){const tgt=levelOf(V,160,OBJ.arch),fb=$('#q2Fb');cancelAnimationFrame(pr);const t0=performance.now(),dur=reduce?1:2200;
 const step=t=>{const p=Math.min(1,(t-t0)/dur);a3L=Math.min(16,tgt*p);renderA3();if(p<1)pr=requestAnimationFrame(step);else if(!S.a3.q2||V!==1520){fb.className='fb '+(Math.abs(tgt-12)<.03?'ok':'no');fb.textContent=tgt>16?'水太多,溢出浴缸了!':Math.abs(tgt-12)<.03?`剛好淹到頭頂!(水位 ${f2(tgt)} cm)`:tgt<12?`還沒淹過頭,水位只有 ${f2(tgt)} cm。`:`水太多,水位 ${f2(tgt)} cm。`}};pr=requestAnimationFrame(step)}
 $('#q2Pour').addEventListener('click',()=>{const v=parseFloat($('#q2').value);if(isNaN(v)||v<0){$('#q2Fb').className='fb no';$('#q2Fb').textContent='先輸入你算出的水量。';return}pour(v)});
 
 const HINTS=['需要的水位高度為何?','如果全部都是水,水量有多少?','如果阿基米德變成液體,但不改變體積,阿基米德的形狀變成容器的形狀,此時的高度為何?','浴缸中原本有阿基米德,把水加到淹過阿基米德的頭,高度 H。想像阿基米德溶化為水,高度為 h,水位變化從 h 升高為 H。'];
-let hgEl=0,hgLast=0,hgN=0,hgTimer=0;const DUR=120;
+let hgEl=0,hgLast=0,hgN=0,hgTimer=0;const DUR=300;
 function hgDraw(p){$('#hg').innerHTML=`<path d="M6 3H34M6 57H34" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M9 4C9 20 18 24 18 30C18 36 9 40 9 56H31C31 40 22 36 22 30C22 24 31 20 31 4Z" fill="color-mix(in srgb,var(--water) 10%,transparent)" stroke="var(--glass)" stroke-width="1.2"/>${p<1?`<path d="M${9+8*p} ${4+22*p}H${31-8*p}L20 29Z" fill="var(--gold)"/>`:''}<path d="M${20-11*p} 56Q20 ${56-22*p} ${20+11*p} 56Z" fill="var(--gold)"/>${p>0&&p<1?'<line x1="20" y1="29" x2="20" y2="55" stroke="var(--gold)" stroke-width="1"/>':''}`}
-function hgStart(){if(hgTimer||hgN>=HINTS.length)return;hgLast=Date.now();hgTimer=setInterval(hgTick,500);hgTick()}
-function hgTick(){const now=Date.now(),dt=Math.min(1,(now-hgLast)/1000);hgLast=now;if($('#act3').hidden||document.hidden)return;hgEl+=dt;const el=hgEl,left=Math.max(0,Math.ceil(DUR-el));$('#clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;hgDraw(Math.min(1,el/DUR));if(left<=0)nextHint()}
-function nextHint(){if(hgN>=HINTS.length)return;hgN++;$('#hints').innerHTML=HINTS.slice(0,hgN).map((h,i)=>`<li><b>提示 ${i+1}</b> ${esc(h)}</li>`).join('');
-hgEl=0;if(hgN>=HINTS.length){clearInterval(hgTimer);hgTimer=0;$('#clock').textContent='提示都出現了';hgDraw(1)}}
-hgDraw(0);
+function hgStart(){if(hgTimer||hgEl>=DUR)return;hgLast=Date.now();hgTimer=setInterval(hgTick,500);hgTick()}
+function hgTick(){const now=Date.now(),dt=Math.min(1,(now-hgLast)/1000);hgLast=now;if($('#act3').hidden||document.hidden)return;hgEl=Math.min(DUR,hgEl+dt);const left=Math.ceil(DUR-hgEl);$('#clock').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'時間到';hgDraw(hgEl/DUR);
+const n=Math.min(HINTS.length,Math.floor(hgEl/60));if(n>hgN){hgN=n;renderHints()}if(!left){clearInterval(hgTimer);hgTimer=0}}
+function renderHints(){$('#hints').innerHTML=HINTS.map((h,i)=>i<hgN?`<li class="on"><b>提示 ${i+1}</b> ${esc(h)}</li>`:`<li><b>提示 ${i+1}</b> 剩 ${HINTS.length-i} 分鐘時出現</li>`).join('')}
+hgDraw(0);renderHints();
 
 const s4=$('#s4'),sc4=s4.querySelector('.sc'),s4h=$('#s4h');let iStep=1,iRaf=0;
 const CAPS=['阿基米德坐在浴缸中(底面積 160 cm²),浴缸還沒有水。','把水加到剛好淹過阿基米德的頭,水位 H = 12 cm。','想像阿基米德融化成液體,沉到浴缸底。體積不變:400 ÷ 160 = 2.5 cm,總高度還是 12 cm。','畫成一張圖:固態阿基米德的頭頂高 H,融化成液體後的頂高 h,上面都是水。水量 = (固態頭頂 − 液態頭頂) × 底面積 = (H − h) × 底面積。'];
