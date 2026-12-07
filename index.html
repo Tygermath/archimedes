@@ -99,7 +99,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 #lens3 canvas,.stage #lens3 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:none;cursor:inherit}
 #lens3::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#d22;opacity:.8;transform:rotate(var(--ang,0deg))}
 .v3h{position:absolute;left:8px;bottom:6px;font-size:13px;color:var(--muted);background:var(--panel);padding:2px 10px;border-radius:99px;pointer-events:none}
-.vbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 2px}
+.vbtn{display:grid;grid-template-columns:repeat(2,140px);gap:6px;margin:8px 0 2px}
 .vbtn [data-view=iso]{border:2px dashed var(--muted)}
 .vbtn [data-view=reset]{grid-column:1}
 .vbtn .btn{min-height:40px;padding:6px 12px}
@@ -335,7 +335,7 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 
 <div id="panels">
 <section class="panel" id="pCalc" hidden><h3>計算機</h3><div class="calc" id="calc"><input type="text" id="cD" aria-label="計算機顯示" inputmode="decimal" autocomplete="off"></div></section>
-<section class="pop" id="pThree" hidden><div class="pophd" id="popHd"><h3>三視圖</h3><div class="chips"></div><button class="btn pbtn" id="popTape" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="2"/><path d="M18 13h4v4h-4"/></svg>皮尺</button><button class="btn pbtn" id="popLens" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>放大鏡</button><button class="btn pbtn" id="popM" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>視窗最大化</span></button><button class="popx" id="popX" aria-label="關閉三視圖">×</button></div><div id="v3ui"><div class="v3" id="tv3"><canvas id="cv3" aria-label="立體模型,拖曳旋轉"></canvas><svg class="ov" id="sv3" viewBox="-10 -6 20 12"><g class="tape" id="tp3"></g></svg><div id="lens3" hidden aria-hidden="true"><canvas></canvas><svg><use href="#tp3"/></svg></div><span class="v3h">拖曳旋轉 · 滾輪縮放</span></div><div class="vbtn" id="vbtn"><button class="btn" data-view="top">俯視圖</button><button class="btn on" data-view="iso">鳥瞰圖</button><button class="btn" data-view="front">正視圖</button><button class="btn" data-view="right">右視圖</button><button class="btn" data-view="reset">回到初始位置</button></div><div class="crow"><label class="chk" for="vAuto"><input type="checkbox" id="vAuto"> 自動旋轉</label><label class="chk" for="vLab"><input type="checkbox" id="vLab"> 顯示尺寸</label></div></div><div class="tv" id="tv"></div></section>
+<section class="pop" id="pThree" hidden><div class="pophd" id="popHd"><h3>三視圖</h3><div class="chips"></div><button class="btn pbtn" id="popTape" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="2"/><path d="M18 13h4v4h-4"/></svg>皮尺</button><button class="btn pbtn" id="popLens" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>放大鏡</button><button class="btn pbtn" id="popM" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>視窗最大化</span></button><button class="popx" id="popX" aria-label="關閉三視圖">×</button></div><div id="v3ui"><div class="v3" id="tv3"><canvas id="cv3" aria-label="立體模型,拖曳旋轉"></canvas><svg class="ov" id="sv3" viewBox="-10 -6 20 12"><g class="tape" id="tp3"></g></svg><div id="lens3" hidden aria-hidden="true"><canvas></canvas><svg><use href="#tp3"/></svg></div><span class="v3h">拖曳旋轉 · 滾輪縮放</span></div><div class="vbtn" id="vbtn"><button class="btn" data-view="top">俯視圖</button><button class="btn on" data-view="iso">鳥瞰圖</button><button class="btn" data-view="front">正視圖</button><button class="btn" data-view="right">右視圖</button><button class="btn" data-view="reset">回到初始位置</button></div><div class="crow"><label class="chk" for="vAuto"><input type="checkbox" id="vAuto"> 自動旋轉</label><label class="chk" for="vLab"><input type="checkbox" id="vLab"> 顯示尺寸</label><label class="chk" for="vHide"><input type="checkbox" id="vHide"> 隱藏放入水中的物體</label></div></div><div class="tv" id="tv"></div></section>
 <section class="panel" id="pEd" hidden><h3>數學作文(上傳答案與詳解)</h3>
 <select id="edM" hidden aria-label="題目"><option value="m2">Mission 2 用水量立方體</option><option value="m3">Mission 3 換個方法</option><option value="m5">Mission 5 阿基米德</option><option value="a3">Act 3 新浴缸</option></select>
 <div class="sym" id="sym"></div>
@@ -403,6 +403,7 @@ const I18N=new Map([
 ["回到初始位置",["Reset view","Vue initiale"]],
 ["自動旋轉",["Auto-rotate","Rotation auto"]],
 ["顯示尺寸",["Show sizes","Afficher les dimensions"]],
+["隱藏放入水中的物體",["Hide the object in the water","Masquer l’objet dans l’eau"]],
 ["數學作文(上傳答案與詳解)",["Math writing (upload your answer and working)","Rédaction mathématique (envoyez réponse et démarche)"]],
 ["Mission 2 用水量立方體",["Mission 2 Measure the cube with water","Mission 2 Mesurer le cube avec l’eau"]],
 ["Mission 3 換個方法",["Mission 3 Another way","Mission 3 Une autre méthode"]],
@@ -521,6 +522,7 @@ const PAT=[
 [/^水太多,水位 ([\d.]+) cm。$/,m=>[`Too much water: level ${m[1]} cm.`,`Trop d’eau : niveau ${m[1]} cm.`]],
 [/^提示 (\d+)$/,m=>[`Hint ${m[1]}`,`Indice ${m[1]}`]],
 [/^\(1\) (.+?);\(2\) (.+)$/,m=>{const a=tr(m[1]),b=tr(m[2]);return[`(1) ${a}; (2) ${b}`,`(1) ${a} ; (2) ${b}`]}],
+[/^(立方體|長方體|阿基米德公仔)高 ([\d.]+) cm$/,m=>{const n=tr(m[1]);return[`${n} height ${m[2]} cm`,`${n} : hauteur ${m[2]} cm`]}],
 [/^高 ([\d.]+) cm$/,m=>[`Height ${m[1]} cm`,`Hauteur ${m[1]} cm`]],
 [/^水位 ([\d.]+) cm$/,m=>[`Level ${m[1]} cm`,`Niveau ${m[1]} cm`]]
 ];
@@ -737,12 +739,12 @@ glass=new T.Group();const side=new T.Mesh(new T.CylinderGeometry(r,r,H,72,1,true
 const bot=new T.Mesh(new T.CircleGeometry(r,72),new T.MeshPhongMaterial({color:0x9fc3dd,transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}));bot.rotation.x=-Math.PI/2;bot.position.y=.01;
 glass.add(side,bot,ring(r,0),ring(r,H));content.add(glass);
 if(S.inC){objG=makeObj(S.inC);content.add(objG)}
-labG.add(at(label(`高 ${H} cm`),r+2.4,H*.85,0),at(label(`底面積 ${S.A} cm²`),0,-1.6,r));}
+labG.add(at(label(`底面積 ${S.A} cm²`),0,-1.6,r));if(S.inC){const o=OBJ[S.inC];labG.add(at(label(`${o.name}高 ${o.h} cm`),r+3.6,o.h,0))}}
 else{const o=OBJ[t];H=o.h;W=Math.max(o.w,o.d);base=Math.max(H,W)*1.7+3;objG=makeObj(t);content.add(objG);
 if(t==='arch')labG.add(at(label('高 12 cm'),5.6,6,0));else labG.add(at(label(`${o.w} cm`),0,-1,o.d/2+.4),at(label(`${o.h} cm`),o.w/2+1.8,o.h/2,o.d/2),at(label(`${o.d} cm`),o.w/2+1.4,-.8,0))}
 const tb=new T.Mesh(new T.CircleGeometry(W*.75+4,64),new T.MeshPhongMaterial({color:0xc9b28f,transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}));tb.rotation.x=-Math.PI/2;tb.position.y=-.03;content.add(tb);
 content.add(labG);content.position.y=-H/2;dist=base;applyOpts()}
-function applyOpts(){if(labG)labG.visible=$('#vLab').checked}
+function applyOpts(){if(labG)labG.visible=$('#vLab').checked;if(objG&&glass)objG.visible=!$('#vHide').checked;wake()}
 function sync(){const t=TV.t,k=t?t+(t==='vessel'?`${S.A},${S.Hc},${S.inC}`:''):'';
 if(k!==key){key=k;lastL=-1;if(t)build(t);else if(content){rig.remove(content);free(content);content=null}}
 if(t==='vessel'){const L=lvl();if(Math.abs(L-lastL)>1e-4){lastL=L;if(water){content.remove(water);free(water)}water=waterMesh(Math.sqrt(S.A/Math.PI),L,S.inC);content.add(water);
@@ -764,7 +766,7 @@ if(ptrs.size===1){const k=.01;rot(dx*k,dy*k);vx=dx*k;vy=dy*k}else{const[a,b]=[..
 const up=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)drag=false;pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(base*.45,Math.min(base*2.2,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
 $('#vbtn').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
-$('#vLab').addEventListener('change',applyOpts);$('#vAuto').addEventListener('change',wake);
+$('#vLab').addEventListener('change',applyOpts);$('#vHide').addEventListener('change',applyOpts);$('#vAuto').addEventListener('change',wake);
 function edges(){if(!content)return[];scene.updateMatrixWorld();const a=cw/ch||1.6,E=[],v=new T.Vector3();
 const P=(x,y,z,m)=>{v.set(x,y,z).applyMatrix4(m).project(cam);return[v.x*dist*a/2,-v.y*dist/2]};
 const segs=(o,step)=>{const ps=o.geometry.attributes.position,m=o.matrixWorld;for(let i=0;i+1<ps.count;i+=step){const p1=P(ps.getX(i),ps.getY(i),ps.getZ(i),m),p2=P(ps.getX(i+1),ps.getY(i+1),ps.getZ(i+1),m);E.push([...p1,...p2])}};
