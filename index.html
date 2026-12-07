@@ -60,6 +60,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .ans input{width:7.5em}
 .fb{min-height:24px;font-weight:700}
 .fb.ok{color:var(--ok)}
+#mDone::before{content:"✓ "}
 .fb.no{color:var(--bad)}
 .mlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .mlist li::before{content:"○ ";color:var(--line)}
@@ -254,6 +255,7 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 </div>
 <aside>
 <div class="card" id="mission">
+<p class="fb ok" id="mDone" hidden></p>
 <h2 id="mT"></h2>
 <p id="mX"></p>
 <div id="edHost2"></div>
@@ -516,7 +518,7 @@ const PAT=[
 [/^底面積 ([\d.]+) cm²$/,m=>[`Base area ${m[1]} cm²`,`Aire de base ${m[1]} cm²`]],
 [/^(放入|拿出)(.+?):水位 ([\d.]+) → ([\d.]+) cm(\(容器內沒有水\))?$/,m=>{const n=tr(m[2]);return[`${m[1]==='放入'?'Put in':'Took out'} ${n}: level ${m[3]} → ${m[4]} cm${m[5]?' (no water in the container)':''}`,`${m[1]==='放入'?'Mis':'Retiré'} : ${n}, niveau ${m[3]} → ${m[4]} cm${m[5]?' (pas d’eau dans le récipient)':''}`]}],
 [/^待測物換成(.+)。$/,m=>{const n=tr(m[1]);return[`Object changed to ${n}.`,`Objet : ${n}.`]}],
-[/^正確!([\d.]+) cm³。(?: 解鎖:(.+)!)?$/,m=>{const u=m[2]?m[2].split('、').map(tr).join(', '):'';return[`Correct! ${m[1]} cm³.${u?' Unlocked: '+u+'!':''}`,`Correct ! ${m[1]} cm³.${u?' Débloqué : '+u+' !':''}`]}],
+[/^(?:(Mission \d+):)?正確!([\d.]+) cm³。(?: 解鎖:(.+)!)?$/,m=>{const u=m[3]?m[3].split('、').map(tr).join(', '):'';return[`${m[1]?m[1]+': ':''}Correct! ${m[2]} cm³.${u?' Unlocked: '+u+'!':''}`,`${m[1]?m[1]+' : ':''}Correct ! ${m[2]} cm³.${u?' Débloqué : '+u+' !':''}`]}],
 [/^這是水位的變化\(cm\)。別忘了乘上底面積 ([\d.]+) cm²。$/,m=>[`That is the change in water level (cm). Don’t forget to multiply by the base area ${m[1]} cm².`,`C’est la variation du niveau (cm). N’oubliez pas de multiplier par l’aire de base ${m[1]} cm².`]],
 [/^再試一次。(.+)$/,m=>{const r=tr(m[1]);return[`Try again. ${r}`,`Réessayez. ${r}`]}],
 [/^剛好淹到頭頂!\(水位 ([\d.]+) cm\)$/,m=>[`Just covers his head! (level ${m[1]} cm)`,`Recouvre juste sa tête ! (niveau ${m[1]} cm)`]],
@@ -841,12 +843,12 @@ const m=curMission();
 $('#mList').innerHTML=MS.map(x=>`<li class="${S.done[x.id]?'done':''}${x===m?' cur':''}">${esc(x.t)}</li>`).join('');
 if(!m){$('#mT').textContent='Act 2 完成!';$('#mX').innerHTML='阿基米德的體積 = <b>400 cm³</b>。帶著這個數字前往 Act 3。<br><button class="btn gold" data-go="act3" style="margin-top:8px">前往 Act 3 →</button>';$('#mRow').hidden=true;syncEdM();return}
 $('#mRow').hidden=false;$('#mT').textContent=m.t;$('#mX').textContent=m.x;syncEdM()}
-$('#mChk').addEventListener('click',()=>{const m=curMission();if(!m)return;const v=parseFloat($('#mAns').value),fb=$('#mFb');fb.className='fb no';
+$('#mChk').addEventListener('click',()=>{const m=curMission();if(!m)return;const v=parseFloat($('#mAns').value),fb=$('#mFb');fb.className='fb no';$('#mDone').hidden=true;
 if(isNaN(v)){fb.textContent='請輸入數字。';return}
 if(m.essay){const er=essayIssue(m.id);if(er){fb.textContent=er;return}}
-if(Math.abs(v-m.ans)<=(m.tol||.5)){S.done[m.id]=true;fb.className='fb ok';fb.textContent=`正確!${m.ans} cm³。`;$('#mAns').value='';
+if(Math.abs(v-m.ans)<=(m.tol||.5)){S.done[m.id]=true;const dn=$('#mDone');dn.hidden=false;let t=`${m.t.split(':')[0]}:正確!${m.ans} cm³。`;fb.textContent='';$('#mAns').value='';
 for(const k of UNLOCK[m.id]||[]){if(!S.unlocked.includes(k))S.unlocked.push(k);S.newT.push(k)}
-if(UNLOCK[m.id])fb.textContent+=' 解鎖:'+UNLOCK[m.id].map(k=>({editor:'數學作文編輯器',box:'長方體',arch:'阿基米德公仔'})[k]).join('、')+'!';
+if(UNLOCK[m.id])t+=' 解鎖:'+UNLOCK[m.id].map(k=>({editor:'數學作文編輯器',box:'長方體',arch:'阿基米德公仔'})[k]).join('、')+'!';dn.textContent=t;
 save();renderMission();renderTools();renderProps();renderStage();renderA3();return}
 const A=S.A;fb.textContent=Math.abs(v*A-m.ans)<=(m.tol||1)?`這是水位的變化(cm)。別忘了乘上底面積 ${A} cm²。`:m.id==='m1'&&(v===6||v===36)?'這是邊長或面積。體積 = 長 × 寬 × 高。':'再試一次。'+(m.id==='m4'?'長方體的深度要從側視圖或俯視圖量。':'')}
 );
