@@ -100,7 +100,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 #lens3{position:absolute;width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #5b4a2e;box-shadow:0 6px 18px rgba(0,0,0,.3);background:var(--bg);cursor:grab;touch-action:none;z-index:3}
 #lens3 canvas,.stage #lens3 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:none;cursor:inherit}
 #lens3::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#d22;opacity:.8;transform:rotate(var(--ang,0deg))}
-.v3h{position:absolute;left:8px;bottom:6px;font-size:13px;color:var(--muted);background:var(--panel);padding:2px 10px;border-radius:99px;pointer-events:none}
+.v3h{position:absolute;left:8px;top:6px;font-size:13px;color:var(--muted);background:var(--panel);padding:2px 10px;border-radius:99px;pointer-events:none}
 .vbtn{display:grid;grid-template-columns:repeat(2,140px);gap:6px;margin:8px 0 2px}
 .vbtn [data-view=iso]{border:2px dashed var(--muted)}
 .vbtn [data-view=reset]{grid-column:1}
@@ -733,35 +733,55 @@ const hd=new T.Mesh(new T.SphereGeometry(1.6,32,20),new T.MeshPhongMaterial({col
 const hr=new T.Mesh(new T.SphereGeometry(1.66,32,12,0,Math.PI*2,0,1.25),new T.MeshPhongMaterial({color:0x9aa1a8}));hr.position.y=10.4;hr.rotation.z=.6;
 const bd=box(1.1,1.3,1.5,0x9aa1a8,9.4,1.05),bn=box(.4,6.6,6.06,0xd99a00,6.4);bn.rotation.z=-.7;
 const lf=new T.Mesh(new T.TorusGeometry(1.5,.14,8,24,Math.PI*1.3),new T.MeshPhongMaterial({color:0x4c8a3a}));lf.position.y=10.9;lf.rotation.x=Math.PI/2;lf.rotation.z=1.4;
-const ft=box(1.4,.8,1.6,skin,.4,4.2),hn=box(1.2,1,1.4,skin,4.6,3.2);g.add(hd,hr,bd,bn,lf,ft,hn)}
+const ft=box(1.4,.8,1.6,skin,.4,4.2),hn=box(1.2,1,1.4,skin,4.6,3.2),dot=new T.Mesh(new T.SphereGeometry(.3,16,12),new T.MeshBasicMaterial({color:0xe0262b,depthFunc:T.AlwaysDepth}));dot.position.y=12;dot.renderOrder=20;g.add(hd,hr,bd,bn,lf,ft,hn,dot)}
 return g}
 function label(txt){txt=tr(txt);const c=document.createElement('canvas'),g=c.getContext('2d'),fs=44,F=`700 ${fs}px "Noto Sans TC","Microsoft JhengHei",sans-serif`;g.font=F;const w=Math.ceil(g.measureText(txt).width)+28;c.width=w;c.height=fs+22;g.font=F;g.fillStyle='rgba(255,255,255,.9)';g.fillRect(0,0,w,c.height);g.strokeStyle='#d99a00';g.lineWidth=4;g.strokeRect(2,2,w-4,c.height-4);g.fillStyle='#10233a';g.textBaseline='middle';g.fillText(txt,14,c.height/2+2);
 const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));const hh=base*.05;sp.scale.set(hh*w/c.height,hh,1);sp.renderOrder=10;return sp}
 const at=(o,x,y,z)=>{o.position.set(x,y,z);return o};
 function free(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material&&n.material!==edgeM&&n.material!==waterM&&n.material!==redM&&n.material!==dashM&&n.material!==greyM){if(n.material.map)n.material.map.dispose();n.material.dispose()}})}
 function ring(r,y){const pts=[];for(let i=0;i<=72;i++){const a=i/72*Math.PI*2;pts.push(new T.Vector3(r*Math.cos(a),y,r*Math.sin(a)))}return new T.Line(new T.BufferGeometry().setFromPoints(pts),edgeM)}
-function waterMesh(r,L,k){const g=new T.Group();let b=0;
-const seg=(h0,h1,f)=>{if(h1<=h0+1e-4)return;const sh=new T.Shape();sh.absarc(0,0,r*.992,0,Math.PI*2,false);
-if(f){const hp=new T.Path();if(f[1]==='r'){const w=f[2]/2,d=f[3]/2;hp.moveTo(-w,-d);hp.lineTo(-w,d);hp.lineTo(w,d);hp.lineTo(w,-d);hp.lineTo(-w,-d)}else hp.absarc(0,0,f[2],0,Math.PI*2,true);sh.holes.push(hp)}
-const geo=new T.ExtrudeGeometry(sh,{depth:h1-h0,bevelEnabled:false,curveSegments:56});geo.rotateX(-Math.PI/2);geo.translate(0,h0,0);g.add(new T.Mesh(geo,waterM))};
-if(k)for(const f of FOOT[k]){if(b>=L)break;seg(b,Math.min(b+f[0],L),f);b+=f[0]}
-if(L>b)seg(b,L,null);return g}
-function build(t){if(content){rig.remove(content);free(content)}content=new T.Group();rig.add(content);glass=objG=water=wLab=null;labG=new T.Group();let H,W;
+function waterMesh(r,L,k){const g=new T.Group(),hg=new T.Group(),V=[0,'c',r*.992],F=[];let b=0;
+if(k)for(const f of FOOT[k]){if(b>=L)break;F.push([b,Math.min(b+f[0],L),f]);b+=f[0]}
+if(L>b)F.push([b,L,null]);while(F.length&&F[F.length-1][1]<=F[F.length-1][0]+1e-4)F.pop();
+const rc=(x0,z0,x1,z1)=>{const s=new T.Shape();s.moveTo(x0,z0);s.lineTo(x1,z0);s.lineTo(x1,z1);s.lineTo(x0,z1);s.lineTo(x0,z0);return s};
+const fp=f=>{if(f[1]==='r')return rc(-f[2]/2,-f[3]/2,f[2]/2,f[3]/2);const s=new T.Shape();s.absarc(0,0,f[2],0,Math.PI*2,false);return s};
+const area=(o,i)=>{if(i&&o[1]==='r'&&i[1]==='r'&&i[3]>=o[3]){const W=o[2]/2,w=i[2]/2,D=o[3]/2;return[rc(-W,-D,-w,D),rc(w,-D,W,D)]}const s=fp(o);if(i)s.holes.push(fp(i));return[s]};
+const put=(geo,y,p=g)=>{geo.rotateX(-Math.PI/2);geo.translate(0,y,0);p.add(new T.Mesh(geo,waterM));return geo};
+const flat=(y,o,i,p)=>put(new T.ShapeGeometry(area(o,i),56),y,p);
+const wall=(f,y0,y1,p)=>{const geo=put(new T.ExtrudeGeometry(fp(f),{depth:y1-y0,bevelEnabled:false,curveSegments:56}),y0,p),sd=geo.groups[1];geo.setDrawRange(sd.start,sd.count)};
+if(F.length)wall(V,0,L,g);
+F.forEach(([y0,y1,f],n)=>{if(!f)return;wall(f,y0,y1,hg);const nx=F[n+1];if(nx)flat(y1,f,nx[2],hg)});
+if(F.length){flat(0,V,F[0][2]);flat(L,V,F[F.length-1][2])}
+hg.visible=$('#vHide').checked;g.add(hg);g.userData.hg=hg;
+if(L>0){const rl=ring(r*.992,L);rl.material=new T.LineBasicMaterial({color:0x1d6ea3});g.add(rl)}return g}
+let CO=[];
+function callout(txt,side,tip){const sp=label(txt);sp.center.set(side?side<0?1:0:.5,side?.5:1);sp.userData.s=sp.scale.clone();const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(27),3));
+const ar=new T.Mesh(geo,new T.MeshBasicMaterial({color:0x10233a,depthTest:false,transparent:true,side:T.DoubleSide}));ar.renderOrder=11;ar.frustumCulled=false;ar.visible=!!side;const g=new T.Group();g.add(sp,ar);labG.add(g);const c={g,sp,ar,side,tip};CO.push(c);return c}
+function uncall(c){labG.remove(c.g);free(c.g);CO.splice(CO.indexOf(c),1)}
+const wp=(x,y,z)=>content.localToWorld(new T.Vector3(x,y,z));
+function rimL(y){const r=Math.sqrt(S.A/Math.PI)*.992;let B=null;for(let i=0;i<72;i++){const a=i/72*Math.PI*2,P=wp(r*Math.cos(a),y,r*Math.sin(a));if(!B||P.x<B.x)B=P}return B}
+function place(hw){if(!CO.length||!labG.visible)return;scene.updateMatrixWorld();const r=Math.sqrt(S.A/Math.PI);let x0=1e9,x1=-1e9,y0=1e9;
+for(const y of[0,S.Hc])for(let i=0;i<36;i++){const a=i/36*Math.PI*2,P=wp(r*Math.cos(a),y,r*Math.sin(a));x0=Math.min(x0,P.x);x1=Math.max(x1,P.x);y0=Math.min(y0,P.y)}
+const gp=base*.03,th=base*.003,hl=base*.024,hh=base*.011,P=new T.Vector3();
+for(const c of CO){if(!c.side){c.sp.position.copy(content.worldToLocal(P.set((x0+x1)/2,y0-gp*.4,0)));continue}const tp=c.tip(),ax=c.side<0?x0-gp:x1+gp,room=c.side<0?ax+hw-gp*.3:hw-ax-gp*.3,s0=c.sp.userData.s,f=Math.max(.55,Math.min(1,room/s0.x));c.sp.scale.set(s0.x*f,s0.y*f,1);c.sp.position.copy(content.worldToLocal(P.set(ax,tp.y,0)));
+const sx=ax-c.side*gp*.15,dx=tp.x-sx,ux=Math.sign(dx)||1,bx=Math.abs(dx)>hl?tp.x-ux*hl:sx,pts=[[sx,tp.y+th],[sx,tp.y-th],[bx,tp.y+th],[sx,tp.y-th],[bx,tp.y-th],[bx,tp.y+th],[tp.x,tp.y],[bx,tp.y+hh],[bx,tp.y-hh]],arr=c.ar.geometry.attributes.position;
+pts.forEach(([x,y],i)=>{content.worldToLocal(P.set(x,y,0));arr.setXYZ(i,P.x,P.y,P.z)});arr.needsUpdate=true}}
+function build(t){if(content){rig.remove(content);free(content)}content=new T.Group();rig.add(content);glass=objG=water=wLab=null;CO=[];labG=new T.Group();let H,W;
 if(t==='vessel'){const r=Math.sqrt(S.A/Math.PI);H=S.Hc;W=2*r;base=Math.max(H,W)*1.45+4;
 glass=new T.Group();const side=new T.Mesh(new T.CylinderGeometry(r,r,H,72,1,true),new T.MeshPhongMaterial({color:0x9fc3dd,transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false}));side.position.y=H/2;
 const bot=new T.Mesh(new T.CircleGeometry(r,72),new T.MeshPhongMaterial({color:0x9fc3dd,transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}));bot.rotation.x=-Math.PI/2;bot.position.y=.01;
 glass.add(side,bot,ring(r,0),ring(r,H));content.add(glass);
 if(S.inC){objG=makeObj(S.inC);content.add(objG)}
-labG.add(at(label(`底面積 ${S.A} cm²`),0,-1.6,r));if(S.inC){const o=OBJ[S.inC];labG.add(at(label(`${o.name}高 ${o.h} cm`),r+3.6,o.h,0))}}
+callout(`底面積 ${S.A} cm²`,0);if(S.inC){const o=OBJ[S.inC];callout(`${o.name}高 ${o.h} cm`,1,()=>wp(0,o.h,0))}}
 else{const o=OBJ[t];H=o.h;W=Math.max(o.w,o.d);base=Math.max(H,W)*1.7+3;objG=makeObj(t);content.add(objG);
 if(t==='arch')labG.add(at(label('高 12 cm'),5.6,6,0));else labG.add(at(label(`${o.w} cm`),0,-1,o.d/2+.4),at(label(`${o.h} cm`),o.w/2+1.8,o.h/2,o.d/2),at(label(`${o.d} cm`),o.w/2+1.4,-.8,0))}
 const tb=new T.Mesh(new T.CircleGeometry(W*.75+4,64),new T.MeshPhongMaterial({color:0xc9b28f,transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}));tb.rotation.x=-Math.PI/2;tb.position.y=-.03;content.add(tb);
 content.add(labG);content.position.y=-H/2;dist=base;applyOpts()}
-function applyOpts(){if(labG)labG.visible=$('#vLab').checked;if(objG&&glass)objG.visible=!$('#vHide').checked;wake()}
+function applyOpts(){if(labG)labG.visible=$('#vLab').checked;if(objG&&glass)objG.visible=!$('#vHide').checked;if(water)water.userData.hg.visible=$('#vHide').checked;wake()}
 function sync(){const t=TV.t,k=t?t+(t==='vessel'?`${S.A},${S.Hc},${S.inC}`:''):'';
-if(k!==key){key=k;lastL=-1;if(t)build(t);else if(content){rig.remove(content);free(content);content=null}}
+if(k!==key){key=k;lastL=-1;if(t)build(t);else if(content){rig.remove(content);free(content);content=null;CO=[]}}
 if(t==='vessel'){const L=lvl();if(Math.abs(L-lastL)>1e-4){lastL=L;if(water){content.remove(water);free(water)}water=waterMesh(Math.sqrt(S.A/Math.PI),L,S.inC);content.add(water);
-if(wLab){labG.remove(wLab);free(wLab)}wLab=L>0?at(label(`水位 ${f2(L)} cm`),-Math.sqrt(S.A/Math.PI)-3,L,0):null;if(wLab)labG.add(wLab)}}
+if(wLab)uncall(wLab);wLab=L>0?callout(`水位 ${f2(L)} cm`,-1,()=>rimL(L)):null}}
 wake()}
 function setView(v){$$('#vbtn [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v||(v==='reset'&&b.dataset.view==='iso')));if(v==='reset'){dist=base;$('#vAuto').checked=false;v='iso'}MV=v==='iso'?null:v;if(MV)$('#vAuto').checked=false;syncMeasure();from=rig.quaternion.clone();to=VIEWS[v]();st=0;vx=vy=0;wake()}
 const rot=(dx,dy)=>{rig.quaternion.premultiply(qa(AY,dx)).premultiply(qa(AX,dy));rig.quaternion.normalize()};
@@ -770,7 +790,7 @@ const w=wrap.clientWidth,h=wrap.clientHeight;if(w&&h&&(w!==cw||h!==ch)){cw=w;ch=
 const nowT=performance.now(),dtv=Math.min(.6,(nowT-(loop.t||nowT))/1000);loop.t=nowT;if(st<1){st=Math.min(1,st+Math.max(dtv,.016)/.6);const e=st<.5?2*st*st:1-((-2*st+2)**2)/2;rig.quaternion.copy(from).slerp(to,e)}
 else if(!drag&&Math.abs(vx)+Math.abs(vy)>1e-4){rot(vx,vy);vx*=.92;vy*=.92}
 if($('#vAuto').checked&&!drag&&st>=1)rig.quaternion.premultiply(qa(AY,.006));
-const a=cw/ch||1.6;cam.top=dist/2;cam.bottom=-dist/2;cam.left=-dist*a/2;cam.right=dist*a/2;cam.updateProjectionMatrix();cam.position.set(0,0,500);cam.lookAt(0,0,0);const vk=`${-dist*a/2} ${-dist/2} ${dist*a} ${dist}`;if(vk!==ovk){ovk=vk;ov.setAttribute('viewBox',vk);drawTapes()}{const tp=TAPES.find(q=>q.svg===ov);redM.visible=dashM.visible=S.tool==='tape'&&!!(tp&&tp.drag)}R.render(scene,cam);lens3();raf=requestAnimationFrame(loop)}
+const a=cw/ch||1.6;cam.top=dist/2;cam.bottom=-dist/2;cam.left=-dist*a/2;cam.right=dist*a/2;cam.updateProjectionMatrix();cam.position.set(0,0,500);cam.lookAt(0,0,0);const vk=`${-dist*a/2} ${-dist/2} ${dist*a} ${dist}`;if(vk!==ovk){ovk=vk;ov.setAttribute('viewBox',vk);drawTapes()}{const tp=TAPES.find(q=>q.svg===ov);redM.visible=dashM.visible=S.tool==='tape'&&!!(tp&&tp.drag)}place(dist*a/2);R.render(scene,cam);lens3();raf=requestAnimationFrame(loop)}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 const ptrs=new Map();let pinch=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=true;st=1;vx=vy=0;$$('#vbtn .btn').forEach(b=>b.classList.remove('on'));if(MV){MV=null;syncMeasure()}if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}wake()});
