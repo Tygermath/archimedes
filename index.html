@@ -644,10 +644,14 @@ const hitK=p=>{const k=S.cur,o=OBJ[k],x=S.inC===k?10:o.x;return p.x>=x-o.w/2-.3&
 const place=e=>{const r=stg.getBoundingClientRect();mag.style.transform=`translate(${e.clientX-r.left-32}px,${e.clientY-r.top-41}px)`};
 const move=p=>{const x=p.x-D.ox,y=Math.min(0,p.y-D.oy),z=inZone(x,y),r=Math.sqrt(S.A/Math.PI);D.x=x;D.y=y;
 gh.innerHTML=(z?`<rect x="${10-r-.8}" y="${-S.Hc-1}" width="${2*r+1.6}" height="${S.Hc+1.8}" rx=".8" fill="color-mix(in srgb,var(--gold) 12%,transparent)" stroke="var(--gold)" stroke-width=".22" stroke-dasharray=".8 .45"/>`:'')+`<g transform="translate(${x} ${y})" opacity=".93">${objSvg(D.k,0)}</g>`};
-s2.addEventListener('pointerdown',e=>{if(e.target.closest('#tvTok,#valve,#drain'))return;const p=pt(e),k=hitK(p);if(!k)return;if(S.tool!=='grab'){msg('先打開工具箱裡的「抓取物件」,再用磁鐵把物體吸起來。');return}e.preventDefault();D={k,ox:p.x-(S.inC===k?10:OBJ[k].x),oy:p.y};s2.setPointerCapture(e.pointerId);S.dragK=k;document.body.classList.add('grabbing');mag.classList.add('in','hold');mag.classList.remove('res');place(e);renderStage();move(p)});
+s2.addEventListener('pointerdown',e=>{if(fall||e.target.closest('#tvTok,#valve,#drain'))return;const p=pt(e),k=hitK(p);if(!k)return;if(S.tool!=='grab'){msg('先打開工具箱裡的「抓取物件」,再用磁鐵把物體吸起來。');return}e.preventDefault();D={k,ox:p.x-(S.inC===k?10:OBJ[k].x),oy:p.y};s2.setPointerCapture(e.pointerId);S.dragK=k;document.body.classList.add('grabbing');mag.classList.add('in','hold');mag.classList.remove('res');place(e);renderStage();move(p)});
 s2.addEventListener('pointermove',e=>{if(S.tool!=='grab')return;place(e);if(D){move(pt(e));return}const over=!!e.target.closest('#tvTok');mag.classList.toggle('in',!over);mag.classList.toggle('res',!over&&!!hitK(pt(e)))});
 s2.addEventListener('pointerleave',()=>{if(!D)mag.classList.remove('in','res')});
-const end=e=>{if(!D)return;const z=inZone(D.x,D.y),k=D.k;D=null;S.dragK=null;gh.innerHTML='';document.body.classList.remove('grabbing');mag.classList.remove('hold');if(e.pointerType!=='mouse')mag.classList.remove('in','res');if(z&&S.inC!==k)toggle(k);else if(!z&&S.inC===k)toggle(k);else renderStage()};
+let fall=0;
+const end=e=>{if(!D)return;const z=inZone(D.x,D.y),k=D.k,o=OBJ[k],y0=D.y,lo=10+Math.sqrt(S.A/Math.PI)+6.5+o.w/2,x=z?10:Math.min(48-o.w/2-o.d*.22,Math.max(lo,D.x));D=null;gh.innerHTML='';document.body.classList.remove('grabbing');mag.classList.remove('hold');if(e.pointerType!=='mouse')mag.classList.remove('in','res');
+let t0=0;const land=()=>{fall=0;S.dragK=null;gh.innerHTML='';if(z){if(S.inC!==k)toggle(k);else renderStage()}else{o.x=x;if(S.inC===k)toggle(k);else renderStage()}};
+const step=t=>{if(!t0)t0=t;const s=(t-t0)/1000,y=Math.min(0,y0+60*s*s);gh.innerHTML=`<g transform="translate(${x} ${y})">${objSvg(k,0)}</g>`;if(y<0)fall=requestAnimationFrame(step);else land()};
+if(y0>=-.05)land();else fall=requestAnimationFrame(step)};
 s2.addEventListener('pointerup',end);s2.addEventListener('pointercancel',end)}
 
 function renderTools(){
