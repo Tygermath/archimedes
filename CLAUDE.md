@@ -1,0 +1,18 @@
+# 測量阿基米德（Archimedes）
+
+依「115-1 Curiosity Sparks G7-05」設計稿製作的互動課堂 app：用水的體積量立方體、長方體與阿基米德公仔。
+
+- 線上：<https://tygermath.github.io/archimedes/>
+- repo：`Tygermath/archimedes`（公開，GitHub Pages）
+- 結構：單一 `index.html`，無建置；Three.js r128 由 CDN 載入。設計稿 `.docx` 在本資料夾但不進 git。
+- 語言：中文（預設）/ English / Français，`?lang=zh|en|fr`，選擇記在 localStorage `archimedes-lang`。
+- 進度與數學作文存在 localStorage（只在該裝置）。
+- 預覽：`.claude/launch.json` 的 `archimedes`（port 8791）。
+
+## 維護
+- 在本資料夾 commit/push（`main`），GitHub Pages 會自動更新。
+- 改完先在瀏覽器實際打開確認，再推送。
+- 三語 app：新增或修改任何顯示文字，中、英、法三種都要一起改。
+
+## 待辦
+- （目前沒有）
