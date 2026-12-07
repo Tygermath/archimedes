@@ -84,6 +84,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;white-space:nowrap}
 .tool svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tool.on{background:var(--goldbg);border-color:var(--gold)}
+.tool.off,.pbtn.off{filter:grayscale(1);opacity:.4;cursor:not-allowed}
 .tool.new{animation:pop 1.2s ease 2}
 @keyframes pop{50%{transform:scale(1.08);border-color:var(--gold)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
@@ -176,7 +177,7 @@ html:not(:lang(zh)){--hand:"Comic Neue","Segoe Print","Bradley Hand",system-ui,s
 .outl .hid{stroke-dasharray:.4 .3!important}
 .prop{touch-action:none}
 body.grab #s2,body.grab #s2 *,body.grabbing,body.grabbing *{cursor:none!important}
-body.grab #s2 #lens,body.grab #s2 #tvTok *,body.grab #s2 .tape *{cursor:grab!important}
+body.grab #s2 #tvTok *{cursor:grab!important}
 #mag{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:5;display:none}
 body.grab #mag.in{display:block}
 .stage #mag svg{width:64px;height:64px;display:block;background:none;border:0}
@@ -196,8 +197,6 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 .stage #cub svg{width:44px;height:44px;display:block;fill:var(--goldbg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;background:none;border:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 #cub.res svg{animation:buzz .08s linear infinite}
 @media (prefers-reduced-motion:reduce){#cub.res svg{animation:none}#mag.res .mb{animation:none}#mag.res .wv path{animation:none;opacity:.8}}
-#lens{cursor:grab;touch-action:none}
-#lens:active{cursor:grabbing}
 .mm{stroke:var(--glass);stroke-width:.035}
 
 .tape [data-part]{touch-action:none;cursor:move}
@@ -243,7 +242,7 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <div class="app">
 <div>
 <div class="stage">
-<div class="pick" id="pick"></div><div id="cub" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none"/></svg></div><div class="fctl" id="tapCtl" hidden><span>水龍頭</span><input type="range" min="0" max="100" value="0" aria-label="水龍頭流速"></div><div class="fctl" id="drainCtl" hidden><span>排水</span><input type="range" min="0" max="100" value="0" aria-label="排水流速"></div><div id="mag" aria-hidden="true"><svg viewBox="-16 -16 64 64" width="64" height="64"><g class="wv"><path d="M2 6Q-1 12 2 18"/><path d="M-2 3Q-7 12-2 21"/><path d="M-6 0Q-13 12-6 24"/><path d="M30 6Q33 12 30 18"/><path d="M34 3Q39 12 34 21"/><path d="M38 0Q45 12 38 24"/></g><g class="mb"><path d="M7 23V12a9 9 0 0 1 18 0v11h-6V12a3 3 0 0 0-6 0v11z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 18h6v5H7zM19 18h6v5h-6z" fill="#000"/></g><path class="att" d="M8.5 26v3M16 26.5v4M23.5 26v3" stroke="#e0262b" stroke-width="1.8" stroke-linecap="round"/></svg></div><svg id="s2" class="meas" viewBox="-1 -35 50 38.5" role="img" aria-label="圓柱形容器與道具"><defs><clipPath id="lc"><circle id="lcc" r="4.2"/></clipPath></defs><g id="all2"><g class="sc" id="sc2"></g><g class="tape"></g></g><g id="tvTok" hidden></g><g id="ghost" pointer-events="none"></g><g id="lens" hidden></g></svg>
+<div class="pick" id="pick"></div><div id="cub" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none"/></svg></div><div class="fctl" id="tapCtl" hidden><span>水龍頭</span><input type="range" min="0" max="100" value="0" aria-label="水龍頭流速"></div><div class="fctl" id="drainCtl" hidden><span>排水</span><input type="range" min="0" max="100" value="0" aria-label="排水流速"></div><div id="mag" aria-hidden="true"><svg viewBox="-16 -16 64 64" width="64" height="64"><g class="wv"><path d="M2 6Q-1 12 2 18"/><path d="M-2 3Q-7 12-2 21"/><path d="M-6 0Q-13 12-6 24"/><path d="M30 6Q33 12 30 18"/><path d="M34 3Q39 12 34 21"/><path d="M38 0Q45 12 38 24"/></g><g class="mb"><path d="M7 23V12a9 9 0 0 1 18 0v11h-6V12a3 3 0 0 0-6 0v11z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 18h6v5H7zM19 18h6v5h-6z" fill="#000"/></g><path class="att" d="M8.5 26v3M16 26.5v4M23.5 26v3" stroke="#e0262b" stroke-width="1.8" stroke-linecap="round"/></svg></div><svg id="s2" class="meas" viewBox="-1 -35 50 38.5" role="img" aria-label="圓柱形容器與道具"><g id="all2"><g class="sc" id="sc2"></g></g><g id="tvTok" hidden></g><g id="ghost" pointer-events="none"></g></svg>
 <div class="bar">
 <label for="bA">底面積 <input type="range" id="bA" min="60" max="200" step="10" value="100"> <output id="oA" class="num">100 cm²</output></label>
 <label for="bH">容器高 <input type="range" id="bH" min="15" max="30" step="1" value="20"> <output id="oH" class="num">20 cm</output></label>
@@ -428,7 +427,7 @@ const I18N=new Map([
 ["容器",["Container","Récipient"]],
 ["待測物",["Object","Objet"]],
 ["Mission 1:用皮尺測量立方體的體積",["Mission 1: Measure the cube’s volume with the tape","Mission 1 : Mesurer le volume du cube avec le mètre"]],
-["按「三視圖」,滑鼠會變成立方體圖示,移到立方體上(圖示會振動)按一下,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(三視圖視窗和舞台上都能量)。立方體的體積是多少?",["Press “3 views”: the pointer becomes a cube icon. Move it onto the cube (the icon vibrates) and click to see its views. Then press “Tape”, place the grey hook at the start point, pull the red case and read the scale (you can measure in the 3 views window or on the stage). What is the volume of the cube?","Appuyez sur « 3 vues » : le pointeur devient une icône de cube. Placez-la sur le cube (l’icône vibre) et cliquez pour voir ses vues. Puis appuyez sur « Mètre », placez le crochet gris au point de départ, tirez le boîtier rouge et lisez la graduation (dans la fenêtre des 3 vues ou sur la scène). Quel est le volume du cube ?"]],
+["按「三視圖」,滑鼠會變成立方體圖示,移到立方體上(圖示會振動)按一下,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(要在三視圖視窗切換到正視圖、俯視圖或右視圖才能量)。立方體的體積是多少?",["Press “3 views”: the pointer becomes a cube icon. Move it onto the cube (the icon vibrates) and click to see its views. Then press “Tape”, place the grey hook at the start point, pull the red case and read the scale (measure in the 3 views window, in the front, top or right view). What is the volume of the cube?","Appuyez sur « 3 vues » : le pointeur devient une icône de cube. Placez-la sur le cube (l’icône vibre) et cliquez pour voir ses vues. Puis appuyez sur « Mètre », placez le crochet gris au point de départ, tirez le boîtier rouge et lisez la graduation (dans la fenêtre des 3 vues, en vue de face, de dessus ou de droite). Quel est le volume du cube ?"]],
 ["Mission 2:用水測量立方體的體積",["Mission 2: Measure the cube’s volume with water","Mission 2 : Mesurer le volume du cube avec l’eau"]],
 ["點水龍頭先放一些水(要夠深,立方體放進去後要被淹過),記下水位;再把立方體放進水裡,看水位升高多少。升高的水量就是立方體的體積。寫好數學作文並上傳後再作答。",["Click the tap and pour in some water (deep enough to cover the cube) and note the level. Put the cube in and see how much the water rises. The volume of the rise is the volume of the cube. Write and upload your math writing, then answer.","Cliquez sur le robinet et versez de l’eau (assez pour recouvrir le cube) et notez le niveau. Mettez le cube et regardez de combien l’eau monte. Ce volume est celui du cube. Rédigez et envoyez votre rédaction, puis répondez."]],
 ["Mission 3:用不同的方式測量立方體的體積",["Mission 3: Measure the cube’s volume another way","Mission 3 : Mesurer le volume du cube autrement"]],
@@ -459,11 +458,14 @@ const I18N=new Map([
 ["抓取物件收起來了。",["Grab is off.","Saisir est désactivé."]],
 ["皮尺:把灰色尺頭移到物體邊緣,會自動對齊邊緣(邊緣變綠);再拉紅色尺盒,皮尺會沿著垂直邊緣的方向拉出。放手皮尺就停住,雙擊皮尺可整個收回。",["Tape: move the grey hook to an edge and it snaps to it (the edge turns green). Pull the red case and the tape comes out perpendicular to the edge. Let go and it stays; double-click the tape to roll it back.","Mètre : approchez le crochet gris d’un bord, il s’y aligne (le bord devient vert). Tirez le boîtier rouge : le ruban sort perpendiculairement au bord. Lâchez, il reste ; double-cliquez pour l’enrouler."]],
 ["皮尺收起來了。",["Tape put away.","Mètre rangé."]],
-["放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。三視圖視窗裡也有一個放大鏡。",["Magnifier: drag it over the water surface, an edge or the tape, line up the red line and read the scale (each small mark is 1 mm). There is also one in the 3 views window.","Loupe : faites-la glisser sur la surface de l’eau, un bord ou le mètre, alignez la ligne rouge et lisez la graduation (chaque petit trait = 1 mm). Il y en a aussi une dans la fenêtre des 3 vues."]],
+["放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。",["Magnifier: drag it over the water surface, an edge or the tape, line up the red line and read the scale (each small mark is 1 mm).","Loupe : faites-la glisser sur la surface de l’eau, un bord ou le mètre, alignez la ligne rouge et lisez la graduation (chaque petit trait = 1 mm)."]],
 ["放大鏡收起來了。",["Magnifier put away.","Loupe rangée."]],
 ["三視圖:把立方體圖示移到待測物或容器上,圖示振動時按一下,就會打開三視圖。",["3 views: move the cube icon onto the object or the container; when it vibrates, click to open the 3 views.","3 vues : placez l’icône de cube sur l’objet ou le récipient ; quand elle vibre, cliquez pour ouvrir les 3 vues."]],
 ["把立方體圖示移到待測物或容器上,振動時再按。",["Move the cube icon onto the object or the container, and click when it vibrates.","Placez l’icône de cube sur l’objet ou le récipient, et cliquez quand elle vibre."]],
 ["三視圖打開了。要看別的物體,關掉視窗再按一次「三視圖」。",["3 views opened. To see another object, close the window and press “3 views” again.","3 vues ouvertes. Pour voir un autre objet, fermez la fenêtre et appuyez de nouveau sur « 3 vues »."]],
+["測量長度要在三視圖的正視圖、俯視圖或右視圖進行。請先按「三視圖」打開視窗。",["Measure lengths in the front, top or right view of the 3 views window. Press “3 views” first.","Mesurez les longueurs en vue de face, de dessus ou de droite dans la fenêtre des 3 vues. Appuyez d’abord sur « 3 vues »."]],
+["鳥瞰圖不能測量。請先切換到正視圖、俯視圖或右視圖。",["You can’t measure in the bird’s-eye view. Switch to the front, top or right view first.","Impossible de mesurer en vue en perspective. Passez d’abord en vue de face, de dessus ou de droite."]],
+["視角離開了正視圖、俯視圖或右視圖,皮尺和放大鏡已收起來。",["The view is no longer front, top or right, so the tape and magnifier were put away.","La vue n’est plus de face, de dessus ou de droite : le mètre et la loupe ont été rangés."]],
 ["三視圖收起來了。",["3 views closed.","3 vues fermées."]],
 ["Act 2 完成!",["Act 2 complete!","Acte 2 terminé !"]],
 ["阿基米德的體積 =",["Volume of Archimedes =","Volume d’Archimède ="]],
@@ -551,6 +553,7 @@ function waterFor(H,A,o){let below=0,b=0;if(o)for(const[t,a]of o.layers){below+=
 
 const KEY='archimedes-v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let MV=null;
 const S={A:100,Hc:20,V:0,inC:null,tapV:0,drV:0,unlocked:saved.unlocked||['cube'],done:saved.done||{},essays:saved.essays||[],a3:saved.a3||{},cur:(saved.unlocked||[]).includes(saved.cur)?saved.cur:'cube',tool:null,log:[],newT:[]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({unlocked:S.unlocked,done:S.done,essays:S.essays,a3:S.a3,cur:S.cur}))}catch(e){}};
 
@@ -579,7 +582,7 @@ return s}
 const floor=(x0,x1)=>`<rect x="${x0}" y="0" width="${x1-x0}" height="6" fill="var(--bench)"/><line x1="${x0}" y1="0" x2="${x1}" y2="0" stroke="var(--marble2)" stroke-width=".15"/>`;
 
 const MS=[
-{id:'m1',t:'Mission 1:用皮尺測量立方體的體積',x:'按「三視圖」,滑鼠會變成立方體圖示,移到立方體上(圖示會振動)按一下,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(三視圖視窗和舞台上都能量)。立方體的體積是多少?',ans:216},
+{id:'m1',t:'Mission 1:用皮尺測量立方體的體積',x:'按「三視圖」,滑鼠會變成立方體圖示,移到立方體上(圖示會振動)按一下,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(要在三視圖視窗切換到正視圖、俯視圖或右視圖才能量)。立方體的體積是多少?',ans:216},
 {id:'m2',t:'Mission 2:用水測量立方體的體積',x:'點水龍頭先放一些水(要夠深,立方體放進去後要被淹過),記下水位;再把立方體放進水裡,看水位升高多少。升高的水量就是立方體的體積。寫好數學作文並上傳後再作答。',ans:216,essay:true,tol:3},
 {id:'m3',t:'Mission 3:用不同的方式測量立方體的體積',x:'把水倒光。先把立方體放進空容器,慢慢加水,直到水剛好淹過立方體的頂(水龍頭的流速調慢比較好控制);再把立方體拿出來,看水位降到多少。兩個水位的差,就是移出的立體的體積所占的高度。',ans:216,essay:true,tol:3},
 {id:'m4',t:'Mission 4:測量長方體的體積',x:'在舞台左上角點「長方體」切換待測物。用「三視圖」點長方體,用皮尺量(長、寬、高要從不同的視圖量),或用水,測出它的體積。',ans:160,tol:3},
@@ -601,7 +604,7 @@ function renderStage(){
 const L=levelOf(S.V,S.A,O(S.inC));
 let s=floor(-40,90)+vessel({cx:10,A:S.A,Hc:S.Hc,L,obj:S.inC===S.dragK?null:S.inC,ticks:false,tap:{v:S.tapV,dr:S.drV},label:`底面積 ${S.A} cm²`});
 if(S.inC!==S.cur&&S.dragK!==S.cur)s+=objSvg(S.cur,OBJ[S.cur].x);
-sc2.innerHTML=s;posCtl();$('#oL').textContent=f2(L)+' cm';if(LZ.on)drawLens();if(TV.on){drawTok();renderThree()}
+sc2.innerHTML=s;posCtl();$('#oL').textContent=f2(L)+' cm';if(TV.on){drawTok();renderThree()}
 }
 function msg(t,c=''){const m=$('#msg');m.textContent=t;m.className='msg '+c}
 function lvl(){return levelOf(S.V,S.A,O(S.inC))}
@@ -632,33 +635,36 @@ $$('.fctl input').forEach(i=>i.addEventListener('input',()=>{const w=i.parentNod
 $$('.fctl input').forEach(i=>i.addEventListener('change',()=>{if(+i.value===0)i.parentNode.hidden=true}));
 addEventListener('resize',posCtl);
 $('#dump').addEventListener('click',()=>{S.V=0;setV('tap',0);setV('dr',0);renderStage();msg('水倒光了。')});
-s2.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('#lens,#tvTok,.tape'))return;if(e.target.closest('#valve'))ctlClick('tap');else if(e.target.closest('#drain'))ctlClick('dr')});
+s2.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('#tvTok'))return;if(e.target.closest('#valve'))ctlClick('tap');else if(e.target.closest('#drain'))ctlClick('dr')});
 {let D=null;const gh=$('#ghost'),mag=$('#mag'),stg=$('#act2 .stage');const pt=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse())};
 const inZone=(x,y)=>{const r=Math.sqrt(S.A/Math.PI);return Math.abs(x-10)<=r+1.5&&y>=-S.Hc-5&&y<=2.5};
 const hitK=p=>{const k=S.cur,o=OBJ[k],x=S.inC===k?10:o.x;return p.x>=x-o.w/2-.3&&p.x<=x+o.w/2+o.d*.22+.3&&p.y>=-o.h-o.d*.16-.3&&p.y<=.3?k:null};
 const place=e=>{const r=stg.getBoundingClientRect();mag.style.transform=`translate(${e.clientX-r.left-32}px,${e.clientY-r.top-41}px)`};
 const move=p=>{const x=p.x-D.ox,y=Math.min(0,p.y-D.oy),z=inZone(x,y),r=Math.sqrt(S.A/Math.PI);D.x=x;D.y=y;
 gh.innerHTML=(z?`<rect x="${10-r-.8}" y="${-S.Hc-1}" width="${2*r+1.6}" height="${S.Hc+1.8}" rx=".8" fill="color-mix(in srgb,var(--gold) 12%,transparent)" stroke="var(--gold)" stroke-width=".22" stroke-dasharray=".8 .45"/>`:'')+`<g transform="translate(${x} ${y})" opacity=".93">${objSvg(D.k,0)}</g>`};
-s2.addEventListener('pointerdown',e=>{if(e.target.closest('.tape,#lens,#tvTok,#valve,#drain'))return;const p=pt(e),k=hitK(p);if(!k)return;if(S.tool!=='grab'){msg('先打開工具箱裡的「抓取物件」,再用磁鐵把物體吸起來。');return}e.preventDefault();D={k,ox:p.x-(S.inC===k?10:OBJ[k].x),oy:p.y};s2.setPointerCapture(e.pointerId);S.dragK=k;document.body.classList.add('grabbing');mag.classList.add('in','hold');mag.classList.remove('res');place(e);renderStage();move(p)});
-s2.addEventListener('pointermove',e=>{if(S.tool!=='grab')return;place(e);if(D){move(pt(e));return}const over=!!e.target.closest('#lens,#tvTok,.tape');mag.classList.toggle('in',!over);mag.classList.toggle('res',!over&&!!hitK(pt(e)))});
+s2.addEventListener('pointerdown',e=>{if(e.target.closest('#tvTok,#valve,#drain'))return;const p=pt(e),k=hitK(p);if(!k)return;if(S.tool!=='grab'){msg('先打開工具箱裡的「抓取物件」,再用磁鐵把物體吸起來。');return}e.preventDefault();D={k,ox:p.x-(S.inC===k?10:OBJ[k].x),oy:p.y};s2.setPointerCapture(e.pointerId);S.dragK=k;document.body.classList.add('grabbing');mag.classList.add('in','hold');mag.classList.remove('res');place(e);renderStage();move(p)});
+s2.addEventListener('pointermove',e=>{if(S.tool!=='grab')return;place(e);if(D){move(pt(e));return}const over=!!e.target.closest('#tvTok');mag.classList.toggle('in',!over);mag.classList.toggle('res',!over&&!!hitK(pt(e)))});
 s2.addEventListener('pointerleave',()=>{if(!D)mag.classList.remove('in','res')});
 const end=e=>{if(!D)return;const z=inZone(D.x,D.y),k=D.k;D=null;S.dragK=null;gh.innerHTML='';document.body.classList.remove('grabbing');mag.classList.remove('hold');if(e.pointerType!=='mouse')mag.classList.remove('in','res');if(z&&S.inC!==k)toggle(k);else if(!z&&S.inC===k)toggle(k);else renderStage()};
 s2.addEventListener('pointerup',end);s2.addEventListener('pointercancel',end)}
 
 function renderTools(){
-const html=TOOLS.filter(t=>isUn(t.k)).map(t=>`<button class="tool${(t.k==='tape'&&S.tool==='tape')||(t.k==='grab'&&S.tool==='grab')||(t.k==='lens'&&LZ.on)||(t.k==='three'&&TV.pick)||(['calc','three'].includes(t.k)&&!$(panelOf[t.k]).hidden)?' on':''}${S.newT.includes(t.k)?' new':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');
-$('#tools').innerHTML=html;$('#popTape').classList.toggle('on',S.tool==='tape');$('#popTape').setAttribute('aria-pressed',S.tool==='tape');$('#popLens').classList.toggle('on',LZ.on);$('#popLens').setAttribute('aria-pressed',LZ.on);
+const html=TOOLS.filter(t=>isUn(t.k)).map(t=>`<button class="tool${['tape','lens'].includes(t.k)&&!canMeasure()?' off':''}${(t.k==='tape'&&S.tool==='tape')||(t.k==='grab'&&S.tool==='grab')||(t.k==='lens'&&LZ.on)||(t.k==='three'&&TV.pick)||(['calc','three'].includes(t.k)&&!$(panelOf[t.k]).hidden)?' on':''}${S.newT.includes(t.k)?' new':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');
+$('#tools').innerHTML=html;$('#popTape').classList.toggle('on',S.tool==='tape');$('#popTape').setAttribute('aria-pressed',S.tool==='tape');$('#popLens').classList.toggle('on',LZ.on);['#popTape','#popLens'].forEach(x=>$(x).classList.toggle('off',!canMeasure()));$('#popLens').setAttribute('aria-pressed',LZ.on);
 $('#tools3').innerHTML=TOOLS.filter(t=>t.k==='calc').map(t=>`<button class="tool${!$(panelOf[t.k]).hidden?' on':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');
 }
 const panelOf={calc:'#pCalc',three:'#pThree'};
-function setTool(v){S.tool=v;if(LZ.on)setTimeout(drawLens);document.body.classList.toggle('tape',v==='tape');document.body.classList.toggle('grab',v==='grab');if(v!=='grab')$('#mag').classList.remove('in','res','hold');drawTapes()}
+const canMeasure=()=>TV.on&&!!MV;
+function syncMeasure(){if(!canMeasure()&&(S.tool==='tape'||LZ.on)){if(S.tool==='tape')setTool(null);LZ.on=false;if(V3)V3.wake();if(TV.on)msg('視角離開了正視圖、俯視圖或右視圖,皮尺和放大鏡已收起來。','warn')}renderTools()}
+function setTool(v){S.tool=v;document.body.classList.toggle('tape',v==='tape');document.body.classList.toggle('grab',v==='grab');if(v!=='grab')$('#mag').classList.remove('in','res','hold');drawTapes()}
 function onTool(e){const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;S.newT=S.newT.filter(x=>x!==k);
 if(k==='grab'){setTool(S.tool==='grab'?null:'grab');msg(S.tool==='grab'?'抓取物件:磁鐵靠近物體時會振動、發出共振波,按住就能把物體拖進或拖出容器。':'抓取物件收起來了。')}
+else if((k==='tape'||k==='lens')&&!canMeasure())msg(TV.on?'鳥瞰圖不能測量。請先切換到正視圖、俯視圖或右視圖。':'測量長度要在三視圖的正視圖、俯視圖或右視圖進行。請先按「三視圖」打開視窗。','warn');
 else if(k==='tape'){setTool(S.tool==='tape'?null:'tape');msg(S.tool==='tape'?'皮尺:把灰色尺頭移到物體邊緣,會自動對齊邊緣(邊緣變綠);再拉紅色尺盒,皮尺會沿著垂直邊緣的方向拉出。放手皮尺就停住,雙擊皮尺可整個收回。':'皮尺收起來了。');drawTapes()}
-else if(k==='lens'){LZ.on=!LZ.on;drawLens();if(V3)V3.wake();msg(LZ.on?'放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。三視圖視窗裡也有一個放大鏡。':'放大鏡收起來了。')}
+else if(k==='lens'){LZ.on=!LZ.on;if(V3)V3.wake();msg(LZ.on?'放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。':'放大鏡收起來了。')}
 else if(k==='three'){if(TV.on){TV.on=false;$('#pThree').hidden=true;drawTok();msg('三視圖收起來了。')}else if(TV.pick){setPick(false);msg('三視圖收起來了。')}else{setPick(true);msg('三視圖:把立方體圖示移到待測物或容器上,圖示振動時按一下,就會打開三視圖。')}}
 else{const p=$(panelOf[k]);p.hidden=!p.hidden}
-renderTools()}
+syncMeasure()}
 $('#tools').addEventListener('click',onTool);$('#tools3').addEventListener('click',onTool);
 $$('.tlid').forEach(b=>b.addEventListener('click',()=>{const t=b.parentNode,o=t.dataset.open!=='1';t.dataset.open=o?'1':'0';b.setAttribute('aria-expanded',o)}));
 
@@ -750,7 +756,7 @@ if(k!==key){key=k;lastL=-1;if(t)build(t);else if(content){rig.remove(content);fr
 if(t==='vessel'){const L=lvl();if(Math.abs(L-lastL)>1e-4){lastL=L;if(water){content.remove(water);free(water)}water=waterMesh(Math.sqrt(S.A/Math.PI),L,S.inC);content.add(water);
 if(wLab){labG.remove(wLab);free(wLab)}wLab=L>0?at(label(`水位 ${f2(L)} cm`),-Math.sqrt(S.A/Math.PI)-3,L,0):null;if(wLab)labG.add(wLab)}}
 wake()}
-function setView(v){$$('#vbtn [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v||(v==='reset'&&b.dataset.view==='iso')));if(v==='reset'){dist=base;$('#vAuto').checked=false;v='iso'}from=rig.quaternion.clone();to=VIEWS[v]();st=0;vx=vy=0;wake()}
+function setView(v){$$('#vbtn [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v||(v==='reset'&&b.dataset.view==='iso')));if(v==='reset'){dist=base;$('#vAuto').checked=false;v='iso'}MV=v==='iso'?null:v;if(MV)$('#vAuto').checked=false;syncMeasure();from=rig.quaternion.clone();to=VIEWS[v]();st=0;vx=vy=0;wake()}
 const rot=(dx,dy)=>{rig.quaternion.premultiply(qa(AY,dx)).premultiply(qa(AX,dy));rig.quaternion.normalize()};
 function loop(){raf=0;if($('#pThree').hidden||!TV.on||$('#act2').hidden){loop.t=0;return}
 const w=wrap.clientWidth,h=wrap.clientHeight;if(w&&h&&(w!==cw||h!==ch)){cw=w;ch=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -760,13 +766,13 @@ if($('#vAuto').checked&&!drag&&st>=1)rig.quaternion.premultiply(qa(AY,.006));
 const a=cw/ch||1.6;cam.top=dist/2;cam.bottom=-dist/2;cam.left=-dist*a/2;cam.right=dist*a/2;cam.updateProjectionMatrix();cam.position.set(0,0,500);cam.lookAt(0,0,0);const vk=`${-dist*a/2} ${-dist/2} ${dist*a} ${dist}`;if(vk!==ovk){ovk=vk;ov.setAttribute('viewBox',vk);drawTapes()}{const tp=TAPES.find(q=>q.svg===ov);redM.visible=dashM.visible=S.tool==='tape'&&!!(tp&&tp.drag)}R.render(scene,cam);lens3();raf=requestAnimationFrame(loop)}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 const ptrs=new Map();let pinch=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=true;st=1;vx=vy=0;$$('#vbtn .btn').forEach(b=>b.classList.remove('on'));if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}wake()});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=true;st=1;vx=vy=0;$$('#vbtn .btn').forEach(b=>b.classList.remove('on'));if(MV){MV=null;syncMeasure()}if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}wake()});
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
 if(ptrs.size===1){const k=.01;rot(dx*k,dy*k);vx=dx*k;vy=dy*k}else{const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)dist=Math.max(base*.45,Math.min(base*2.2,dist*pinch/d));pinch=d}});
 const up=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)drag=false;pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(base*.45,Math.min(base*2.2,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
 $('#vbtn').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
-$('#vLab').addEventListener('change',applyOpts);$('#vHide').addEventListener('change',applyOpts);$('#vAuto').addEventListener('change',wake);
+$('#vLab').addEventListener('change',applyOpts);$('#vHide').addEventListener('change',applyOpts);$('#vAuto').addEventListener('change',()=>{if($('#vAuto').checked&&MV){MV=null;syncMeasure()}wake()});
 function edges(){if(!content)return[];scene.updateMatrixWorld();const a=cw/ch||1.6,E=[],v=new T.Vector3();
 const P=(x,y,z,m)=>{v.set(x,y,z).applyMatrix4(m).project(cam);return[v.x*dist*a/2,-v.y*dist/2]};
 const segs=(o,step)=>{const ps=o.geometry.attributes.position,m=o.matrixWorld;for(let i=0;i+1<ps.count;i+=step){const p1=P(ps.getX(i),ps.getY(i),ps.getZ(i),m),p2=P(ps.getX(i+1),ps.getY(i+1),ps.getZ(i+1),m);E.push([...p1,...p2])}};
@@ -807,11 +813,6 @@ drawT(t)});
 const up=()=>{t.drag=null;drawT(t)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
 g.addEventListener('dblclick',e=>{if(S.tool!=='tape'||!e.target.closest('[data-part]'))return;e.preventDefault();t.snap=null;retract(t)});
 drawT(t);return t}
-function stageEdges(){const r=Math.sqrt(S.A/Math.PI),L=lvl(),E=[[-40,0,90,0],[10-r,0,10-r,-S.Hc],[10+r,0,10+r,-S.Hc],[10-r,-S.Hc,10+r,-S.Hc]];if(L>0)E.push([10-r,-L,10+r,-L]);
-const k=S.dragK?null:S.cur;if(k){const o=OBJ[k],x=S.inC===k?10:o.x,l=x-o.w/2,rr=x+o.w/2;
-if(k==='arch')E.push([x-2.3,-12,x+.7,-12],[l,0,l,-4],[rr,0,rr,-4]);
-else{const ox=o.d*.22,oy=-o.d*.16;E.push([l,-o.h,rr,-o.h],[l,0,l,-o.h],[rr,0,rr,-o.h],[l,-o.h,l+ox,-o.h+oy],[l+ox,-o.h+oy,rr+ox,-o.h+oy],[rr+ox,-o.h+oy,rr+ox,oy],[rr,0,rr+ox,oy])}}
-return E}
 function retract(t){if(t.len<=0)return;let v=0,last=performance.now();cancelAnimationFrame(t.raf);const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;v=Math.min(v+90*dt,60);t.len=Math.max(0,t.len-v*dt);drawT(t);if(t.len>0)t.raf=requestAnimationFrame(f)};if(reduce){t.len=0;drawT(t)}else t.raf=requestAnimationFrame(f)}
 function drawT(t){if(S.tool!=='tape'){t.g.innerHTML='';return}const vb=t.svg.viewBox.baseVal;if(!vb||!vb.height)return;
 if(t.hx===null){t.hx=vb.x+vb.width*.08;t.hy=vb.y+vb.height*.16}
@@ -821,9 +822,9 @@ for(let c=1;c<=L+1e-6;c++)nums+=`<text x="${c-u*.05}" y="${-bw*.6}" text-anchor=
 t.g.innerHTML=`<g transform="translate(${t.hx} ${t.hy}) rotate(${t.ang*180/Math.PI})"><rect data-part="blade" x="0" y="${-bw}" width="${Math.max(L,.001)}" height="${bw}" fill="#f4c430" stroke="#7a5500" stroke-width="${sw}"/><path d="${tk}" stroke="#1b1b1b" stroke-width="${sw}" pointer-events="none"/><g fill="#1b1b1b" pointer-events="none" style="font-size:${bw*.36}px;font-weight:700">${nums}</g>`
 +`<rect data-part="hook" x="${-u*.4}" y="${-bw-u*.3}" width="${u*.4}" height="${bw+u*.6}" rx="${u*.06}" fill="#8d97a1" stroke="#4f5862" stroke-width="${sw*1.5}"/><circle cx="0" cy="0" r="${u*.1}" fill="#c0131b" pointer-events="none"/>`
 +`<g data-part="case"><rect x="${L}" y="${-cs*.78}" width="${cs}" height="${cs}" rx="${cs*.22}" fill="url(#tcase)" stroke="#6d1010" stroke-width="${sw*1.5}"/><circle cx="${L+cs*.5}" cy="${-cs*.36}" r="${cs*.24}" fill="#7d1616"/><text x="${L+cs*.5}" y="${-cs*.29}" text-anchor="middle" fill="#f6d6d6" style="font-size:${cs*.18}px;font-weight:700" pointer-events="none">1m</text></g>`
-+`</g>`+(t.snap&&t.drag?`<line x1="${t.snap[0]}" y1="${t.snap[1]}" x2="${t.snap[2]}" y2="${t.snap[3]}" stroke="#2e9d4a" stroke-width="${u*.14}" stroke-linecap="round" opacity=".85" pointer-events="none"/>`:'');if(t.svg===s2&&LZ.on)drawLens()}
++`</g>`+(t.snap&&t.drag?`<line x1="${t.snap[0]}" y1="${t.snap[1]}" x2="${t.snap[2]}" y2="${t.snap[3]}" stroke="#2e9d4a" stroke-width="${u*.14}" stroke-linecap="round" opacity=".85" pointer-events="none"/>`:'');}
 function drawTapes(){TAPES.forEach(drawT)}
-bindTape(s2,[20.5,-25],stageEdges);if(V3)bindTape($('#sv3'),null,V3.edges);
+if(V3)bindTape($('#sv3'),null,V3.edges);
 $('#popX').addEventListener('click',()=>{const b=$('#tools [data-t=three]');if(b)b.click()});
 {const pop=$('#pThree'),hd=$('#popHd');let d=null;const area=()=>pop.classList.contains('max')?{left:0,top:0,width:innerWidth,height:innerHeight}:pop.parentNode.getBoundingClientRect();
 hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=pop.getBoundingClientRect(),pr=area();pop.style.transform='none';pop.style.left=(r.left-pr.left)+'px';pop.style.top=(r.top-pr.top)+'px';d={x:e.clientX,y:e.clientY,l:r.left-pr.left,t:r.top-pr.top,w:pr.width,h:pr.height};hd.setPointerCapture(e.pointerId)});
@@ -833,13 +834,7 @@ $('#popTape').addEventListener('click',()=>{const b=$('#tools [data-t=tape]');if
 $('#popLens').addEventListener('click',()=>{const b=$('#tools [data-t=lens]');if(b)b.click()});
 const up=()=>{d=null};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)}
 $('#act2 .stage').appendChild($('#pThree'));
-const LZ={on:false,x:6,y:-8,r:4.2,z:3.4},lensG=$('#lens');
-function drawLens(){lensG.toggleAttribute('hidden',!LZ.on);if(!LZ.on){lensG.innerHTML='';return}const{x,y,r,z}=LZ,tp=TAPES.find(q=>q.svg===s2),ra=S.tool==='tape'&&tp&&tp.len>0?tp.ang+Math.PI/2:0,cx=Math.cos(ra)*r,cy=Math.sin(ra)*r;$('#lcc').setAttribute('cx',x);$('#lcc').setAttribute('cy',y);const a=Math.PI/4,hx=x+Math.cos(a)*r,hy=y+Math.sin(a)*r;
-lensG.innerHTML=`<line x1="${hx}" y1="${hy}" x2="${hx+2.6}" y2="${hy+2.6}" stroke="#5b4a2e" stroke-width=".9" stroke-linecap="round"/><g clip-path="url(#lc)"><circle cx="${x}" cy="${y}" r="${r}" fill="var(--panel)"/><g transform="translate(${x} ${y}) scale(${z}) translate(${-x} ${-y})"><use href="#all2"/></g><line x1="${x-cx}" y1="${y-cy}" x2="${x+cx}" y2="${y+cy}" stroke="#d22" stroke-width=".06" opacity=".8"/></g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#5b4a2e" stroke-width=".45"/><circle cx="${x}" cy="${y}" r="${r-.25}" fill="none" stroke="#fff" stroke-width=".08" opacity=".7"/>`}
-{let d=null;const pt=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse())};
-lensG.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();lensG.setPointerCapture(e.pointerId);const p=pt(e);d={ox:p.x-LZ.x,oy:p.y-LZ.y}});
-lensG.addEventListener('pointermove',e=>{if(!d)return;const p=pt(e);LZ.x=Math.min(48,Math.max(-1,p.x-d.ox));LZ.y=Math.min(3,Math.max(-35,p.y-d.oy));drawLens()});
-const up=()=>{d=null};lensG.addEventListener('pointerup',up);lensG.addEventListener('pointercancel',up)}
+const LZ={on:false};
 
 function renderMission(){
 const m=curMission();
