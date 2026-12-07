@@ -99,7 +99,9 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 #lens3 canvas,.stage #lens3 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:none;cursor:inherit}
 #lens3::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#d22;opacity:.8;transform:rotate(var(--ang,0deg))}
 .v3h{position:absolute;left:8px;bottom:6px;font-size:13px;color:var(--muted);background:var(--panel);padding:2px 10px;border-radius:99px;pointer-events:none}
-.vbtn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.vbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 2px}
+.vbtn [data-view=iso]{border:2px dashed var(--muted)}
+.vbtn [data-view=reset]{grid-column:1}
 .vbtn .btn{min-height:40px;padding:6px 12px}
 .crow{display:flex;flex-wrap:wrap;gap:0 16px}
 .stage{position:relative}
@@ -613,11 +615,11 @@ let raf=0,last=0;
 const rate=v=>150*(v/100)**2;
 function flowTick(t){if(!S.tapV&&!S.drV){raf=0;return}const dt=last?Math.min(.1,(t-last)/1000):0;last=t;const max=waterFor(S.Hc,S.A,O(S.inC));S.V=Math.min(max,Math.max(0,S.V+(rate(S.tapV)-rate(S.drV))*dt));
 if(S.tapV&&S.V>=max){setV('tap',0);msg('水滿到容器口了,水龍頭自動關上。','warn')}
-if(S.drV&&S.V<=0){setV('dr',0);msg('水排光了,排水閥自動關上。','warn')}
+if(S.drV&&!S.tapV&&S.V<=0){setV('dr',0);msg('水排光了,排水閥自動關上。','warn')}
 renderStage();raf=S.tapV||S.drV?requestAnimationFrame(flowTick):0}
 function setV(w,v,drag){S[w+'V']=v;const c=$(w==='tap'?'#tapCtl':'#drainCtl');c.querySelector('input').value=v;if(!drag)c.hidden=!v;if(v&&!raf){last=0;raf=requestAnimationFrame(flowTick)}}
 function ctlClick(w){if(S[w+'V']){setV(w,0);msg(w==='tap'?'水龍頭關上了。':'排水閥關上了。')}
-else{if(w==='dr'&&S.V<=0){msg('容器裡沒有水可以排。','warn');return}setV(w,50);msg(w==='tap'?'水龍頭打開了。拖曳滑桿調整流速,拉到 0 就關上。':'排水閥打開了。拖曳滑桿調整流速,拉到 0 就關上。')}renderStage()}
+else{if(w==='dr'&&S.V<=0&&!S.tapV){msg('容器裡沒有水可以排。','warn');return}setV(w,50);msg(w==='tap'?'水龍頭打開了。拖曳滑桿調整流速,拉到 0 就關上。':'排水閥打開了。拖曳滑桿調整流速,拉到 0 就關上。')}renderStage()}
 function posCtl(){const m=s2.getScreenCTM();if(!m)return;const r=s2.parentNode.getBoundingClientRect(),P=(el,x,y)=>{el.style.left=(m.a*x+m.e-r.left)+'px';el.style.top=(m.d*y+m.f-r.top)+'px'},rr=Math.sqrt(S.A/Math.PI);
 P($('#tapCtl'),10-rr*.35+1,-S.Hc-2.6);P($('#drainCtl'),10+rr+3.5,-2.6)}
 
