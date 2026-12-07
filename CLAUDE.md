@@ -7,7 +7,8 @@
 - 結構：單一 `index.html`，無建置；Three.js r128 由 CDN 載入。設計稿 `.docx` 在本資料夾但不進 git。
 - 語言：中文（預設）/ English / Français，`?lang=zh|en|fr`，選擇記在 localStorage `archimedes-lang`。
 - 進度與數學作文存在 localStorage（只在該裝置）。
-- Act 2 水流：點水龍頭（`#valve`）或水槽排水閥（`#drain`）會打開並顯示流速滑桿（0–100，流量 = 150×(v/100)² cm³/s，0 即關閉）；沒有鑰匙、瓢子工具。
+- Act 2 水流：點水龍頭（`#valve`）或水槽排水閥（`#drain`）是開關：點一次打開並顯示流速滑桿，再點一次關閉（0–100，流量 = 150×(v/100)² cm³/s，滑到 0 也是關閉）；打開期間滑桿一直顯示，兩個可以同時打開；沒有鑰匙、瓢子工具。
+- 三視圖：按工具後滑鼠變成立方體圖示（`#cub`，`body.pick3`），移到待測物或容器上會振動，點一下才開視窗。3D 物體平時只有淡灰輪廓，紅色邊線（`redM`/`dashM`）只在三視圖視窗裡拖曳皮尺時出現。
 - 預覽：`.claude/launch.json` 的 `archimedes`（port 8791）。
 
 ## 維護
