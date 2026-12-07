@@ -7,6 +7,7 @@
 - 結構：單一 `index.html`，無建置；Three.js r128 由 CDN 載入。設計稿 `.docx` 在本資料夾但不進 git。
 - 語言：中文（預設）/ English / Français，`?lang=zh|en|fr`，選擇記在 localStorage `archimedes-lang`。
 - 進度與數學作文存在 localStorage（只在該裝置）。
+- Act 2 水流：點水龍頭（`#valve`）或水槽排水閥（`#drain`）會打開並顯示流速滑桿（0–100，流量 = 150×(v/100)² cm³/s，0 即關閉）；沒有鑰匙、瓢子工具。
 - 預覽：`.claude/launch.json` 的 `archimedes`（port 8791）。
 
 ## 維護
