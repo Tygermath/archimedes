@@ -85,6 +85,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .mkw.no::after,.btn.mk-no::after{content:'✕';background:#e04444}
 .btn.mk-ok,.btn.mk-no{position:relative}.btn.mk-ok{border:2px solid #2bb24c}.btn.mk-no{border:2px solid #e04444}
 #cap1:empty{display:none}
+.btn.go1{background:#2bb24c;border-color:#2bb24c;color:#fff;margin-left:8px}
 .resp{margin:6px 0 10px}.resp .rb{display:flex;gap:8px;flex-wrap:wrap}.resp .rb .btn{min-width:110px;font-weight:800}.resp .go{background:#2bb24c;border-color:#1f9a3e;color:#fff}.resp .retry{background:#f5c02c;border-color:#d9a514;color:#3a2a00}.resp .why{background:#3a3a3a;border-color:#222;color:#fff}.resp .ra{margin:4px 0 8px;font-weight:700}.resp .rw{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--goldbg);line-height:1.6}
 .fb.ok{color:var(--ok)}
 #mDone::before{content:"✓ "}
@@ -287,7 +288,7 @@ body.tdrag,body.tdrag *{cursor:grabbing!important}
 <div class="card">
 <h2>Story</h2>
 <p class="cap" id="cap1"></p>
-<div class="choice"><button class="btn pri" id="play1">播放</button></div>
+<div class="choice"><button class="btn pri" id="play1">播放</button><button class="btn go1" id="go1" hidden>繼續</button></div>
 </div>
 </div>
 </section>
@@ -1050,7 +1051,9 @@ const burst=(x,y)=>{const c=col[Math.random()*col.length|0];for(let i=0;i<80;i++
 burst(r.left+r.width/2,r.top+r.height/2);for(let i=1;i<n;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4)),i*320);
 const t0=performance.now(),end=n*320+1800;const f=t=>{g.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;if(p.l>0){g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.2,0,7);g.fill()}}g.globalAlpha=1;if(t-t0<end)requestAnimationFrame(f);else{g.clearRect(0,0,W,H);cv.hidden=true}};requestAnimationFrame(f)}
 $('#prog').addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}});
-function passStory(){if(!S.done.story){S.done.story=true;save();renderProg();conquer('story',800)}}
+function passStory(){$('#go1').hidden=false;if(!S.done.story){S.done.story=true;save();renderProg()}}
+$('#go1').addEventListener('click',()=>{vM=null;hintOn=false;$('#cele').hidden=true;renderMission();show('act2');scrollTo(0,0)});
+if(S.done.story)$('#go1').hidden=false;
 const GATES=[['#mChk',['#mAns']],['#q2Chk',['#q2']],['#pChk',['#p1','#p2']]];
 function gateChk(){GATES.forEach(([b,ins])=>{const e=$(b);if(e)e.disabled=ins.some(i=>!$(i).value.trim())})}
 $('#edGo').addEventListener('click',()=>toggleEd(false));
