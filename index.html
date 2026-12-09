@@ -70,6 +70,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700}
 .btn:hover{border-color:var(--water)}
 .btn.pri{background:var(--water);border-color:var(--water);color:#fff}
+.edAct{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:6px 0 8px}.edTip{font-size:13px;color:#6b7280}
+.btn.pri:disabled,.btn.gold:disabled{background:#e4e4e4;border-color:#e4e4e4;color:#a8a8a8;cursor:not-allowed;box-shadow:none}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1400}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.on{background:var(--goldbg);border-color:var(--gold)}
@@ -77,6 +79,12 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .ans input{width:7.5em}
 .fb{min-height:24px;font-weight:700}
+.mkw{position:relative;display:inline-flex}
+.mkw.ok input{border:2px solid #2bb24c;background:#f1fbf3}.mkw.no input{border:2px solid #e04444;background:#fdf1f1}
+.mkw.ok::after,.mkw.no::after,.btn.mk-ok::after,.btn.mk-no::after{content:'✓';position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:6px;background:#2bb24c;color:#fff;font:800 13px/20px system-ui,sans-serif;text-align:center;pointer-events:none}
+.mkw.no::after,.btn.mk-no::after{content:'✕';background:#e04444}
+.btn.mk-ok,.btn.mk-no{position:relative}.btn.mk-ok{border:2px solid #2bb24c}.btn.mk-no{border:2px solid #e04444}
+.resp{margin:6px 0 10px}.resp .rb{display:flex;gap:8px;flex-wrap:wrap}.resp .rb .btn{min-width:110px;font-weight:800}.resp .go{background:#2bb24c;border-color:#1f9a3e;color:#fff}.resp .retry{background:#f5c02c;border-color:#d9a514;color:#3a2a00}.resp .why{background:#3a3a3a;border-color:#222;color:#fff}.resp .ra{margin:4px 0 8px;font-weight:700}.resp .rw{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--goldbg);line-height:1.6}
 .fb.ok{color:var(--ok)}
 #mDone::before{content:"✓ "}
 .fb.no{color:var(--bad)}
@@ -84,9 +92,9 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .grp h3{margin:0;font-size:15px;color:var(--muted);white-space:nowrap}
 .tbox{display:flex;align-items:stretch;gap:6px;padding:6px;border-radius:14px;background:linear-gradient(#c9412f,#9b2a1e);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 3px 8px rgba(0,0,0,.18)}
-.tlid{display:flex;align-items:center;gap:6px;white-space:nowrap;border:0;background:none;color:#fff;font:700 16px/1 inherit;padding:0 10px;min-height:44px;cursor:pointer;border-radius:10px}
+.tlid{display:flex;align-items:center;gap:6px;white-space:nowrap;border:0;background:none;color:#fff;font:700 16px/1 inherit;padding:0 10px;min-height:44px;cursor:default;border-radius:10px}
 .tlid svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.tlid .chev{width:16px;height:16px;transition:transform .2s}
+.tlid .chev{display:none}
 .tbox[data-open="0"] .chev{transform:rotate(-90deg)}
 .tbox[data-open="0"] .tray{display:none}
 .tray{background:#3a2420;border-radius:10px;padding:5px;gap:5px}
@@ -94,13 +102,26 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .pick{position:absolute;left:10px;top:10px;z-index:4;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:6px 8px;border-radius:12px;border:1px solid var(--line)}
 .pick b{font-size:14px;color:var(--muted)}
 #act2 .pick{flex-direction:column;align-items:stretch}
+#pick .pk{justify-content:center;padding:6px}
+#pick .pk.dim{filter:grayscale(1);opacity:.45}#pick .pk.dim:not(.off):hover{opacity:.8}
 .stage>.kit{position:absolute;right:10px;top:10px;bottom:auto;left:auto;z-index:4;display:block;margin:0;padding:0;border:0;background:none}
 .stage .tbox{flex-direction:column}
 .stage .tlid svg{width:24px;height:24px}
 .stage .tlid .chev{width:16px;height:16px}
 .stage .tray.tools{flex-direction:column;flex-wrap:nowrap}
 .stage .tool svg{width:22px;height:22px;display:inline}
-#pEd{background:var(--bg);margin:10px 0}
+#pEd{background:var(--panel)}
+.chk.dis{opacity:.45;cursor:not-allowed}
+.ftool{position:fixed;z-index:60;cursor:grab;touch-action:none;margin:0;user-select:none;-webkit-user-select:none;box-shadow:0 14px 40px rgba(8,30,55,.3)}
+.ftool :is(input,textarea,select,canvas,audio,.wall,.sym,.calc){cursor:auto;touch-action:auto}
+.ftool :is(input,textarea,.wall){user-select:text;-webkit-user-select:text}
+.ftool :is(button,label.btn,a){cursor:pointer}
+#pCalc{width:260px}#pEd{width:min(560px,calc(100vw - 16px));max-width:100vw;max-height:100vh;min-width:300px;min-height:260px;overflow:auto;resize:both;display:flex;flex-direction:column}
+#pEd>*{flex:none}#pEd #edT{flex:1 1 auto;min-height:90px;resize:none}#pRec{width:min(320px,calc(100vw - 16px))}
+#hl3 .g{fill:none;stroke:var(--gold);stroke-width:1;opacity:.35;filter:blur(.25px)}
+#hl3 .d{fill:none;stroke:#fff6c8;stroke-width:.32;stroke-linecap:round;stroke-dasharray:.05 .9;animation:run3 .9s linear infinite}
+@keyframes run3{to{stroke-dashoffset:-.95}}
+@media (prefers-reduced-motion:reduce){#hl3 .d{animation:none}}
 .tools{display:flex;flex-wrap:wrap;gap:6px}
 .tool{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;white-space:nowrap}
 .tool svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -119,17 +140,17 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .v3 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #lens3{position:absolute;width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #5b4a2e;box-shadow:0 6px 18px rgba(0,0,0,.3);background:var(--bg);cursor:grab;touch-action:none;z-index:3}
 #lens3 canvas,.stage #lens3 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:none;cursor:inherit}
-#lens3::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#d22;opacity:.8;transform:rotate(var(--ang,0deg))}
+#lens3::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#d22;opacity:.8;transform:rotate(var(--ang,0deg));transition:transform .2s}
 .v3h{position:absolute;left:8px;top:6px;font-size:13px;color:var(--muted);background:var(--panel);padding:2px 10px;border-radius:99px;pointer-events:none}
-.vbtn{display:grid;grid-template-columns:repeat(2,140px);gap:6px;margin:8px 0 2px}
+.vbtn{position:absolute;left:8px;bottom:8px;z-index:2;display:grid;grid-template-columns:repeat(2,48px);gap:4px;padding:4px;border-radius:10px;background:color-mix(in srgb,var(--panel) 85%,transparent);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .vbtn [data-view=iso]{border:2px dashed var(--muted)}
-.vbtn [data-view=reset]{grid-column:1}
-.vbtn .btn{min-height:40px;padding:6px 12px}
+.vbtn .btn{min-height:38px;padding:2px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.1;border-radius:7px}
+.vbtn .vcube{width:24px;height:25px}
 .crow{display:flex;flex-wrap:wrap;gap:0 16px}
 .stage{position:relative}
 .ititle{position:absolute;left:14px;top:10px;z-index:2;font:900 22px/1 "Noto Sans TC",sans-serif;color:var(--gold);letter-spacing:.02em}
 .pop{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:40;width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px 12px;box-shadow:0 18px 50px rgba(8,30,55,.28)}
-.pophd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;cursor:move;touch-action:none;position:sticky;top:0;background:var(--panel);z-index:1}
+.pophd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;cursor:grab;touch-action:none;position:sticky;top:0;background:var(--panel);z-index:1}
 .pophd h3{margin:0;font-size:17px}
 .chips{display:flex;gap:6px;flex:1 0 auto}
 .pbtn{min-height:36px;padding:4px 10px;font-size:14px;gap:4px;white-space:nowrap}
@@ -174,8 +195,7 @@ aside .pass{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 #imPic{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:8px;border:1px solid var(--line);background:#fff}
 #recA{display:block;width:100%;margin-top:10px}
 .heard{margin:10px 0 0;color:var(--muted)}
-#pad{border:0;border-radius:14px;padding:12px;width:min(96vw,1000px);background:var(--panel);color:var(--ink)}
-#pad::backdrop{background:#0009}
+#pad{border:1px solid var(--line);border-radius:14px;padding:12px;width:min(96vw,900px);background:var(--panel);color:var(--ink)}
 .padbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .padbar b{margin-right:6px}
 .sw{display:flex;gap:4px;margin-right:6px}
@@ -192,7 +212,7 @@ aside .pass{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .stu .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .stu img{max-width:100%;border-radius:8px;border:1px solid var(--line);background:#fff}
 .stu audio{width:100%}
-#padC{display:block;width:min(100%,calc((100vh - 200px)*1.5));height:auto;margin:0 auto;background:#fff;border-radius:8px;border:1px solid var(--line);touch-action:none;cursor:crosshair}
+#padC{display:block;width:min(100%,calc((100vh - 220px)*1.5));height:auto;margin:0 auto;background:#fff;border-radius:8px;border:1px solid var(--line);touch-action:none;cursor:crosshair}
 .app.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .sandl{fill:#d6ae66}
 .hand{font-family:var(--hand);font-size:19px;line-height:1.7}
@@ -226,32 +246,21 @@ html:not(:lang(zh)){--hand:"Comic Neue","Segoe Print","Bradley Hand",system-ui,s
 .outl *{fill:none!important;stroke:#e0262b!important;stroke-width:.13!important;stroke-dasharray:none!important}
 .outl .hid{stroke-dasharray:.4 .3!important}
 .prop{touch-action:none}
-body.grab #s2,body.grab #s2 *,body.grabbing,body.grabbing *{cursor:none!important}
-body.grab #s2 #tvTok *{cursor:grab!important}
-#mag{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:5;display:none}
-body.grab #mag.in{display:block}
-.stage #mag svg{width:64px;height:64px;display:block;background:none;border:0}
-#mag .mb{transform-box:fill-box;transform-origin:50% 100%}
-#mag .wv path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;opacity:0;transform-box:view-box;transform-origin:16px 12px}
-#mag .att{display:none}
-#mag.hold .att{display:inline}
-#mag.res .mb{animation:buzz .08s linear infinite}
-#mag.res .wv path{animation:wave .9s ease-out infinite}
-#mag.res .wv path:nth-child(3n+2){animation-delay:.3s}
-#mag.res .wv path:nth-child(3n){animation-delay:.6s}
+body.grabbing,body.grabbing *{cursor:grabbing!important}
 @keyframes buzz{0%,100%{transform:translateX(-1px) rotate(-4deg)}50%{transform:translateX(1px) rotate(4deg)}}
 @keyframes wave{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(1.3)}}
-#cub{position:absolute;left:0;top:0;width:44px;height:44px;pointer-events:none;z-index:5;display:none}
-body.pick3 #cub.in{display:block}
-body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
-.stage #cub svg{width:44px;height:44px;display:block;fill:var(--goldbg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;background:none;border:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+#cub{position:fixed;left:0;top:0;width:48px;height:48px;z-index:90;display:none;cursor:grab;touch-action:none}
+#cub.in{display:block}
+#cub svg{width:48px;height:48px;display:block;fill:var(--goldbg);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;background:none;border:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 #cub.res svg{animation:buzz .08s linear infinite}
-@media (prefers-reduced-motion:reduce){#cub.res svg{animation:none}#mag.res .mb{animation:none}#mag.res .wv path{animation:none;opacity:.8}}
+@media (prefers-reduced-motion:reduce){#cub.res svg{animation:none}}
 .mm{stroke:var(--glass);stroke-width:.035}
 
 .tape [data-part]{touch-action:none;cursor:move}
 .tape [data-part=case]{cursor:grab}
 .tape [data-part=lock]{cursor:pointer}
+body.tape .v3 canvas{cursor:default}
+body.tdrag,body.tdrag *{cursor:grabbing!important}
 @media(min-width:981px) and (min-height:700px){.kit{position:sticky;top:0;z-index:5}}
 @media(max-width:980px){.app,.app.half,.story{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage svg{height:clamp(260px,52vh,420px)}#s2{height:auto;aspect-ratio:50/38.5}.bar{font-size:14px}}
@@ -286,14 +295,14 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <div class="app">
 <div>
 <div class="stage">
-<div class="pick" id="pick"></div><div class="kit"><div class="tbox" data-open="1"><button class="tlid" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v10H3zM8 9V6h8v3M3 13h18M10 13v2h4v-2"/></svg>工具箱<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="tray tools" id="tools"></div></div></div><div id="cub" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none"/></svg></div><div class="fctl" id="tapCtl" hidden><span>水龍頭</span><input type="range" min="0" max="100" value="0" aria-label="水龍頭流速"></div><div class="fctl" id="drainCtl" hidden><span>排水</span><input type="range" min="0" max="100" value="0" aria-label="排水流速"></div><div id="mag" aria-hidden="true"><svg viewBox="-16 -16 64 64" width="64" height="64"><g class="wv"><path d="M2 6Q-1 12 2 18"/><path d="M-2 3Q-7 12-2 21"/><path d="M-6 0Q-13 12-6 24"/><path d="M30 6Q33 12 30 18"/><path d="M34 3Q39 12 34 21"/><path d="M38 0Q45 12 38 24"/></g><g class="mb"><path d="M7 23V12a9 9 0 0 1 18 0v11h-6V12a3 3 0 0 0-6 0v11z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 18h6v5H7zM19 18h6v5h-6z" fill="#000"/></g><path class="att" d="M8.5 26v3M16 26.5v4M23.5 26v3" stroke="#e0262b" stroke-width="1.8" stroke-linecap="round"/></svg></div><svg id="s2" class="meas" viewBox="-1 -35 50 38.5" role="img" aria-label="圓柱形容器與道具"><g id="all2"><g class="sc" id="sc2"></g></g><g id="tvTok" hidden></g><g id="ghost" pointer-events="none"></g></svg>
+<div class="pick" id="pick"></div><div class="kit"><div class="tbox" data-open="1"><button class="tlid" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v10H3zM8 9V6h8v3M3 13h18M10 13v2h4v-2"/></svg>工具箱<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="tray tools" id="tools"></div></div></div><div id="cub" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none"/></svg></div><div class="fctl" id="tapCtl" hidden><span>水龍頭</span><input type="range" min="0" max="100" value="0" aria-label="水龍頭流速"></div><div class="fctl" id="drainCtl" hidden><span>排水</span><input type="range" min="0" max="100" value="0" aria-label="排水流速"></div><svg id="s2" class="meas" viewBox="-1 -35 50 38.5" role="img" aria-label="圓柱形容器與道具"><g id="all2"><g class="sc" id="sc2"></g></g><g id="tvTok" hidden></g><g id="ghost" pointer-events="none"></g><g id="hl3" pointer-events="none"></g></svg>
 <div class="bar">
 <label for="bA">底面積 <input type="range" id="bA" min="60" max="200" step="10" value="100"> <output id="oA" class="num">100 cm²</output></label>
 <label for="bH">容器高 <input type="range" id="bH" min="15" max="30" step="1" value="20"> <output id="oH" class="num">20 cm</output></label>
 <span>水位 <output id="oL" class="num lvl">0.00 cm</output></span>
 <button class="btn" id="dump">把水倒光</button>
 </div>
-<p class="msg" id="msg">打開工具箱的「抓取物件」,用磁鐵把待測物拖進或拖出容器。左上角可以切換待測物。</p>
+<p class="msg" id="msg">按住待測物就能把它拖進或拖出容器。左上角可以切換待測物。</p>
 </div>
 </div>
 <aside>
@@ -301,9 +310,11 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <p class="fb ok" id="mDone" hidden></p>
 <h2 id="mT"></h2>
 <p id="mX"></p>
-<div id="edHost2"></div>
-<div class="ans" id="mRow"><label for="mAns">答案</label><input type="text" id="mAns" inputmode="decimal" autocomplete="off"><span>cm³</span><button class="btn pri" id="mChk">檢查</button></div>
+<div class="ans" id="mRow"><label for="mAns">答案</label><input type="text" id="mAns" inputmode="decimal" autocomplete="off"><span>cm³</span></div>
+<div class="ans" id="edHost2"><span>理由:</span><button class="btn" id="edOpen2" aria-pressed="false">✎ 數學作文編輯器</button></div>
+<div class="ans" id="mChkRow"><button class="btn pri" id="mChk">檢查</button></div>
 <p class="fb" id="mFb"></p>
+<div class="resp" id="mResp" hidden></div>
 </div>
 <div id="panelHost2"></div>
 </aside>
@@ -318,22 +329,24 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 </div>
 <aside>
 <div class="card">
-<h2>Mission:換一個浴缸</h2>
-<p>在 Act 2 中已知阿基米德的體積為 <b id="aVol" class="num">___</b>。在新浴缸(底面積 160 cm²)中,要讓水剛好淹過阿基米德(頭頂高 12 cm)。</p>
+<h2>Mission 6:換一個浴缸</h2>
+<p>在 Mission 5 中已知阿基米德的體積為 <b id="aVol" class="num">___</b>。在新浴缸(底面積 160 cm²)中,要讓水剛好淹過阿基米德(頭頂高 12 cm)。</p>
 <p><b>Q1.</b> 比起原來的浴缸(底面積 100 cm²),需要比較多的水還是比較少?</p>
 <div class="choice" id="q1"><button class="btn" data-v="more">比較多</button><button class="btn" data-v="less">比較少</button><button class="btn" data-v="same">一樣多</button></div>
 <p class="fb" id="q1Fb"></p>
+<div class="resp" id="q1Resp" hidden></div>
+<div id="q2Box" hidden>
 <p><b>Q2.</b> 所需的水量為何?</p>
 <div class="glass"><svg id="hg" viewBox="0 0 40 60" aria-hidden="true"></svg>
 <div><div class="clock" id="clock">5:00</div><p style="margin:2px 0;color:var(--muted)">計時 5 分鐘,每過 1 分鐘會給 1 個提示。</p></div></div>
 <ol class="hints" id="hints"></ol>
-<div class="ans"><label for="q2">(1) 答案:</label><input type="text" id="q2" inputmode="decimal" autocomplete="off"><span>cm³</span><button class="btn" id="q2Pour">倒倒看</button></div>
+<div class="ans"><label for="q2">(1) 答案:</label><input type="text" id="q2" inputmode="decimal" autocomplete="off"><span>cm³</span></div>
 <div class="ans"><span>(2) 說明你的理由或算式。</span><button class="btn" id="q2Ed" aria-pressed="false">數學文字編輯器</button></div>
-<div id="edHost3"></div>
 <div class="ans"><span>(3) 上傳答案與理由。</span><button class="btn gold" id="q2Chk">上傳</button></div>
 <p class="fb" id="q2Fb"></p>
-<p id="q2Next" hidden>可以修改答案或理由後重新上傳,或直接看詳解。 <button class="btn" id="q2SolB">看詳解</button></p>
+<div class="resp" id="q2Resp" hidden></div>
 <p class="hand" id="q2Sol" hidden>目標:水要淹到阿基米德的頭頂,水位 12 cm。<br>如果浴缸裡全部都是水:160 × 12 = 1920 cm³。<br>阿基米德的體積是 400 cm³,這部分不用裝水。<br>所需的水量 = 1920 − 400 = 1520 cm³。</p>
+</div>
 </div>
 <div id="panelHost3"></div>
 </aside>
@@ -343,7 +356,7 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <section id="eureka" class="act" hidden>
 <div class="app half">
 <div>
-<div class="stage">
+<div class="stage"><div class="kit"><div class="tbox" data-open="1"><button class="tlid" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v10H3zM8 9V6h8v3M3 13h18M10 13v2h4v-2"/></svg>工具箱<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="tray tools" id="toolsE"></div></div></div>
 <div class="ititle">Imagination</div><svg id="s4" viewBox="-3 -19 30 22.5" role="img" aria-label="Imagination 動畫:阿基米德像沙雕崩解成沙"><g class="bk"></g><g class="gr"></g><g class="fr"></g></svg>
 <svg id="s4h" viewBox="0 -14 160 126" role="img" aria-label="手繪圖:水淹過阿基米德的頭,高度 H;阿基米德崩解成沙,沙的高度 h" hidden></svg>
 <div class="bar"><div class="steps" id="steps"></div></div>
@@ -361,24 +374,27 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <p class="mantra" id="mantra" translate="no"></p>
 <div class="pass">
 <h3>通關:大聲唸出口訣,錄音後上傳</h3>
-<div class="ans"><button class="btn" id="recBtn">● 開始錄音</button><button class="btn gold" id="recUp" disabled>上傳</button></div>
-<p class="heard" id="recH" hidden><span>聽到:</span><span id="recT" translate="no"></span></p>
-<audio id="recA" controls hidden></audio>
-<p id="recFb" class="fb"></p>
+<div class="ans"><button class="btn" id="recOpen">開啟錄音筆</button></div>
+<p id="recSt" class="fb"></p>
 </div>
 </div>
 </aside>
 </div>
 </section>
 
-<dialog id="pad" aria-label="繪圖板">
+<section class="panel ftool" id="pRec" hidden role="dialog" aria-label="錄音筆"><h3>錄音筆</h3>
+<div class="ans"><button class="btn" id="recBtn">● 開始錄音</button><button class="btn gold" id="recUp" disabled>上傳</button></div>
+<p class="heard" id="recH" hidden><span>聽到:</span><span id="recT" translate="no"></span></p>
+<audio id="recA" controls hidden></audio>
+<p id="recFb" class="fb"></p></section>
+<section class="ftool" id="pad" hidden role="dialog" aria-label="繪圖板">
 <div class="padbar"><b>繪圖板</b>
 <span class="sw" id="padCol"><button data-c="#2547a8" style="--c:#2547a8" class="on" aria-label="藍色筆"></button><button data-c="#10233a" style="--c:#10233a" aria-label="黑色筆"></button><button data-c="#c4302b" style="--c:#c4302b" aria-label="紅色筆"></button><button data-c="#d99a00" style="--c:#d99a00" aria-label="金色筆"></button></span>
 <button class="btn on" data-w="4">細筆</button><button class="btn" data-w="10">粗筆</button><button class="btn" data-w="0">橡皮擦</button>
 <button class="btn" id="padUndo">復原</button><button class="btn" id="padClr">清除</button><button class="btn" id="padSave">存檔</button><button class="btn gold" id="padUp">上傳</button><button class="btn" id="padX">關閉</button></div>
 <canvas id="padC" width="1200" height="800" aria-label="繪圖區"></canvas>
 <p id="padFb" class="fb"></p>
-</dialog>
+</section>
 
 <section id="teacher" class="act" hidden>
 <div class="card tview">
@@ -402,7 +418,8 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <div class="ans"><label for="p1">(1)</label><input type="text" id="p1" inputmode="decimal" autocomplete="off"><span>cm³</span></div>
 <div class="ans"><label for="p2">(2)</label><input type="text" id="p2" inputmode="decimal" autocomplete="off"><span>cm</span><button class="btn pri" id="pChk">檢查</button></div>
 <p class="fb" id="pFb"></p>
-<details><summary>看詳解</summary><p class="hand">(1) 目標:水位 6 cm。全部是水要 100 × 6 = 600 cm³,立方體占 6³ = 216 cm³,所以至少要 600 − 216 = 384 cm³。<br>(2) 取出立方體,水量不變:384 ÷ 100 = 3.84 cm。</p></details>
+<div class="resp" id="pResp" hidden></div>
+<p class="hand" id="pSol" hidden>(1) 目標:水位 6 cm。全部是水要 100 × 6 = 600 cm³,立方體占 6³ = 216 cm³,所以至少要 600 − 216 = 384 cm³。<br>(2) 取出立方體,水量不變:384 ÷ 100 = 3.84 cm。</p>
 </div>
 <p style="text-align:right;margin:0"><button class="btn" id="reset">重設全部進度</button></p>
 </aside>
@@ -411,12 +428,12 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 
 <div id="panels">
 <section class="panel" id="pCalc" hidden><h3>計算機</h3><div class="calc" id="calc"><input type="text" id="cD" aria-label="計算機顯示" inputmode="decimal" autocomplete="off"></div></section>
-<section class="pop" id="pThree" hidden><div class="pophd" id="popHd"><h3>三視圖</h3><div class="chips"></div><button class="btn pbtn" id="popTape" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="2"/><path d="M18 13h4v4h-4"/></svg>皮尺</button><button class="btn pbtn" id="popLens" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>放大鏡</button><button class="btn pbtn" id="popM" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>視窗最大化</span></button><button class="popx" id="popX" aria-label="關閉三視圖">×</button></div><div id="v3ui"><div class="v3" id="tv3"><canvas id="cv3" aria-label="立體模型,拖曳旋轉"></canvas><svg class="ov" id="sv3" viewBox="-10 -6 20 12"><g class="tape" id="tp3"></g></svg><div id="lens3" hidden aria-hidden="true"><canvas></canvas><svg><use href="#tp3"/></svg></div><span class="v3h">拖曳旋轉 · 滾輪縮放</span></div><div class="vbtn" id="vbtn"><button class="btn" data-view="top">俯視圖</button><button class="btn on" data-view="iso">鳥瞰圖</button><button class="btn" data-view="front">正視圖</button><button class="btn" data-view="right">右視圖</button><button class="btn" data-view="reset">回到初始位置</button></div><div class="crow"><label class="chk" for="vAuto"><input type="checkbox" id="vAuto"> 自動旋轉</label><label class="chk" for="vLab"><input type="checkbox" id="vLab"> 顯示尺寸</label><label class="chk" for="vHide"><input type="checkbox" id="vHide"> 隱藏放入水中的物體</label></div></div><div class="tv" id="tv"></div></section>
+<section class="pop" id="pThree" hidden><div class="pophd" id="popHd"><h3>三視圖</h3><div class="chips"></div><button class="btn pbtn" id="popTape" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="2"/><path d="M18 13h4v4h-4"/></svg>皮尺</button><button class="btn pbtn" id="popLens" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg>放大鏡</button><button class="btn pbtn" id="popM" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>視窗最大化</span></button><button class="popx" id="popX" aria-label="關閉三視圖">×</button></div><div id="v3ui"><div class="v3" id="tv3"><canvas id="cv3" aria-label="立體模型,拖曳旋轉"></canvas><svg class="ov" id="sv3" viewBox="-10 -6 20 12"><g class="tape" id="tp3"></g></svg><div id="lens3" hidden aria-hidden="true"><canvas></canvas><svg><use href="#tp3"/></svg></div><span class="v3h">拖曳旋轉 · 滾輪縮放</span><div class="vbtn" id="vbtn"><button class="btn" data-view="top">俯視</button><button class="btn on" data-view="iso" title="鳥瞰圖(重設)" aria-label="鳥瞰圖(重設)"><svg class="vcube" viewBox="0 0 30 31" aria-hidden="true"><path d="M2 9H22V29H2Z M2 9L8 4H28L22 9 M22 29L28 24V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="btn" data-view="front">正視</button><button class="btn" data-view="right">右視</button></div></div><div class="crow"><label class="chk" for="vAuto"><input type="checkbox" id="vAuto"> 自動旋轉</label><label class="chk" for="vLab"><input type="checkbox" id="vLab"> 顯示測量值</label><label class="chk" for="vHide"><input type="checkbox" id="vHide"> 隱藏放入水中的物體</label></div></div><div class="tv" id="tv"></div></section>
 <section class="panel" id="pEd" hidden><h3>數學作文(上傳答案與詳解)</h3>
 <select id="edM" hidden aria-label="題目"><option value="m2">Mission 2 用水量立方體</option><option value="m3">Mission 3 換個方法</option><option value="m5">Mission 5 阿基米德</option><option value="a3">Act 3 新浴缸</option></select>
 <div class="sym" id="sym"></div>
 <textarea id="edT" rows="6" placeholder="請在此填入你的計算與推理過程,所有算式會自動計算出答案。"></textarea>
-<div class="ans"><button class="btn gold" id="edUp">上傳</button><span id="edFb" class="fb"></span></div>
+<div class="edAct"><span class="edTip">寫完按「完成」;要上傳答案請按「檢查」。</span><button class="btn pri" id="edGo">完成</button></div>
 <div class="wall" id="wall"></div></section>
 </div>
 
@@ -435,17 +452,20 @@ const I18N=new Map([
 ["容器高",["Height","Hauteur"]],
 ["水位",["Water level","Niveau d’eau"]],
 ["把水倒光",["Empty the water","Vider l’eau"]],
-["打開工具箱的「抓取物件」,用磁鐵把待測物拖進或拖出容器。左上角可以切換待測物。",["Open “Grab” in the toolbox and use the magnet to drag the object into or out of the container. Switch objects at the top left.","Ouvrez « Saisir » dans la boîte à outils et utilisez l’aimant pour placer l’objet dans le récipient ou l’en sortir. Changez d’objet en haut à gauche."]],
+["按住待測物就能把它拖進或拖出容器。左上角可以切換待測物。",["Hold the object to drag it into or out of the container. Switch objects at the top left.","Maintenez l’objet pour le placer dans le récipient ou l’en sortir. Changez d’objet en haut à gauche."]],
 ["答案",["Answer","Réponse"]],
+["說明你的理由",["Explain your reasoning","Expliquez votre raisonnement"]],["完成",["Done","Terminé"]],["寫完按「完成」;要上傳答案請按「檢查」。",["Press “Done” when you finish writing; press “Check” to submit your answer.","Appuie sur « Terminé » quand tu as fini d’écrire ; appuie sur « Vérifier » pour envoyer ta réponse."]],
+["請填入答案(數字),並寫下你的理由。",["Enter your answer (a number) and write your reasoning.","Entrez votre réponse (un nombre) et écrivez votre raisonnement."]],
+["請在答案欄填入數字。",["Enter a number in the answer box.","Entrez un nombre dans la case réponse."]],
+["請在理由欄寫下你的理由或算式。",["Write your reasoning or calculation in the reasoning box.","Écrivez votre raisonnement ou votre calcul dans la case prévue."]],
 ["檢查",["Check","Vérifier"]],
-["Mission:換一個浴缸",["Mission: a new bathtub","Mission : une nouvelle baignoire"]],
-["在 Act 2 中已知阿基米德的體積為",["In Act 2 we found that the volume of Archimedes is","Dans l’acte 2, on a trouvé que le volume d’Archimède est"]],
+["Mission 6:換一個浴缸",["Mission 6: a new bathtub","Mission 6 : une nouvelle baignoire"]],
+["在 Mission 5 中已知阿基米德的體積為",["In Mission 5 we found that the volume of Archimedes is","Dans la Mission 5, on a trouvé que le volume d’Archimède est"]],
 ["。在新浴缸(底面積 160 cm²)中,要讓水剛好淹過阿基米德(頭頂高 12 cm)。",[". In the new bathtub (base area 160 cm²), the water must just cover Archimedes (top of head 12 cm).",". Dans la nouvelle baignoire (aire de base 160 cm²), l’eau doit juste recouvrir Archimède (haut de la tête à 12 cm)."]],
 ["比起原來的浴缸(底面積 100 cm²),需要比較多的水還是比較少?",["Compared with the old bathtub (base area 100 cm²), do we need more water or less?","Par rapport à l’ancienne baignoire (aire de base 100 cm²), faut-il plus ou moins d’eau ?"]],
 ["比較多",["More","Plus"]],
 ["比較少",["Less","Moins"]],
 ["一樣多",["The same","Autant"]],
-["倒倒看",["Pour it","Verser"]],
 ["所需的水量為何?",["How much water is needed?","Quelle quantité d’eau faut-il ?"]],
 ["計時 5 分鐘,每過 1 分鐘會給 1 個提示。",["5-minute timer: one hint appears every minute.","Minuteur de 5 minutes : un indice apparaît chaque minute."]],
 ["時間到",["Time’s up","Temps écoulé"]],
@@ -455,7 +475,6 @@ const I18N=new Map([
 ["(3) 上傳答案與理由。",["(3) Upload your answer and reasoning.","(3) Envoyez votre réponse et votre raisonnement."]],
 ["請在 (1) 填入答案。",["Enter your answer in (1).","Saisissez votre réponse en (1)."]],
 ["請在 (2) 按「數學文字編輯器」寫下你的理由或算式。",["In (2), press “Math text editor” and write your reasoning or calculation.","En (2), appuyez sur « Éditeur de texte mathématique » et écrivez votre raisonnement ou votre calcul."]],
-["可以修改答案或理由後重新上傳,或直接看詳解。",["You can fix your answer or reasoning and upload again, or see the solution.","Vous pouvez corriger votre réponse ou votre raisonnement et renvoyer, ou voir la solution."]],
 ["目標:水要淹到阿基米德的頭頂,水位 12 cm。",["Goal: the water must cover Archimedes’ head, a level of 12 cm.","Objectif : l’eau doit recouvrir la tête d’Archimède, un niveau de 12 cm."]],
 ["如果浴缸裡全部都是水:160 × 12 = 1920 cm³。",["If the tub were all water: 160 × 12 = 1920 cm³.","Si la baignoire n’était que de l’eau : 160 × 12 = 1920 cm³."]],
 ["阿基米德的體積是 400 cm³,這部分不用裝水。",["Archimedes’ volume is 400 cm³; that part needs no water.","Le volume d’Archimède est de 400 cm³ ; cette partie n’a pas besoin d’eau."]],
@@ -467,7 +486,21 @@ const I18N=new Map([
 ["攻克!",["conquered!","conquis !"]],
 ["全部關卡都攻克了!",["All stages conquered!","Toutes les étapes sont conquises !"]],
 ["點這裡進入下一關",["Click here for the next stage","Cliquez ici pour l’étape suivante"]],
-["看詳解",["See the solution","Voir la solution"]],
+["看過答案",["saw the answer","a vu la réponse"]],["為什麼?",["Why?","Pourquoi ?"]],["繼續",["Continue","Continuer"]],["看答案",["See answer","Voir la réponse"]],["再試一次",["Try again","Réessayer"]],["略過說明",["Skip explanation","Passer l’explication"]],
+["正確!",["Correct!","Correct !"]],["不正確。",["Not correct.","Incorrect."]],["正確答案:比較多",["Correct answer: more","Bonne réponse : plus"]],["正確答案:1520 cm³",["Correct answer: 1520 cm³","Bonne réponse : 1520 cm³"]],["正確答案:(1) 384 cm³;(2) 3.84 cm",["Correct answer: (1) 384 cm³; (2) 3.84 cm","Bonne réponse : (1) 384 cm³ ; (2) 3,84 cm"]],
+["新浴缸比較寬。兩個浴缸都要淹到 12 cm,阿基米德占掉的體積一樣,所以寬的浴缸要裝更多水。",["The new bathtub is wider. Both must be filled to 12 cm and Archimedes takes up the same volume, so the wider one needs more water.","La nouvelle baignoire est plus large. Les deux doivent être remplies jusqu’à 12 cm et Archimède occupe le même volume : la plus large demande plus d’eau."]],
+["立方體的邊長是 6 cm。",["The cube’s edge is 6 cm.","L’arête du cube mesure 6 cm."]],["體積 = 6 × 6 × 6 = 216 cm³。",["Volume = 6 × 6 × 6 = 216 cm³.","Volume = 6 × 6 × 6 = 216 cm³."]],
+["放進立方體後,水位升高的部分就是立方體的體積。",["After the cube goes in, the extra water height is the cube’s volume.","Quand on met le cube, la hausse de l’eau correspond au volume du cube."]],
+["水位升高的高度 × 底面積 = 立方體的體積。",["Rise in water level × base area = volume of the cube.","Hausse du niveau × aire de base = volume du cube."]],
+["例如底面積 100 cm² 時水位升高 2.16 cm:100 × 2.16 = 216 cm³。",["E.g. with base area 100 cm² the level rises 2.16 cm: 100 × 2.16 = 216 cm³.","Par ex. avec une aire de base de 100 cm², le niveau monte de 2,16 cm : 100 × 2,16 = 216 cm³."]],
+["水剛好淹過立方體時,拿出立方體,水位下降的部分就是立方體的體積。",["With the water just covering the cube, take the cube out: the drop in level is the cube’s volume.","L’eau recouvrant juste le cube, retirez-le : la baisse du niveau correspond au volume du cube."]],
+["水位下降的高度 × 底面積 = 立方體的體積。",["Drop in water level × base area = volume of the cube.","Baisse du niveau × aire de base = volume du cube."]],
+["例如底面積 100 cm² 時水位下降 2.16 cm:100 × 2.16 = 216 cm³。",["E.g. with base area 100 cm² the level drops 2.16 cm: 100 × 2.16 = 216 cm³.","Par ex. avec une aire de base de 100 cm², le niveau baisse de 2,16 cm : 100 × 2,16 = 216 cm³."]],
+["長方體的長、寬、高要從不同的視圖量:5 cm、4 cm、8 cm。",["Measure the cuboid’s length, width and height in different views: 5 cm, 4 cm, 8 cm.","Mesurez la longueur, la largeur et la hauteur du pavé dans des vues différentes : 5 cm, 4 cm, 8 cm."]],
+["體積 = 5 × 4 × 8 = 160 cm³。",["Volume = 5 × 4 × 8 = 160 cm³.","Volume = 5 × 4 × 8 = 160 cm³."]],
+["阿基米德的形狀不規則,要用水測量。",["Archimedes has an irregular shape, so measure him with water.","Archimède a une forme irrégulière : mesurez-le avec l’eau."]],
+["讓水淹過他的頭,水位升高的高度 × 底面積 = 阿基米德的體積。",["Let the water cover his head: rise in level × base area = his volume.","Laissez l’eau recouvrir sa tête : hausse du niveau × aire de base = son volume."]],
+["例如底面積 100 cm² 時水位升高 4 cm:100 × 4 = 400 cm³。",["E.g. with base area 100 cm² the level rises 4 cm: 100 × 4 = 400 cm³.","Par ex. avec une aire de base de 100 cm², le niveau monte de 4 cm : 100 × 4 = 400 cm³."]],
 ["(1) 目標:水位 6 cm。全部是水要 100 × 6 = 600 cm³,立方體占 6³ = 216 cm³,所以至少要 600 − 216 = 384 cm³。",["(1) Goal: water level 6 cm. All water would be 100 × 6 = 600 cm³; the cube takes 6³ = 216 cm³, so at least 600 − 216 = 384 cm³.","(1) But : niveau d’eau 6 cm. Tout en eau : 100 × 6 = 600 cm³ ; le cube occupe 6³ = 216 cm³, donc au moins 600 − 216 = 384 cm³."]],
 ["(2) 取出立方體,水量不變:384 ÷ 100 = 3.84 cm。",["(2) Take out the cube; the amount of water stays the same: 384 ÷ 100 = 3.84 cm.","(2) On retire le cube ; la quantité d’eau ne change pas : 384 ÷ 100 = 3.84 cm."]],
 ["重設全部進度",["Reset all progress","Réinitialiser la progression"]],
@@ -484,9 +517,12 @@ const I18N=new Map([
 ["正視圖",["Front view","Vue de face"]],
 ["右視圖",["Right view","Vue de droite"]],
 ["側視圖",["Side view","Vue de côté"]],
-["回到初始位置",["Reset view","Vue initiale"]],
+["俯視",["Top","Dessus"]],["正視",["Front","Face"]],["右視",["Right","Droite"]],
+["皮尺放回工具箱了。",["The tape is back in the toolbox.","Le mètre est rangé dans la boîte à outils."]],
+["鳥瞰圖(重設)",["Bird’s-eye (Reset)","Vue en perspective (réinitialiser)"]],
 ["自動旋轉",["Auto-rotate","Rotation auto"]],
-["顯示尺寸",["Show sizes","Afficher les dimensions"]],
+["顯示測量值",["Show Measurements","Afficher les mesures"]],
+["通關後才能使用:先自己用皮尺或水量一次。",["Available after you pass: measure it yourself first with the tape or water.","Disponible après réussite : mesurez d’abord vous-même avec le mètre ou l’eau."]],
 ["隱藏放入水中的物體",["Hide the object in the water","Masquer l’objet dans l’eau"]],
 ["數學作文(上傳答案與詳解)",["Math writing (upload your answer and working)","Rédaction mathématique (envoyez réponse et démarche)"]],
 ["Mission 2 用水量立方體",["Mission 2 Measure the cube with water","Mission 2 Mesurer le cube avec l’eau"]],
@@ -550,16 +586,15 @@ const I18N=new Map([
 ["容器",["Container","Récipient"]],
 ["待測物",["Object","Objet"]],
 ["Mission 1:用皮尺測量立方體的體積",["Mission 1: Measure the cube’s volume with the tape","Mission 1 : Mesurer le volume du cube avec le mètre"]],
-["按「三視圖」,滑鼠會變成立方體圖示,移到立方體上(圖示會振動)按一下,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(要在三視圖視窗切換到正視圖、俯視圖或右視圖才能量)。立方體的體積是多少?",["Press “3 views”: the pointer becomes a cube icon. Move it onto the cube (the icon vibrates) and click to see its views. Then press “Tape”, place the grey hook at the start point, pull the red case and read the scale (measure in the 3 views window, in the front, top or right view). What is the volume of the cube?","Appuyez sur « 3 vues » : le pointeur devient une icône de cube. Placez-la sur le cube (l’icône vibre) et cliquez pour voir ses vues. Puis appuyez sur « Mètre », placez le crochet gris au point de départ, tirez le boîtier rouge et lisez la graduation (dans la fenêtre des 3 vues, en vue de face, de dessus ou de droite). Quel est le volume du cube ?"]],
+["從工具箱拿出「三視圖」,把立方體圖示拖到立方體上,輪廓發光時放開,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(要在三視圖視窗切換到正視圖、俯視圖或右視圖才能量)。立方體的體積是多少?",["Take “3 views” out of the toolbox and drag the cube icon onto the cube; let go when its outline glows to see its views. Then press “Tape”, place the grey hook at the start point, pull the red case and read the scale (measure in the 3 views window, in the front, top or right view). What is the volume of the cube?","Sortez « 3 vues » de la boîte à outils et faites glisser l’icône du cube sur le cube ; relâchez quand son contour brille pour voir ses vues. Puis appuyez sur « Mètre », placez le crochet gris au point de départ, tirez le boîtier rouge et lisez la graduation (dans la fenêtre des 3 vues, en vue de face, de dessus ou de droite). Quel est le volume du cube ?"]],
 ["Mission 2:用水測量立方體的體積",["Mission 2: Measure the cube’s volume with water","Mission 2 : Mesurer le volume du cube avec l’eau"]],
-["點水龍頭先放一些水(要夠深,立方體放進去後要被淹過),記下水位;再把立方體放進水裡,看水位升高多少。升高的水量就是立方體的體積。寫好數學作文並上傳後再作答。",["Click the tap and pour in some water (deep enough to cover the cube) and note the level. Put the cube in and see how much the water rises. The volume of the rise is the volume of the cube. Write and upload your math writing, then answer.","Cliquez sur le robinet et versez de l’eau (assez pour recouvrir le cube) et notez le niveau. Mettez le cube et regardez de combien l’eau monte. Ce volume est celui du cube. Rédigez et envoyez votre rédaction, puis répondez."]],
+["點水龍頭先放一些水(要夠深,立方體放進去後要被淹過),記下水位;再把立方體放進水裡,看水位升高多少。求出立方體的體積,並說明你的理由。",["Click the tap and pour in some water (deep enough to cover the cube) and note the level. Put the cube in and see how much the water rises. Find the volume of the cube and explain your reasoning.","Cliquez sur le robinet et versez de l’eau (assez pour recouvrir le cube) et notez le niveau. Mettez le cube et regardez de combien l’eau monte. Trouvez le volume du cube et expliquez votre raisonnement."]],
 ["Mission 3:用不同的方式測量立方體的體積",["Mission 3: Measure the cube’s volume another way","Mission 3 : Mesurer le volume du cube autrement"]],
-["把水倒光。先把立方體放進空容器,慢慢加水,直到水剛好淹過立方體的頂(水龍頭的流速調慢比較好控制);再把立方體拿出來,看水位降到多少。兩個水位的差,就是移出的立體的體積所占的高度。",["Empty the water. Put the cube in the empty container and slowly add water until it just covers the top of the cube (a slow flow is easier to control). Then take the cube out and see where the level drops to. The difference between the two levels is the height taken up by the cube’s volume.","Videz l’eau. Mettez le cube dans le récipient vide et ajoutez lentement de l’eau jusqu’à recouvrir juste le haut du cube (un débit lent est plus facile à contrôler). Retirez le cube et regardez jusqu’où le niveau descend. La différence des deux niveaux est la hauteur occupée par le volume du cube."]],
+["把水倒光。先把立方體放進空容器,慢慢加水,直到水剛好淹過立方體的頂(水龍頭的流速調慢比較好控制);再把立方體拿出來,看水位降到多少。求出立方體的體積,並說明你的理由。",["Empty the water. Put the cube in the empty container and slowly add water until it just covers the top of the cube (a slow flow is easier to control). Then take the cube out and see where the level drops to. Find the volume of the cube and explain your reasoning.","Videz l’eau. Mettez le cube dans le récipient vide et ajoutez lentement de l’eau jusqu’à recouvrir juste le haut du cube (un débit lent est plus facile à contrôler). Retirez le cube et regardez jusqu’où le niveau descend. Trouvez le volume du cube et expliquez votre raisonnement."]],
 ["Mission 4:測量長方體的體積",["Mission 4: Measure the cuboid’s volume","Mission 4 : Mesurer le volume du pavé droit"]],
 ["在舞台左上角點「長方體」切換待測物。用「三視圖」點長方體,用皮尺量(長、寬、高要從不同的視圖量),或用水,測出它的體積。",["Click “Cuboid” at the top left of the stage. Use “3 views” to click it and measure with the tape (length, width and height come from different views), or use water, to find its volume.","Cliquez sur « Pavé droit » en haut à gauche de la scène. Avec « 3 vues », cliquez dessus et mesurez avec le mètre (longueur, largeur et hauteur viennent de vues différentes), ou utilisez l’eau, pour trouver son volume."]],
 ["Mission 5:測量阿基米德的體積",["Mission 5: Measure the volume of Archimedes","Mission 5 : Mesurer le volume d’Archimède"]],
-["在舞台左上角點「阿基米德」切換待測物。他的形狀不規則,皮尺量不出體積。請用水測出他的體積(要讓水淹過他的頭),寫好數學作文上傳後再作答。",["Click “Archimedes” at the top left of the stage. His shape is irregular, so the tape can’t give his volume. Use water to find it (the water must cover his head). Write and upload your math writing, then answer.","Cliquez sur « Archimède » en haut à gauche de la scène. Sa forme est irrégulière : le mètre ne suffit pas. Utilisez l’eau (elle doit recouvrir sa tête). Rédigez et envoyez votre rédaction, puis répondez."]],
-["抓取物件",["Grab","Saisir"]],
+["在舞台左上角點「阿基米德」切換待測物。他的形狀不規則,皮尺量不出體積,請用水測量(要讓水淹過他的頭)。求出阿基米德的體積,並說明你的理由。",["Click “Archimedes” at the top left of the stage. His shape is irregular, so the tape can’t give his volume: use water (the water must cover his head). Find the volume of Archimedes and explain your reasoning.","Cliquez sur « Archimède » en haut à gauche de la scène. Sa forme est irrégulière : le mètre ne suffit pas, utilisez l’eau (elle doit recouvrir sa tête). Trouvez le volume d’Archimède et expliquez votre raisonnement."]],
 ["容器太窄,放不進去。請把底面積調大。",["The container is too narrow. Make the base area bigger.","Le récipient est trop étroit. Augmentez l’aire de base."]],
 ["水溢出來了!溢出的水不見了,水位停在容器口。",["The water overflowed! The extra water is gone and the level stays at the rim.","L’eau a débordé ! Le surplus est perdu et le niveau reste au bord."]],
 ["水滿到容器口了,水龍頭自動關上。",["The water reached the rim; the tap turned off.","L’eau a atteint le bord ; le robinet s’est fermé."]],
@@ -576,31 +611,31 @@ const I18N=new Map([
 ["容器裡沒有水可以排。",["There is no water to drain.","Il n’y a pas d’eau à vider."]],
 ["水排光了,排水閥自動關上。",["All the water has drained; the drain closed.","Toute l’eau s’est écoulée ; la vidange s’est fermée."]],
 ["水倒光了。",["The water has been emptied.","L’eau a été vidée."]],
-["先打開工具箱裡的「抓取物件」,再用磁鐵把物體吸起來。",["First open “Grab” in the toolbox, then pick the object up with the magnet.","Ouvrez d’abord « Saisir » dans la boîte à outils, puis attrapez l’objet avec l’aimant."]],
-["抓取物件:磁鐵靠近物體時會振動、發出共振波,按住就能把物體拖進或拖出容器。",["Grab: the magnet vibrates and sends out waves near an object. Hold to drag it into or out of the container.","Saisir : l’aimant vibre et émet des ondes près d’un objet. Maintenez pour le placer dans le récipient ou l’en sortir."]],
-["抓取物件收起來了。",["Grab is off.","Saisir est désactivé."]],
 ["皮尺:把灰色尺頭移到物體邊緣,會自動對齊邊緣(邊緣變綠);再拉紅色尺盒,皮尺會沿著垂直邊緣的方向拉出。放手皮尺就停住,雙擊皮尺可整個收回。",["Tape: move the grey hook to an edge and it snaps to it (the edge turns green). Pull the red case and the tape comes out perpendicular to the edge. Let go and it stays; double-click the tape to roll it back.","Mètre : approchez le crochet gris d’un bord, il s’y aligne (le bord devient vert). Tirez le boîtier rouge : le ruban sort perpendiculairement au bord. Lâchez, il reste ; double-cliquez pour l’enrouler."]],
 ["皮尺收起來了。",["Tape put away.","Mètre rangé."]],
 ["放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。",["Magnifier: drag it over the water surface, an edge or the tape, line up the red line and read the scale (each small mark is 1 mm).","Loupe : faites-la glisser sur la surface de l’eau, un bord ou le mètre, alignez la ligne rouge et lisez la graduation (chaque petit trait = 1 mm)."]],
 ["放大鏡收起來了。",["Magnifier put away.","Loupe rangée."]],
-["三視圖:把立方體圖示移到待測物或容器上,圖示振動時按一下,就會打開三視圖。",["3 views: move the cube icon onto the object or the container; when it vibrates, click to open the 3 views.","3 vues : placez l’icône de cube sur l’objet ou le récipient ; quand elle vibre, cliquez pour ouvrir les 3 vues."]],
+["三視圖:把立方體圖示拖到待測物或容器上,輪廓發光時放開,就會打開三視圖。",["3 views: drag the cube icon onto the object or the container and let go when its outline glows to open the 3 views.","Trois vues : faites glisser l’icône du cube sur l’objet ou le récipient et relâchez quand son contour brille pour ouvrir les trois vues."]],
+["三視圖工具放回工具箱了。",["The 3-view tool is back in the toolbox.","L’outil trois vues est rangé dans la boîte à outils."]],
+["錄音筆",["Recorder","Enregistreur"]],
+["開啟錄音筆",["Open recorder","Ouvrir l’enregistreur"]],
+["✎ 數學作文編輯器",["✎ Math writing editor","✎ Éditeur de rédaction"]],
+["理由:",["Reasoning:","Raisonnement :"]],
+["這一題不用寫數學作文。",["This question doesn’t need math writing.","Cette question ne demande pas de rédaction."]],
 ["把立方體圖示移到待測物或容器上,振動時再按。",["Move the cube icon onto the object or the container, and click when it vibrates.","Placez l’icône de cube sur l’objet ou le récipient, et cliquez quand elle vibre."]],
 ["三視圖打開了。要看別的物體,關掉視窗再按一次「三視圖」。",["3 views opened. To see another object, close the window and press “3 views” again.","3 vues ouvertes. Pour voir un autre objet, fermez la fenêtre et appuyez de nouveau sur « 3 vues »."]],
 ["測量長度要在三視圖的正視圖、俯視圖或右視圖進行。請先按「三視圖」打開視窗。",["Measure lengths in the front, top or right view of the 3 views window. Press “3 views” first.","Mesurez les longueurs en vue de face, de dessus ou de droite dans la fenêtre des 3 vues. Appuyez d’abord sur « 3 vues »."]],
 ["鳥瞰圖不能測量。請先切換到正視圖、俯視圖或右視圖。",["You can’t measure in the bird’s-eye view. Switch to the front, top or right view first.","Impossible de mesurer en vue en perspective. Passez d’abord en vue de face, de dessus ou de droite."]],
 ["視角離開了正視圖、俯視圖或右視圖,皮尺和放大鏡已收起來。",["The view is no longer front, top or right, so the tape and magnifier were put away.","La vue n’est plus de face, de dessus ou de droite : le mètre et la loupe ont été rangés."]],
 ["三視圖收起來了。",["3 views closed.","3 vues fermées."]],
-["Act 2 完成!",["Act 2 complete!","Acte 2 terminé !"]],
-["阿基米德的體積 =",["Volume of Archimedes =","Volume d’Archimède ="]],
-["。帶著這個數字前往 Act 3。",[". Take this number to Act 3.",". Emportez ce nombre à l’acte 3."]],
-["前往 Act 3 →",["Go to Act 3 →","Aller à l’acte 3 →"]],
+
+
+
+
 ["請輸入數字。",["Please enter a number.","Entrez un nombre."]],
 ["這是邊長或面積。體積 = 長 × 寬 × 高。",["That is an edge or an area. Volume = length × width × height.","C’est une arête ou une aire. Volume = longueur × largeur × hauteur."]],
 ["再試一次。",["Try again.","Réessayez."]],
 ["長方體的深度要從側視圖或俯視圖量。",["Measure the cuboid’s depth in the side or top view.","Mesurez la profondeur du pavé dans la vue de côté ou de dessus."]],
-["請先在上面的數學作文寫下過程並上傳。",["First write your working in the math writing box above and upload it.","Écrivez d’abord votre démarche dans la rédaction ci-dessus et envoyez-la."]],
-["寫完整一點再上傳。",["Write a bit more before uploading.","Écrivez un peu plus avant d’envoyer."]],
-["已上傳到下方作文牆(存在這台裝置)。",["Uploaded to the wall below (saved on this device).","Envoyé sur le mur ci-dessous (enregistré sur cet appareil)."]],
 ["錯誤",["Error","Erreur"]],
 ["___(先完成 Act 2 的 Mission 5)",["___ (finish Mission 5 in Act 2 first)","___ (terminez d’abord la mission 5 de l’acte 2)"]],
 ["原來 100 cm²",["Old 100 cm²","Ancienne 100 cm²"]],
@@ -610,8 +645,6 @@ const I18N=new Map([
 ["正確!1520 cm³。",["Correct! 1520 cm³.","Correct ! 1520 cm³."]],
 ["1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。",["1920 is the amount if the tub were all water; subtract the volume of Archimedes.","1920 est la quantité si la baignoire n’était que de l’eau ; retirez le volume d’Archimède."]],
 ["800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。",["800 is the water for the old bathtub. The new one has a base area of 160 cm².","800 est l’eau de l’ancienne baignoire. La nouvelle a une aire de base de 160 cm²."]],
-["水太多,溢出浴缸了!",["Too much water: the bathtub overflowed!","Trop d’eau : la baignoire déborde !"]],
-["先輸入你算出的水量。",["First enter the amount of water you calculated.","Entrez d’abord la quantité d’eau calculée."]],
 ["需要的水位高度為何?",["What water level is needed?","Quel niveau d’eau faut-il ?"]],
 ["如果全部都是水,水量有多少?",["If it were all water, how much water would that be?","Si tout était de l’eau, quelle quantité d’eau cela ferait-il ?"]],
 ["如果阿基米德變成液體,但不改變體積,阿基米德的形狀變成容器的形狀,此時的高度為何?",["If Archimedes turned into a liquid with the same volume, taking the shape of the container, how high would he be?","Si Archimède devenait liquide sans changer de volume, en prenant la forme du récipient, quelle serait sa hauteur ?"]],
@@ -636,17 +669,14 @@ const I18N=new Map([
 ["「Eureka!」(我發現了!)",["“Eureka!” (I have found it!)","« Eureka ! » (J’ai trouvé !)"]]
 ]);
 const PAT=[
+[/^正確答案:(.+)$/,m=>['Correct answer: '+m[1],'Bonne réponse : '+m[1]]],
 [/^底面積 ([\d.]+) cm²$/,m=>[`Base area ${m[1]} cm²`,`Aire de base ${m[1]} cm²`]],
 [/^(放入|拿出)(.+?):水位 ([\d.]+) → ([\d.]+) cm(\(容器內沒有水\))?$/,m=>{const n=tr(m[2]);return[`${m[1]==='放入'?'Put in':'Took out'} ${n}: level ${m[3]} → ${m[4]} cm${m[5]?' (no water in the container)':''}`,`${m[1]==='放入'?'Mis':'Retiré'} : ${n}, niveau ${m[3]} → ${m[4]} cm${m[5]?' (pas d’eau dans le récipient)':''}`]}],
 [/^待測物換成(.+)。$/,m=>{const n=tr(m[1]);return[`Object changed to ${n}.`,`Objet : ${n}.`]}],
 [/^(?:(Mission \d+):)?正確!([\d.]+) cm³。(?: 解鎖:(.+)!)?$/,m=>{const u=m[3]?m[3].split('、').map(tr).join(', '):'';return[`${m[1]?m[1]+': ':''}Correct! ${m[2]} cm³.${u?' Unlocked: '+u+'!':''}`,`${m[1]?m[1]+' : ':''}Correct ! ${m[2]} cm³.${u?' Débloqué : '+u+' !':''}`]}],
 [/^這是水位的變化\(cm\)。別忘了乘上底面積 ([\d.]+) cm²。$/,m=>[`That is the change in water level (cm). Don’t forget to multiply by the base area ${m[1]} cm².`,`C’est la variation du niveau (cm). N’oubliez pas de multiplier par l’aire de base ${m[1]} cm².`]],
 [/^再試一次。(.+)$/,m=>{const r=tr(m[1]);return[`Try again. ${r}`,`Réessayez. ${r}`]}],
-[/^剛好淹到頭頂!\(水位 ([\d.]+) cm\)$/,m=>[`Just covers his head! (level ${m[1]} cm)`,`Recouvre juste sa tête ! (niveau ${m[1]} cm)`]],
-[/^還沒淹過頭,水位只有 ([\d.]+) cm。$/,m=>[`Not over his head yet: the level is only ${m[1]} cm.`,`Pas encore au-dessus de sa tête : le niveau n’est que de ${m[1]} cm.`]],
-[/^水太多,水位 ([\d.]+) cm。$/,m=>[`Too much water: level ${m[1]} cm.`,`Trop d’eau : niveau ${m[1]} cm.`]],
 [/^提示 (\d+)$/,m=>[`Hint ${m[1]}`,`Indice ${m[1]}`]],
-[/^剩 (\d+) 分鐘時出現$/,m=>[`Shown with ${m[1]} min left`,`Affiché à ${m[1]} min de la fin`]],
 [/^不正確。(.*)$/,m=>{const r=m[1]?' '+tr(m[1]):'';return[`Not correct.${r}`,`Incorrect.${r}`]}],
 [/^\(1\) (.+?);\(2\) (.+)$/,m=>{const a=tr(m[1]),b=tr(m[2]);return[`(1) ${a}; (2) ${b}`,`(1) ${a} ; (2) ${b}`]}],
 [/^(立方體|長方體|阿基米德公仔)高 ([\d.]+) cm$/,m=>{const n=tr(m[1]);return[`${n} height ${m[2]} cm`,`${n} : hauteur ${m[2]} cm`]}],
@@ -679,8 +709,8 @@ function waterFor(H,A,o){let below=0,b=0;if(o)for(const[t,a]of o.layers){below+=
 const KEY='archimedes-v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 let MV=null;
-const S={A:100,Hc:20,V:0,inC:null,tapV:0,drV:0,unlocked:saved.unlocked||['cube'],done:saved.done||{},essays:saved.essays||[],a3:saved.a3||{},cur:(saved.unlocked||[]).includes(saved.cur)?saved.cur:'cube',tool:null,log:[],newT:[]};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({unlocked:S.unlocked,done:S.done,essays:S.essays,a3:S.a3,cur:S.cur}))}catch(e){}};
+const S={A:100,Hc:20,V:0,inC:null,tapV:0,drV:0,unlocked:saved.unlocked||['cube'],done:saved.done||{},essays:saved.essays||[],a3:saved.a3||{},seen:saved.seen||{},cur:(saved.unlocked||[]).includes(saved.cur)?saved.cur:'cube',tool:null,log:[],newT:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({unlocked:S.unlocked,done:S.done,seen:S.seen,essays:S.essays,a3:S.a3,cur:S.cur}))}catch(e){}};
 
 const SEAT=`<path d="M-4 0H4V-2.6Q4-4 2.6-4H-4Z" class="robe"/><ellipse cx="3.9" cy="-.35" rx=".9" ry=".4" class="skin"/><path d="M-3.6-3.9H.9L1.3-8.9Q-1-9.7-3.2-9Z" class="robe"/><path d="M-3.3-8.7L1.1-4.4" class="band"/><rect x="-1.25" y="-9.6" width=".9" height=".9" class="skin"/><path d="M.6-8.5L2-6.2L3.4-4.6" class="arm"/><circle cx="-.8" cy="-10.5" r="1.5" class="skin"/><path d="M-2.3-10.4A1.5 1.5 0 0 1-.4-12Q-1.6-11.4-1.7-10Z" class="hair"/><path d="M-.9-9.9Q.6-10.1.7-9.6Q.3-8.5-.9-8.7Z" class="hair"/><circle cx="0" cy="-10.8" r=".15" fill="#222"/><path d="M-2.2-11.2q.8-1.1 2.4-.9" class="laurel"/>`;
 const STAND=(p,up)=>`<path d="M-.7-3L${-.7+p} 0M.7-3L${.7-p} 0" class="leg"/><path d="M-2.3-2.4H2.3L1.6-12.6H-1.8Z" class="robe"/><path d="M-1.7-12.2L2-3.4" class="band"/><rect x="-.45" y="-13.3" width=".9" height="1" class="skin"/><path d="${up?'M.8-12.2L2.2-14.6L2.7-17.2':`M.9-12.2L${1.6+p*.5}-9.2L${1.9+p*.6}-7.6`}" class="arm"/><circle cx="0" cy="-14.6" r="1.8" class="skin"/><path d="M-1.8-14.5A1.8 1.8 0 0 1 .3-16.4Q-1.2-15.8-1.2-14Z" class="hair"/><path d="M-.2-14Q1.5-14.2 1.6-13.6Q1.1-12.4-.2-12.7Z" class="hair"/><circle cx=".9" cy="-14.9" r=".16" fill="#222"/><path d="M-1.6-15.5q1-1.3 2.8-1" class="laurel"/>`;
@@ -707,21 +737,24 @@ return s}
 const floor=(x0,x1)=>`<rect x="${x0}" y="0" width="${x1-x0}" height="6" fill="var(--bench)"/><line x1="${x0}" y1="0" x2="${x1}" y2="0" stroke="var(--marble2)" stroke-width=".15"/>`;
 
 const MS=[
-{id:'m1',t:'Mission 1:用皮尺測量立方體的體積',x:'按「三視圖」,滑鼠會變成立方體圖示,移到立方體上(圖示會振動)按一下,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(要在三視圖視窗切換到正視圖、俯視圖或右視圖才能量)。立方體的體積是多少?',ans:216},
-{id:'m2',t:'Mission 2:用水測量立方體的體積',x:'點水龍頭先放一些水(要夠深,立方體放進去後要被淹過),記下水位;再把立方體放進水裡,看水位升高多少。升高的水量就是立方體的體積。寫好數學作文並上傳後再作答。',ans:216,essay:true,tol:3},
-{id:'m3',t:'Mission 3:用不同的方式測量立方體的體積',x:'把水倒光。先把立方體放進空容器,慢慢加水,直到水剛好淹過立方體的頂(水龍頭的流速調慢比較好控制);再把立方體拿出來,看水位降到多少。兩個水位的差,就是移出的立體的體積所占的高度。',ans:216,essay:true,tol:3},
+{id:'m1',t:'Mission 1:用皮尺測量立方體的體積',x:'從工具箱拿出「三視圖」,把立方體圖示拖到立方體上,輪廓發光時放開,就會看到立方體的三視圖;再按「皮尺」,把灰色尺頭對準起點,再拉紅色尺盒,讀出刻度(要在三視圖視窗切換到正視圖、俯視圖或右視圖才能量)。立方體的體積是多少?',ans:216},
+{id:'m2',t:'Mission 2:用水測量立方體的體積',x:'點水龍頭先放一些水(要夠深,立方體放進去後要被淹過),記下水位;再把立方體放進水裡,看水位升高多少。求出立方體的體積,並說明你的理由。',ans:216,essay:true,tol:3},
+{id:'m3',t:'Mission 3:用不同的方式測量立方體的體積',x:'把水倒光。先把立方體放進空容器,慢慢加水,直到水剛好淹過立方體的頂(水龍頭的流速調慢比較好控制);再把立方體拿出來,看水位降到多少。求出立方體的體積,並說明你的理由。',ans:216,essay:true,tol:3},
 {id:'m4',t:'Mission 4:測量長方體的體積',x:'在舞台左上角點「長方體」切換待測物。用「三視圖」點長方體,用皮尺量(長、寬、高要從不同的視圖量),或用水,測出它的體積。',ans:160,tol:3},
-{id:'m5',t:'Mission 5:測量阿基米德的體積',x:'在舞台左上角點「阿基米德」切換待測物。他的形狀不規則,皮尺量不出體積。請用水測出他的體積(要讓水淹過他的頭),寫好數學作文上傳後再作答。',ans:400,essay:true,tol:8}
+{id:'m5',t:'Mission 5:測量阿基米德的體積',x:'在舞台左上角點「阿基米德」切換待測物。他的形狀不規則,皮尺量不出體積,請用水測量(要讓水淹過他的頭)。求出阿基米德的體積,並說明你的理由。',ans:400,essay:true,tol:8}
 ];
 const UNLOCK={m3:['box'],m4:['arch']};
 const TOOLS=[
-{k:'grab',n:'抓取物件',i:'<path d="M5 18V9a7 7 0 0 1 14 0v9h-4V9a3 3 0 0 0-6 0v9z"/><path d="M5 15h4M15 15h4"/>'},
 {k:'tape',n:'皮尺',i:'<circle cx="11" cy="13" r="7"/><circle cx="11" cy="13" r="2"/><path d="M18 13h4v4h-4"/>'},
 {k:'calc',n:'計算機',i:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'},
 {k:'three',n:'三視圖',i:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'},
-{k:'lens',n:'放大鏡',i:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/>'}
+{k:'lens',n:'放大鏡',i:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/>'},
+{k:'ed',n:'數學作文',i:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'},
+{k:'pad',n:'繪圖板',i:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14c2-4 4 1 6-2s3 0 4-1"/>'},
+{k:'rec',n:'錄音筆',i:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>'}
 ];
-const isUn=k=>['grab','tape','calc','three','lens'].includes(k)||S.unlocked.includes(k);
+const TL={act2:['tape','calc','three','lens','ed'],act3:['calc','ed'],eureka:['pad','rec']};
+const isUn=k=>['tape','calc','three','lens','ed','pad','rec'].includes(k)||S.unlocked.includes(k);
 
 const s2=$('#s2'),sc2=s2.querySelector('.sc');
 let vM=null;function curMission(){return(vM&&MS.find(m=>m.id===vM))||MS.find(m=>!S.done[m.id])}
@@ -761,45 +794,57 @@ $$('.fctl input').forEach(i=>i.addEventListener('change',()=>{if(+i.value===0)i.
 addEventListener('resize',posCtl);
 $('#dump').addEventListener('click',()=>{S.V=0;setV('tap',0);setV('dr',0);renderStage();msg('水倒光了。')});
 s2.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('#tvTok'))return;if(e.target.closest('#valve'))ctlClick('tap');else if(e.target.closest('#drain'))ctlClick('dr')});
-{let D=null;const gh=$('#ghost'),mag=$('#mag'),stg=$('#act2 .stage');const pt=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse())};
+{let D=null;const gh=$('#ghost');const pt=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse())};
 const inZone=(x,y)=>{const r=Math.sqrt(S.A/Math.PI);return Math.abs(x-10)<=r+1.5&&y>=-S.Hc-5&&y<=2.5};
 const hitK=p=>{const k=S.cur,o=OBJ[k],x=S.inC===k?10:o.x;return p.x>=x-o.w/2-.3&&p.x<=x+o.w/2+o.d*.22+.3&&p.y>=-o.h-o.d*.16-.3&&p.y<=.3?k:null};
-const place=e=>{const r=stg.getBoundingClientRect();mag.style.transform=`translate(${e.clientX-r.left-32}px,${e.clientY-r.top-41}px)`};
 const move=p=>{const x=p.x-D.ox,y=Math.min(0,p.y-D.oy),z=inZone(x,y),r=Math.sqrt(S.A/Math.PI);D.x=x;D.y=y;
 gh.innerHTML=(z?`<rect x="${10-r-.8}" y="${-S.Hc-1}" width="${2*r+1.6}" height="${S.Hc+1.8}" rx=".8" fill="color-mix(in srgb,var(--gold) 12%,transparent)" stroke="var(--gold)" stroke-width=".22" stroke-dasharray=".8 .45"/>`:'')+`<g transform="translate(${x} ${y})" opacity=".93">${objSvg(D.k,0)}</g>`};
-s2.addEventListener('pointerdown',e=>{if(fall||e.target.closest('#tvTok,#valve,#drain'))return;const p=pt(e),k=hitK(p);if(!k)return;if(S.tool!=='grab'){msg('先打開工具箱裡的「抓取物件」,再用磁鐵把物體吸起來。');return}e.preventDefault();D={k,ox:p.x-(S.inC===k?10:OBJ[k].x),oy:p.y};s2.setPointerCapture(e.pointerId);S.dragK=k;document.body.classList.add('grabbing');mag.classList.add('in','hold');mag.classList.remove('res');place(e);renderStage();move(p)});
-s2.addEventListener('pointermove',e=>{if(S.tool!=='grab')return;place(e);if(D){move(pt(e));return}const over=!!e.target.closest('#tvTok');mag.classList.toggle('in',!over);mag.classList.toggle('res',!over&&!!hitK(pt(e)))});
-s2.addEventListener('pointerleave',()=>{if(!D)mag.classList.remove('in','res')});
+s2.addEventListener('pointerdown',e=>{if(fall||e.target.closest('#tvTok,#valve,#drain'))return;const p=pt(e),k=hitK(p);if(!k)return;e.preventDefault();s2.style.cursor='';D={k,ox:p.x-(S.inC===k?10:OBJ[k].x),oy:p.y};s2.setPointerCapture(e.pointerId);S.dragK=k;document.body.classList.add('grabbing');renderStage();move(p)});
+s2.addEventListener('pointermove',e=>{if(D){move(pt(e));return}s2.style.cursor=!fall&&!e.target.closest('#tvTok,#valve,#drain')&&hitK(pt(e))?'grab':''});
 let fall=0;
-const end=e=>{if(!D)return;const z=inZone(D.x,D.y),k=D.k,o=OBJ[k],y0=D.y,r=Math.sqrt(S.A/Math.PI),m=s2.getScreenCTM(),b=s2.getBoundingClientRect(),L=(b.left-m.e)/m.a+o.w/2+.3,Rt=(b.right-m.e)/m.a-o.w/2-o.d*.22-.3,a=10-r-.4-o.w/2-o.d*.22,c=10+r+6.5+o.w/2;let x=Math.min(Rt,Math.max(L,D.x));if(z)x=10;else if(x>a&&x<c)x=a>=L&&x-a<c-x?a:c;D=null;gh.innerHTML='';document.body.classList.remove('grabbing');mag.classList.remove('hold');if(e.pointerType!=='mouse')mag.classList.remove('in','res');
+const end=e=>{if(!D)return;const D0x=D.x,z=inZone(D.x,D.y),k=D.k,o=OBJ[k],y0=D.y,r=Math.sqrt(S.A/Math.PI),m=s2.getScreenCTM(),b=s2.getBoundingClientRect(),L=(b.left-m.e)/m.a+o.w/2+.3,Rt=(b.right-m.e)/m.a-o.w/2-o.d*.22-.3,a=10-r-.4-o.w/2-o.d*.22,c=10+r+6.5+o.w/2;let x=Math.min(Rt,Math.max(L,D.x));if(z)x=10;else if(x>a&&x<c)x=a>=L&&x-a<c-x?a:c;const x1=10+r,hitD=!z&&y0<-1.9&&D.x+o.w/2+o.d*.22>x1+.2&&D.x-o.w/2<x1+3.8;if(hitD)x=c<=Rt?c:a;D=null;gh.innerHTML='';document.body.classList.remove('grabbing');s2.style.cursor='grab';
 let t0=0;const land=()=>{fall=0;S.dragK=null;gh.innerHTML='';if(z){if(S.inC!==k)toggle(k);else renderStage()}else{o.x=x;if(S.inC===k)toggle(k);else renderStage()}};
-const step=t=>{if(!t0)t0=t;const s=(t-t0)/1000,y=Math.min(0,y0+60*s*s);gh.innerHTML=`<g transform="translate(${x} ${y})">${objSvg(k,0)}</g>`;if(y<0)fall=requestAnimationFrame(step);else land()};
+const ti=hitD?Math.sqrt((-1.9-y0)/60):0,TB=.6,vb=(60*TB*TB-1.9)/TB;
+const step=t=>{if(!t0)t0=t;const s=(t-t0)/1000;let y,X=x,rot=0;if(hitD&&s<ti){X=D0x;y=y0+60*s*s}else if(hitD){const u=Math.min(TB,s-ti),f=u/TB;X=D0x+(x-D0x)*f;y=Math.min(0,-1.9-vb*u+60*u*u);rot=(x>D0x?1:-1)*28*Math.sin(f*Math.PI);if(u>=TB)y=0}else y=Math.min(0,y0+60*s*s);const o2=OBJ[k];gh.innerHTML=`<g transform="translate(${X} ${y}) rotate(${rot} 0 ${-o2.h/2})">${objSvg(k,0)}</g>`;if(y<0||(hitD&&s<ti+TB))fall=requestAnimationFrame(step);else land()};
 if(y0>=-.05)land();else fall=requestAnimationFrame(step)};
 s2.addEventListener('pointerup',end);s2.addEventListener('pointercancel',end)}
 
-function renderTools(){
-const html=TOOLS.filter(t=>isUn(t.k)).map(t=>`<button class="tool${['tape','lens'].includes(t.k)&&!canMeasure()?' off':''}${(t.k==='tape'&&S.tool==='tape')||(t.k==='grab'&&S.tool==='grab')||(t.k==='lens'&&LZ.on)||(t.k==='three'&&TV.pick)||(['calc','three'].includes(t.k)&&!$(panelOf[t.k]).hidden)?' on':''}${S.newT.includes(t.k)?' new':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');
+function placeF(el,b){const w=el.offsetWidth,h=el.offsetHeight,r0=b&&b.getBoundingClientRect?b.getBoundingClientRect():null,r=r0&&r0.width?r0:null;let x=r?r.left-w-12:innerWidth-w-16,y=r?r.top:72;if(x<0)x=r?r.right+12:8;el.style.left=Math.max(0,Math.min(innerWidth-w,x))+'px';el.style.top=Math.max(0,Math.min(innerHeight-h,y))+'px'}
+function openF(el,b){el.hidden=false;placeF(el,b);el.style.zIndex=++fZ;renderTools()}
+function closeF(el){el.hidden=true;if(el.id==='pEd'){edOn=false;syncEdM()}renderTools()}
+let fZ=60;
+function floatify(el){let d=null;const NO='button,input,textarea,select,canvas,audio,a,label,.wall,.sym,.calc';
+const corner=e=>{if(getComputedStyle(el).resize==='none')return false;const r=el.getBoundingClientRect();return e.clientX>r.right-20&&e.clientY>r.bottom-20};
+el.addEventListener('pointerdown',e=>{el.style.zIndex=++fZ;if(e.button||e.target.closest(NO)||corner(e))return;const r=el.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};el.setPointerCapture(e.pointerId);document.body.classList.add('tdrag')});
+el.addEventListener('pointermove',e=>{if(!d)return;el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,e.clientX-d.x))+'px';el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,e.clientY-d.y))+'px'});
+const up=()=>{if(!d)return;d=null;document.body.classList.remove('tdrag')};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+el.addEventListener('dblclick',e=>{if(e.target.closest(NO)||corner(e))return;closeF(el)})}
+addEventListener('resize',()=>['#pCalc','#pEd','#pRec','#pad'].forEach(x=>{const el=$(x);if(!el.hidden){el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,el.offsetLeft))+'px';el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,el.offsetTop))+'px'}}));
+function syncLab(){const ok=!!S.done[{cube:'m1',box:'m4',arch:'m5'}[S.cur]],c=$('#vLab'),l=c.parentNode;c.disabled=!ok;l.classList.toggle('dis',!ok);if(ok)l.removeAttribute('title');else{l.title='通關後才能使用:先自己用皮尺或水量一次。';if(c.checked){c.checked=false;applyOpts()}}}
+function renderTools(){syncLab();
+const html=TOOLS.filter(t=>TL.act2.includes(t.k)&&isUn(t.k)).map(t=>`<button class="tool${(['tape','lens'].includes(t.k)&&!canMeasure())||(t.k==='ed'&&!edAvail())?' off':''}${(t.k==='tape'&&S.tool==='tape')||(t.k==='lens'&&LZ.on)||(t.k==='three'&&TV.pick)||(['calc','ed'].includes(t.k)&&!$(panelOf[t.k]).hidden)||(t.k==='three'&&TV.on)?' on':''}${S.newT.includes(t.k)?' new':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');
 $('#tools').innerHTML=html;$('#popTape').classList.toggle('on',S.tool==='tape');$('#popTape').setAttribute('aria-pressed',S.tool==='tape');$('#popLens').classList.toggle('on',LZ.on);['#popTape','#popLens'].forEach(x=>$(x).classList.toggle('off',!canMeasure()));$('#popLens').setAttribute('aria-pressed',LZ.on);
-$('#tools3').innerHTML=TOOLS.filter(t=>t.k==='calc').map(t=>`<button class="tool${!$(panelOf[t.k]).hidden?' on':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');
+const simple=a=>TOOLS.filter(t=>TL[a].includes(t.k)).map(t=>`<button class="tool${!$(panelOf[t.k]).hidden?' on':''}" data-t="${t.k}"><svg viewBox="0 0 24 24">${t.i}</svg>${t.n}</button>`).join('');$('#tools3').innerHTML=simple('act3');$('#toolsE').innerHTML=simple('eureka');
 }
-const panelOf={calc:'#pCalc',three:'#pThree'};
+const panelOf={calc:'#pCalc',three:'#pThree',ed:'#pEd',pad:'#pad',rec:'#pRec'};
 const canMeasure=()=>TV.on&&!!MV;
 function syncMeasure(){if(!canMeasure()&&(S.tool==='tape'||LZ.on)){if(S.tool==='tape')setTool(null);LZ.on=false;if(V3)V3.wake();if(TV.on)msg('視角離開了正視圖、俯視圖或右視圖,皮尺和放大鏡已收起來。','warn')}renderTools()}
-function setTool(v){S.tool=v;document.body.classList.toggle('tape',v==='tape');document.body.classList.toggle('grab',v==='grab');if(v!=='grab')$('#mag').classList.remove('in','res','hold');drawTapes()}
+function setTool(v){if(v==='tape'&&S.tool!=='tape')TAPES.forEach(t=>{if(t.edges){cancelAnimationFrame(t.raf);t.hx=null;t.len=0;t.ang=0;t.snap=null}});S.tool=v;document.body.classList.toggle('tape',v==='tape');drawTapes()}
 function onTool(e){const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;S.newT=S.newT.filter(x=>x!==k);
-if(k==='grab'){setTool(S.tool==='grab'?null:'grab');msg(S.tool==='grab'?'抓取物件:磁鐵靠近物體時會振動、發出共振波,按住就能把物體拖進或拖出容器。':'抓取物件收起來了。')}
-else if((k==='tape'||k==='lens')&&!canMeasure())msg(TV.on?'鳥瞰圖不能測量。請先切換到正視圖、俯視圖或右視圖。':'測量長度要在三視圖的正視圖、俯視圖或右視圖進行。請先按「三視圖」打開視窗。','warn');
+if((k==='tape'||k==='lens')&&!canMeasure())msg(TV.on?'鳥瞰圖不能測量。請先切換到正視圖、俯視圖或右視圖。':'測量長度要在三視圖的正視圖、俯視圖或右視圖進行。請先按「三視圖」打開視窗。','warn');
 else if(k==='tape'){setTool(S.tool==='tape'?null:'tape');msg(S.tool==='tape'?'皮尺:把灰色尺頭移到物體邊緣,會自動對齊邊緣(邊緣變綠);再拉紅色尺盒,皮尺會沿著垂直邊緣的方向拉出。放手皮尺就停住,雙擊皮尺可整個收回。':'皮尺收起來了。');drawTapes()}
-else if(k==='lens'){LZ.on=!LZ.on;if(V3)V3.wake();msg(LZ.on?'放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。':'放大鏡收起來了。')}
-else if(k==='three'){if(TV.on){TV.on=false;$('#pThree').hidden=true;drawTok();msg('三視圖收起來了。')}else if(TV.pick){setPick(false);msg('三視圖收起來了。')}else{setPick(true);msg('三視圖:把立方體圖示移到待測物或容器上,圖示振動時按一下,就會打開三視圖。')}}
-else{const p=$(panelOf[k]);p.hidden=!p.hidden}
+else if(k==='lens'){LZ.on=!LZ.on;if(V3){if(LZ.on)V3.placeLens();V3.wake()}msg(LZ.on?'放大鏡:拖曳到水面、物體邊緣或皮尺上,紅線對齊後讀出刻度(每小格 1 mm)。':'放大鏡收起來了。')}
+else if(k==='three'){if(TV.on){TV.on=false;$('#pThree').hidden=true;drawTok();msg('三視圖收起來了。')}else if(TV.pick){setPick(false);msg('三視圖收起來了。')}else{setPick(true,b);msg('三視圖:把立方體圖示拖到待測物或容器上,輪廓發光時放開,就會打開三視圖。')}}
+else if(k==='ed'){if(!edAvail())msg('這一題不用寫數學作文。','warn');else toggleEd()}
+else if(k==='pad'){if($('#pad').hidden)openPad(b);else closeF($('#pad'))}
+else{const p=$(panelOf[k]);if(p.hidden)openF(p,b);else closeF(p)}
 syncMeasure()}
-$('#tools').addEventListener('click',onTool);$('#tools3').addEventListener('click',onTool);
-$$('.tlid').forEach(b=>b.addEventListener('click',()=>{const t=b.parentNode,o=t.dataset.open!=='1';t.dataset.open=o?'1':'0';b.setAttribute('aria-expanded',o)}));
+$('#tools').addEventListener('click',onTool);$('#tools3').addEventListener('click',onTool);$('#toolsE').addEventListener('click',onTool);
+
 
 const PICON={cube:'<path d="M5 8h11v11H5z"/><path d="M5 8l3-3h11v11l-3 3M16 8l3-3"/>',box:'<path d="M7 6h8v15H7z"/><path d="M7 6l2-2h8v15l-2 2M15 6l2-2"/>',arch:'<circle cx="11" cy="6" r="3"/><path d="M8 11h6l1 5h4v4H5v-4h3z"/>'};
-function renderProps(){$('#pick').innerHTML='<b>待測物</b>'+['cube','box','arch'].filter(k=>S.unlocked.includes(k)).map(k=>`<button class="tool${S.cur===k?' on':''}${S.newT.includes(k)?' new':''}" data-p="${k}"><svg viewBox="0 0 24 24">${PICON[k]}</svg>${OBJ[k].name.replace('公仔','')}</button>`).join('')}
-$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p;S.newT=S.newT.filter(x=>x!==k);if(k!==S.cur){if(S.inC)toggle(S.inC);S.cur=k;save();msg(`待測物換成${OBJ[k].name}。`);renderStage()}renderProps()});
+function renderProps(){$('#pick').innerHTML=['cube','box','arch'].map(k=>{const n=OBJ[k].name.replace('公仔',''),u=S.unlocked.includes(k);return`<button class="tool pk${S.cur===k?' on':' dim'}${u?'':' off'}${S.newT.includes(k)?' new':''}"${u?` data-p="${k}"`:' disabled'} title="${n}${u?'':' 🔒'}" aria-label="${n}"${S.cur===k?' aria-pressed="true"':''}><svg viewBox="0 0 24 24">${PICON[k]}</svg></button>`}).join('')}
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p;S.newT=S.newT.filter(x=>x!==k);if(k!==S.cur){if(S.inC)toggle(S.inC);S.cur=k;save();msg(`待測物換成${OBJ[k].name}。`);renderStage()}renderProps();syncLab()});
 
 function silhouette(k,view){const o=OBJ[k];
 if(k!=='arch'){const[w,h]=view==='front'?[o.w,o.h]:view==='side'?[o.d,o.h]:[o.w,o.d];return{w,h,s:`<rect x="0" y="${-h}" width="${w}" height="${h}" fill="url(#${k==='cube'?'steel':'slate'})" stroke="#5d6b78" stroke-width=".12"/>`}}
@@ -807,13 +852,16 @@ if(view==='front')return{w:8,h:12,s:`<g transform="translate(4 0)">${SEAT}</g>`}
 if(view==='side')return{w:6,h:12,s:`<path d="M0 0H6V-4H5.4L5-9H4.1V-9.7A1.5 1.5 0 1 0 1.9-9.7V-9H1L.6-4H0Z" class="robe"/><circle cx="3" cy="-10.5" r="1.5" class="skin"/>`};
 return{w:8,h:6,s:`<ellipse cx="4" cy="-3" rx="4" ry="3" class="robe"/><circle cx="3.2" cy="-3" r="1.5" class="hair"/>`}}
 const TV={on:false,pick:false,x:25,y:-13,t:null,key:''};
-{const cub=$('#cub'),stg=$('#act2 .stage'),pt=e=>{const p=s2.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s2.getScreenCTM().inverse())};
+{const cub=$('#cub'),hl=$('#hl3');document.body.appendChild(cub);const pt=(x,y)=>{const p=s2.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(s2.getScreenCTM().inverse())};
 const hit=p=>{const r=Math.sqrt(S.A/Math.PI);if(Math.abs(p.x-10)<=r+.5&&p.y>=-S.Hc-.8&&p.y<=1.2)return 'vessel';const k=S.cur;if(S.inC===k||S.dragK)return null;const o=OBJ[k];return p.x>=o.x-o.w/2-.3&&p.x<=o.x+o.w/2+o.d*.22+.3&&p.y>=-o.h-o.d*.16-.3&&p.y<=.3?k:null};
-window.setPick=v=>{TV.pick=v;document.body.classList.toggle('pick3',v);if(!v)cub.classList.remove('in','res');renderTools()};
-s2.addEventListener('pointermove',e=>{if(!TV.pick)return;const r=stg.getBoundingClientRect();cub.style.transform=`translate(${e.clientX-r.left-22}px,${e.clientY-r.top-22}px)`;cub.classList.add('in');cub.classList.toggle('res',!!hit(pt(e)))},true);
-s2.addEventListener('pointerleave',()=>cub.classList.remove('in','res'));
-s2.addEventListener('pointerdown',e=>{if(!TV.pick)return;e.stopPropagation();e.preventDefault();const k=hit(pt(e));if(!k){msg('把立方體圖示移到待測物或容器上,振動時再按。');return}
-if(k==='vessel'){TV.x=10;TV.y=-S.Hc/2}else{TV.x=OBJ[k].x;TV.y=-OBJ[k].h-4}setPick(false);TV.on=true;const pp=$('#pThree');pp.hidden=false;pp.style.left=pp.style.top=pp.style.transform='';drawTok();renderThree();renderTools();msg('三視圖打開了。要看別的物體,關掉視窗再按一次「三視圖」。')},true)}
+const outl=k=>{let d;if(k==='vessel'){const r=Math.sqrt(S.A/Math.PI),ry=r*.18,x0=10-r,x1=10+r;d=`M${x0} ${-S.Hc}V0A${r} ${ry} 0 0 0 ${x1} 0V${-S.Hc}A${r} ${ry} 0 0 0 ${x0} ${-S.Hc}Z`}else{const o=OBJ[k],a=o.x-o.w/2,b=o.x+o.w/2,dx=o.d*.22,dy=o.d*.16;d=`M${a} 0H${b}L${b+dx} ${-dy}V${-o.h-dy}H${a+dx}L${a} ${-o.h}Z`}return`<path class="g" d="${d}"/><path class="d" d="${d}" pathLength="20"/>`};
+const at=()=>{if($('#act2').hidden)return null;const w=cub.offsetWidth;return hit(pt(cub.offsetLeft+w/2,cub.offsetTop+w/2))};
+window.setPick=(v,b)=>{TV.pick=v;cub.classList.toggle('in',v);hl.innerHTML='';cub.classList.remove('res');if(v){const r=(b||$('#act2 .kit')).getBoundingClientRect();cub.style.left=Math.max(4,r.left-64)+'px';cub.style.top=Math.max(4,r.top)+'px'}renderTools()};
+let d=null;cub.addEventListener('pointerdown',e=>{e.preventDefault();document.body.classList.add('tdrag');cub.setPointerCapture(e.pointerId);d={x:e.clientX-cub.offsetLeft,y:e.clientY-cub.offsetTop}});
+cub.addEventListener('pointermove',e=>{if(!d)return;const w=cub.offsetWidth;cub.style.left=Math.min(innerWidth-w,Math.max(0,e.clientX-d.x))+'px';cub.style.top=Math.min(innerHeight-w,Math.max(0,e.clientY-d.y))+'px';const k=at();cub.classList.toggle('res',!!k);hl.innerHTML=k?outl(k):''});
+const up=()=>{if(!d)return;d=null;document.body.classList.remove('tdrag');const k=at();hl.innerHTML='';cub.classList.remove('res');if(k)open3(k)};cub.addEventListener('pointerup',up);cub.addEventListener('pointercancel',up);
+cub.addEventListener('dblclick',()=>{setPick(false);msg('三視圖工具放回工具箱了。')});
+function open3(k){if(k==='vessel'){TV.x=10;TV.y=-S.Hc/2}else{TV.x=OBJ[k].x;TV.y=-OBJ[k].h-4}setPick(false);TV.on=true;const pp=$('#pThree');pp.hidden=false;pp.style.left=pp.style.top=pp.style.transform=pp.style.position='';drawTok();renderThree();renderTools();msg('三視圖打開了。要看別的物體,關掉視窗再按一次「三視圖」。')}}
 function tvTarget(){const r=Math.sqrt(S.A/Math.PI);if(Math.abs(TV.x-10)<=r+2&&TV.y>-S.Hc-4)return 'vessel';let best=null,bd=1e9;for(const k of [S.cur]){if(S.inC===k)continue;const d=Math.abs(TV.x-OBJ[k].x);if(d<OBJ[k].w/2+3&&d<bd){bd=d;best=k}}return best}
 function vesselViews(){const r=Math.sqrt(S.A/Math.PI),D=2*r,o=O(S.inC),L=lvl(),Hc=S.Hc;
 const wat=L>0?`<rect x="0" y="${-L}" width="${D}" height="${L}" class="water"/><line x1="0" y1="${-L}" x2="${D}" y2="${-L}" stroke="var(--water)" stroke-width=".12"/>`:'';
@@ -905,7 +953,7 @@ if(k!==key){key=k;lastL=-1;if(t)build(t);else if(content){rig.remove(content);fr
 if(t==='vessel'){const L=lvl();if(Math.abs(L-lastL)>1e-4){lastL=L;if(water){content.remove(water);free(water)}water=waterMesh(Math.sqrt(S.A/Math.PI),L,S.inC);content.add(water);
 if(wLab)uncall(wLab);wLab=L>0?callout(`水位 ${f2(L)} cm`,-1,()=>rimL(L)):null}}
 wake()}
-function setView(v){$$('#vbtn [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v||(v==='reset'&&b.dataset.view==='iso')));if(v==='reset'){dist=base;$('#vAuto').checked=false;v='iso'}MV=v==='iso'?null:v;if(MV)$('#vAuto').checked=false;syncMeasure();from=rig.quaternion.clone();to=VIEWS[v]();st=0;vx=vy=0;wake()}
+function setView(v){$$('#vbtn [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));if(v==='iso'){dist=base;$('#vAuto').checked=false}MV=v==='iso'?null:v;if(MV)$('#vAuto').checked=false;syncMeasure();from=rig.quaternion.clone();to=VIEWS[v]();st=0;vx=vy=0;wake()}
 const rot=(dx,dy)=>{rig.quaternion.premultiply(qa(AY,dx)).premultiply(qa(AX,dy));rig.quaternion.normalize()};
 function loop(){raf=0;if($('#pThree').hidden||!TV.on||$('#act2').hidden){loop.t=0;return}
 const w=wrap.clientWidth,h=wrap.clientHeight;if(w&&h&&(w!==cw||h!==ch)){cw=w;ch=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -915,7 +963,7 @@ if($('#vAuto').checked&&!drag&&st>=1)rig.quaternion.premultiply(qa(AY,.006));
 const a=cw/ch||1.6;cam.top=dist/2;cam.bottom=-dist/2;cam.left=-dist*a/2;cam.right=dist*a/2;cam.updateProjectionMatrix();cam.position.set(0,0,500);cam.lookAt(0,0,0);const vk=`${-dist*a/2} ${-dist/2} ${dist*a} ${dist}`;if(vk!==ovk){ovk=vk;ov.setAttribute('viewBox',vk);drawTapes()}{const tp=TAPES.find(q=>q.svg===ov);redM.visible=dashM.visible=S.tool==='tape'&&!!(tp&&tp.drag)}place(dist*a/2);R.render(scene,cam);lens3();raf=requestAnimationFrame(loop)}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 const ptrs=new Map();let pinch=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=true;st=1;vx=vy=0;$$('#vbtn .btn').forEach(b=>b.classList.remove('on'));if(MV){MV=null;syncMeasure()}if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}wake()});
+cv.addEventListener('pointerdown',e=>{if(MV&&(S.tool==='tape'||LZ.on))return;cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=true;st=1;vx=vy=0;$$('#vbtn .btn').forEach(b=>b.classList.remove('on'));if(MV){MV=null;syncMeasure()}if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}wake()});
 cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
 if(ptrs.size===1){const k=.01;rot(dx*k,dy*k);vx=dx*k;vy=dy*k}else{const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)dist=Math.max(base*.45,Math.min(base*2.2,dist*pinch/d));pinch=d}});
 const up=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)drag=false;pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -931,12 +979,14 @@ const rim=(r,y)=>{const m=content.matrixWorld;let q=P(r,y,0,m);for(let i=1;i<=48
 if(TV.t==='vessel'){const r=Math.sqrt(S.A/Math.PI);if(glass&&glass.visible){cyl(r,S.Hc);rim(r,0);rim(r,S.Hc)}const L=lvl();if(L>0){cyl(r,L);rim(r,L);if(!(glass&&glass.visible))rim(r,0)}}
 return E}
 const l3=$('#lens3'),l3c=l3.querySelector('canvas'),l3s=l3.querySelector('svg'),L3={x:120,y:110,R:75,z:3};
-function lens3(){l3.hidden=!LZ.on;if(!LZ.on||!cw)return;const tp=TAPES.find(q=>q.svg===ov);l3.style.setProperty('--ang',(S.tool==='tape'&&tp&&tp.len>0?tp.ang*180/Math.PI+90:0)+'deg');L3.x=Math.min(cw,Math.max(0,L3.x));L3.y=Math.min(ch,Math.max(0,L3.y));const{x,y,R:rr,z}=L3,D=2*rr,dp=cv.width/cw,sw=D/z;l3.style.left=(x-rr)+'px';l3.style.top=(y-rr)+'px';
+function lens3(){l3.hidden=!LZ.on;if(!LZ.on||!cw)return;const tp=TAPES.find(q=>q.svg===ov);let near=false;if(S.tool==='tape'&&tp&&tp.hx!==null){const vb0=ov.viewBox.baseVal,k0=vb0.width/cw,lx=vb0.x+L3.x*k0,ly=vb0.y+L3.y*k0,c=Math.cos(tp.ang),s=Math.sin(tp.ang),Lt=tp.len+vb0.height/30*2.5,q=Math.max(0,Math.min(Lt,(lx-tp.hx)*c+(ly-tp.hy)*s));near=Math.hypot(lx-tp.hx-q*c,ly-tp.hy-q*s)<L3.R*k0}l3.style.setProperty('--ang',(near?tp.ang*180/Math.PI+90:0)+'deg');L3.x=Math.min(cw,Math.max(0,L3.x));L3.y=Math.min(ch,Math.max(0,L3.y));const{x,y,R:rr,z}=L3,D=2*rr,dp=cv.width/cw,sw=D/z;l3.style.left=(x-rr)+'px';l3.style.top=(y-rr)+'px';
 const px=Math.round(D*dp);if(l3c.width!==px)l3c.width=l3c.height=px;const g=l3c.getContext('2d');g.clearRect(0,0,px,px);g.drawImage(cv,(x-sw/2)*dp,(y-sw/2)*dp,sw*dp,sw*dp,0,0,px,px);
 const vb=ov.viewBox.baseVal,k=vb.width/cw;l3s.setAttribute('viewBox',`${vb.x+(x-sw/2)*k} ${vb.y+(y-sw/2)*k} ${sw*k} ${sw*k}`)}
-{let d=null;l3.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();l3.setPointerCapture(e.pointerId);d={x:e.clientX-L3.x,y:e.clientY-L3.y}});
-l3.addEventListener('pointermove',e=>{if(!d)return;L3.x=e.clientX-d.x;L3.y=e.clientY-d.y;wake()});const u=()=>{d=null};l3.addEventListener('pointerup',u);l3.addEventListener('pointercancel',u)}
-return{sync,wake,edges}})();
+{let d=null;l3.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();document.body.classList.add('tdrag');l3.setPointerCapture(e.pointerId);d={x:e.clientX-L3.x,y:e.clientY-L3.y}});
+l3.addEventListener('pointermove',e=>{if(!d)return;L3.x=e.clientX-d.x;L3.y=e.clientY-d.y;wake()});const u=()=>{d=null;document.body.classList.remove('tdrag')};l3.addEventListener('pointerup',u);l3.addEventListener('dblclick',()=>{LZ.on=false;if(V3)V3.wake();renderTools();msg('放大鏡收起來了。')});l3.addEventListener('pointercancel',u)}
+function bbox(){if(!content)return null;scene.updateMatrixWorld();const b=new T.Box3();content.children.forEach(c=>{if(c!==labG&&c.visible)b.expandByObject(c)});if(b.isEmpty())return null;const a=cw/ch||1.6,v=new T.Vector3();let x0=1e9,y1=-1e9,x1=-1e9,y0=1e9;for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z]){v.set(x,y,z).project(cam);const px=v.x*dist*a/2,py=-v.y*dist/2;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}return[x0,y1,x1,y0]}
+function placeLens(){const b=bbox();if(!b||!cw)return;const a=cw/ch||1.6,k=cw/(dist*a),L=(b[0]+dist*a/2)*k,Rt=(b[2]+dist*a/2)*k,cy=((b[1]+b[3])/2+dist/2)*k,g=3*L3.R;L3.x=L-g>=L3.R?L-g:Rt+g<=cw-L3.R?Rt+g:L>=cw-Rt?Math.max(L3.R,L-g):Math.min(cw-L3.R,Rt+g);L3.y=cy}
+return{sync,wake,edges,bbox,placeLens}})();
 const tvG=$('#tvTok');
 function drawTok(){tvG.toggleAttribute('hidden',!TV.on);if(!TV.on){tvG.innerHTML='';return}const t=tvTarget(),r=Math.sqrt(S.A/Math.PI);let hl='';
 if(t==='vessel')hl=[10-r-.7,-S.Hc-.9,2*r+1.4,S.Hc+1.6];else if(t){const o=OBJ[t];hl=[o.x-o.w/2-.6,-o.h-o.d*.16-.6,o.w+o.d*.22+1.2,o.h+o.d*.16+1.2]}
@@ -950,8 +1000,9 @@ const TAPES=[];
 function nearEdge(es,x,y,thr){let b=null;for(const[x1,y1,x2,y2]of es){const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy;if(l2<1e-9)continue;const u=Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/l2)),qx=x1+u*dx,qy=y1+u*dy,d=Math.hypot(x-qx,y-qy);if(d<thr&&(!b||d<b.d))b={d,qx,qy,e:[x1,y1,x2,y2],a:Math.atan2(dy,dx)}}return b}
 function bindTape(svg,init,edges){const g=svg.querySelector('.tape');const t={svg,g,hx:init?init[0]:null,hy:init?init[1]:0,ang:0,len:0,drag:null,raf:0,edges,snap:null,na:0};TAPES.push(t);
 const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
-g.addEventListener('pointerdown',e=>{if(S.tool!=='tape')return;const el=e.target.closest('[data-part]');if(!el)return;e.preventDefault();e.stopPropagation();const part=el.dataset.part;
-cancelAnimationFrame(t.raf);g.setPointerCapture(e.pointerId);const p=pt(e);
+g.addEventListener('pointerdown',e=>{if(S.tool!=='tape')return;const el=e.target.closest('[data-part]');if(!el)return;e.preventDefault();e.stopPropagation();const part=el.dataset.part,now=performance.now();
+if(now-(t.down||0)<350){t.down=0;t.drag=null;t.snap=null;if(t.len>.01)retract(t);else if(part==='case'){setTool(null);renderTools();msg('皮尺放回工具箱了。')}return}t.down=now;
+cancelAnimationFrame(t.raf);g.setPointerCapture(e.pointerId);const p=pt(e);if(part==='case')document.body.classList.add('tdrag');
 t.drag=part==='case'?{type:'case',off:(p.x-t.hx)*Math.cos(t.ang)+(p.y-t.hy)*Math.sin(t.ang)-t.len}:{type:'move',ox:p.x-t.hx,oy:p.y-t.hy}});
 g.addEventListener('pointermove',e=>{if(!t.drag)return;const p=pt(e);
 if(t.drag.type==='move'){let x=p.x-t.drag.ox,y=p.y-t.drag.oy;const vb=svg.viewBox.baseVal,sn=t.edges&&nearEdge(t.edges(),x,y,vb.height*.025);
@@ -959,13 +1010,13 @@ if(sn){let n=sn.a-Math.PI/2;if(Math.cos(n)*(x-sn.qx)+Math.sin(n)*(y-sn.qy)<0)n+=
 else{t.snap=null;const sx=Math.round(x*2)/2,sy=Math.round(y*2)/2;if(Math.hypot(sx-x,sy-y)<.4){x=sx;y=sy}}t.hx=x;t.hy=y}
 else{const dx=p.x-t.hx,dy=p.y-t.hy;if(t.snap){let d=dx*Math.cos(t.na)+dy*Math.sin(t.na);t.ang=d<0?t.na+Math.PI:t.na;t.len=Math.max(0,Math.abs(d)-t.drag.off)}else{const d=Math.hypot(dx,dy);if(d>.05)t.ang=Math.atan2(dy,dx);t.len=Math.max(0,d-t.drag.off)}}
 drawT(t)});
-const up=()=>{t.drag=null;drawT(t)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
-g.addEventListener('dblclick',e=>{if(S.tool!=='tape'||!e.target.closest('[data-part]'))return;e.preventDefault();t.snap=null;retract(t)});
+const up=()=>{t.drag=null;document.body.classList.remove('tdrag');drawT(t)};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
 drawT(t);return t}
 function retract(t){if(t.len<=0)return;let v=0,last=performance.now();cancelAnimationFrame(t.raf);const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;v=Math.min(v+90*dt,60);t.len=Math.max(0,t.len-v*dt);drawT(t);if(t.len>0)t.raf=requestAnimationFrame(f)};if(reduce){t.len=0;drawT(t)}else t.raf=requestAnimationFrame(f)}
 function drawT(t){if(S.tool!=='tape'){t.g.innerHTML='';return}const vb=t.svg.viewBox.baseVal;if(!vb||!vb.height)return;
-if(t.hx===null){t.hx=vb.x+vb.width*.08;t.hy=vb.y+vb.height*.16}
-const u=vb.height/30,bw=u*1.15,cs=u*2.5,L=t.len,sw=Math.min(.03,u*.025);let tk='',nums='';
+const u=vb.height/30;if(t.hx===null){const E=t.edges?t.edges():[];if(E.length){let x0=1e9,y1=-1e9;for(const[a,b,c,d]of E){x0=Math.min(x0,a,c);y1=Math.max(y1,b,d)}t.hx=x0;t.hy=y1+u*1.6}else if(t.bbox&&t.bbox()){const[x0,y1]=t.bbox();t.hx=x0;t.hy=y1+u*1.6}else{t.hx=vb.x+vb.width*.08;t.hy=vb.y+vb.height*.16}}
+t.hx=Math.min(vb.x+vb.width-u*3,Math.max(vb.x+u,t.hx));t.hy=Math.min(vb.y+vb.height-u*.5,Math.max(vb.y+u*2,t.hy));
+const bw=u*1.15,cs=u*2.5,L=t.len,sw=Math.min(.03,u*.025);let tk='',nums='';
 for(let i=0;i<=Math.floor(L*10+1e-6);i++){const x=i/10,h=i%10===0?.52:i%5===0?.34:.18;tk+=`M${x.toFixed(2)} 0V${(-bw*h).toFixed(3)}`}
 for(let c=1;c<=L+1e-6;c++)nums+=`<text x="${c-u*.05}" y="${-bw*.6}" text-anchor="end"${c%10?'':' fill="#c0131b"'}>${c}</text>`;
 t.g.innerHTML=`<g transform="translate(${t.hx} ${t.hy}) rotate(${t.ang*180/Math.PI})"><rect data-part="blade" x="0" y="${-bw}" width="${Math.max(L,.001)}" height="${bw}" fill="#f4c430" stroke="#7a5500" stroke-width="${sw}"/><path d="${tk}" stroke="#1b1b1b" stroke-width="${sw}" pointer-events="none"/><g fill="#1b1b1b" pointer-events="none" style="font-size:${bw*.36}px;font-weight:700">${nums}</g>`
@@ -973,21 +1024,25 @@ t.g.innerHTML=`<g transform="translate(${t.hx} ${t.hy}) rotate(${t.ang*180/Math.
 +`<g data-part="case"><rect x="${L}" y="${-cs*.78}" width="${cs}" height="${cs}" rx="${cs*.22}" fill="url(#tcase)" stroke="#6d1010" stroke-width="${sw*1.5}"/><circle cx="${L+cs*.5}" cy="${-cs*.36}" r="${cs*.24}" fill="#7d1616"/><text x="${L+cs*.5}" y="${-cs*.29}" text-anchor="middle" fill="#f6d6d6" style="font-size:${cs*.18}px;font-weight:700" pointer-events="none">1m</text></g>`
 +`</g>`+(t.snap&&t.drag?`<line x1="${t.snap[0]}" y1="${t.snap[1]}" x2="${t.snap[2]}" y2="${t.snap[3]}" stroke="#2e9d4a" stroke-width="${u*.14}" stroke-linecap="round" opacity=".85" pointer-events="none"/>`:'');}
 function drawTapes(){TAPES.forEach(drawT)}
-if(V3)bindTape($('#sv3'),null,V3.edges);
+if(V3)bindTape($('#sv3'),null,V3.edges).bbox=V3.bbox;
 $('#popX').addEventListener('click',()=>{const b=$('#tools [data-t=three]');if(b)b.click()});
 {const pop=$('#pThree'),hd=$('#popHd');let d=null;const area=()=>pop.classList.contains('max')?{left:0,top:0,width:innerWidth,height:innerHeight}:pop.parentNode.getBoundingClientRect();
-hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=pop.getBoundingClientRect(),pr=area();pop.style.transform='none';pop.style.left=(r.left-pr.left)+'px';pop.style.top=(r.top-pr.top)+'px';d={x:e.clientX,y:e.clientY,l:r.left-pr.left,t:r.top-pr.top,w:pr.width,h:pr.height};hd.setPointerCapture(e.pointerId)});
-hd.addEventListener('pointermove',e=>{if(!d)return;pop.style.left=Math.max(-pop.offsetWidth+120,Math.min(d.w-60,d.l+e.clientX-d.x))+'px';pop.style.top=Math.max(0,Math.min(d.h-50,d.t+e.clientY-d.y))+'px'});
-$('#popM').addEventListener('click',()=>{const m=pop.classList.toggle('max');pop.style.left=pop.style.top=pop.style.transform='';$('#popM').setAttribute('aria-pressed',m);$('#popM span').textContent=m?'還原視窗':'視窗最大化';if(V3)V3.wake()});
+hd.addEventListener('pointerdown',e=>{if(e.target.closest('button')||pop.classList.contains('max'))return;const r=pop.getBoundingClientRect();pop.style.transform='none';pop.style.position='fixed';pop.style.left=r.left+'px';pop.style.top=r.top+'px';d={x:e.clientX,y:e.clientY,l:r.left,t:r.top};document.body.classList.add('tdrag');hd.setPointerCapture(e.pointerId)});
+hd.addEventListener('pointermove',e=>{if(!d)return;pop.style.left=Math.max(0,Math.min(innerWidth-pop.offsetWidth,d.l+e.clientX-d.x))+'px';pop.style.top=Math.max(0,Math.min(innerHeight-pop.offsetHeight,d.t+e.clientY-d.y))+'px'});
+$('#popM').addEventListener('click',()=>{const m=pop.classList.toggle('max');pop.style.left=pop.style.top=pop.style.transform=pop.style.position='';$('#popM').setAttribute('aria-pressed',m);$('#popM span').textContent=m?'還原視窗':'視窗最大化';if(V3)V3.wake()});
 $('#popTape').addEventListener('click',()=>{const b=$('#tools [data-t=tape]');if(b)b.click()});
 $('#popLens').addEventListener('click',()=>{const b=$('#tools [data-t=lens]');if(b)b.click()});
-const up=()=>{d=null};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)}
+const up=()=>{d=null;document.body.classList.remove('tdrag')};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)}
 $('#act2 .stage').appendChild($('#pThree'));
+['#pCalc','#pEd','#pRec','#pad'].forEach(x=>{const el=$(x);el.classList.add('ftool');document.body.appendChild(el);floatify(el)});
 const LZ={on:false};
 
-const PL=()=>[['story','Story'],...MS.map(m=>[m.id,m.t]),['a3','Mission:換一個浴缸'],['im','Eureka!'],['eu','回到原題']],pOk=k=>k==='a3'?!!S.a3.q2:!!S.done[k];let hintOn=false;
+const PL=()=>[['story','Story'],...MS.map(m=>[m.id,m.t]),['a3','Mission 6:換一個浴缸'],['im','Eureka!'],['eu','回到原題']],pOk=k=>k==='a3'?!!S.a3.q2:!!S.done[k];let hintOn=false;
 const goOf=k=>({story:'act1',a3:'act3',im:'eureka',eu:'back'})[k]||'act2',firstOpen=()=>{const L=PL(),i=L.findIndex(([k])=>!pOk(k));return i<0?L.length-1:i},isOpen=k=>PL().findIndex(x=>x[0]===k)<=firstOpen();
 function renderProg(){const L=PL(),ok=pOk,nx=(L.find(([k])=>!ok(k))||[])[0],go=goOf,act=([...document.querySelectorAll('.act')].find(x=>!x.hidden)||{}).id,cur={act1:'story',act2:(curMission()||{id:'m5'}).id,act3:'a3',eureka:'im',back:'eu'}[act];$('#prog').innerHTML=L.map(([k,t],i)=>(i?`<i class="${ok(k)?'on':''}"></i>`:'')+`<span class="dot${ok(k)?' on':''}${k===cur?' cur':''}${k===nx?' next':''}${k===nx&&hintOn?' hint':''}${isOpen(k)?'':' lock'}" role="link" tabindex="0" data-k="${k}"${isOpen(k)?` data-go="${go(k)}"${go(k)==='act2'?` data-m="${k}"`:''}`:' aria-disabled="true"'}${k===cur?' aria-current="page"':''} data-tip="${esc(tr(t)+(isOpen(k)?'':' 🔒 '+tr('通過前面的關卡才能打開')))}" data-hint="${esc(tr('點這裡進入下一關'))}" aria-label="${esc(tr(t))}"></span>`).join('')}
+function goNext(k,fw){vM=null;hintOn=false;$('#cele').hidden=true;renderMission();renderTools();renderProps();renderProg();
+if(k!=='a3'&&curMission()){const a=$('#mAns');a.closest('.card').scrollIntoView({block:'start',behavior:'smooth'});a.focus({preventScroll:true})}else{show(k==='a3'?'eureka':'act3');scrollTo(0,0)}
+const d=$(`#prog .dot[data-k="${k}"]`);if(fw&&d&&!reduce)fireworks(d.getBoundingClientRect(),7)}
 let cT=0;function conquer(k,delay){clearTimeout(cT);cT=setTimeout(()=>{vM=null;renderMission();show('act1');scrollTo(0,0);const L=PL(),t=(L.find(x=>x[0]===k)||[,k])[1],done=L.every(([q])=>pOk(q));hintOn=!done;renderProg();const c=$('#cele');c.hidden=false;c.textContent=done?tr('全部關卡都攻克了!'):tr(t)+' '+tr('攻克!');c.style.animation='none';c.offsetWidth;c.style.animation='';const d=$(`#prog .dot[data-k="${k}"]`);if(d&&!reduce)fireworks(d.getBoundingClientRect(),done?14:7)},delay)}
 function fireworks(r,n){const cv=$('#fw'),g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,P=[],col=['#ffd23f','#ff5d5d','#5dd3ff','#8dff6a','#ff9df0','#ffffff'];cv.hidden=false;
 const burst=(x,y)=>{const c=col[Math.random()*col.length|0];for(let i=0;i<80;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*4.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?'#fff':c})}};
@@ -995,21 +1050,41 @@ burst(r.left+r.width/2,r.top+r.height/2);for(let i=1;i<n;i++)setTimeout(()=>burs
 const t0=performance.now(),end=n*320+1800;const f=t=>{g.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;if(p.l>0){g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.2,0,7);g.fill()}}g.globalAlpha=1;if(t-t0<end)requestAnimationFrame(f);else{g.clearRect(0,0,W,H);cv.hidden=true}};requestAnimationFrame(f)}
 $('#prog').addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}});
 function passStory(){if(!S.done.story){S.done.story=true;save();renderProg();conquer('story',800)}}
-function renderMission(){renderProg();
+const GATES=[['#mChk',['#mAns']],['#q2Chk',['#q2']],['#pChk',['#p1','#p2']]];
+function gateChk(){GATES.forEach(([b,ins])=>{const e=$(b);if(e)e.disabled=ins.some(i=>!$(i).value.trim())})}
+$('#edGo').addEventListener('click',()=>toggleEd(false));
+document.addEventListener('input',gateChk);
+function mkWrap(el){if(el.parentNode.classList.contains('mkw'))return el.parentNode;const w=document.createElement('span');w.className='mkw';el.parentNode.insertBefore(w,el);w.appendChild(el);el.addEventListener('input',()=>w.classList.remove('ok','no'));return w}
+function lockOn(o){(o.marks||[]).forEach(([el,ok])=>{if(el.tagName==='INPUT'){mkWrap(el).classList.add(ok?'ok':'no');el.readOnly=true}else el.classList.add(ok?'mk-ok':'mk-no')});if(o.btn)(typeof o.btn==='string'?$(o.btn):o.btn()).hidden=true;gateChk()}
+const Q2ROW=()=>$('#q2Chk').parentNode;
+function lockOff(o){gateChk();if(!o)return;(o.marks||[]).forEach(([el])=>{if(el.tagName==='INPUT'){mkWrap(el).classList.remove('ok','no');el.readOnly=false}else el.classList.remove('mk-ok','mk-no')});if(o.btn)(typeof o.btn==='string'?$(o.btn):o.btn()).hidden=false}
+function resp(id,o){const h=$(id);lockOff(h._o);h._o=o;lockOn(o);h.hidden=false;const B=(c,t,f)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=f;return b};
+const done=()=>{h.hidden=true;h.innerHTML='';lockOff(o);h._o=null;o.cont&&o.cont()};
+const showWhy=()=>{h.querySelector('.rb').remove();const w=document.createElement('div');w.className='rw';w.innerHTML=o.why;h.appendChild(w);const r=document.createElement('div');r.className='rb';r.appendChild(B('go','繼續',done));h.appendChild(r)};
+h.innerHTML='';const r=document.createElement('div');r.className='rb';
+if(o.ok){r.append(B('why','為什麼?',showWhy),B('go','繼續',done))}
+else r.append(B('','看答案',()=>{r.remove();const a=document.createElement('p');a.className='ra';a.innerHTML=o.ans;h.appendChild(a);const r2=document.createElement('div');r2.className='rb';r2.append(B('why','為什麼?',()=>{o.seen&&o.seen();showWhy()}),B('','略過說明',()=>{o.seen&&o.seen();if(o.skip){h.hidden=true;h.innerHTML='';lockOff(o);h._o=null;o.skip()}else done()}));h.appendChild(r2)}),B('retry','再試一次',()=>{h.hidden=true;h.innerHTML='';lockOff(o);h._o=null;o.retry&&o.retry()}));
+h.appendChild(r)}
+function hideResp(id){const h=$(id);h.hidden=true;h.innerHTML='';lockOff(h._o);h._o=null}
+const MWHY={m1:'立方體的邊長是 6 cm。<br>體積 = 6 × 6 × 6 = 216 cm³。',m2:'放進立方體後,水位升高的部分就是立方體的體積。<br>水位升高的高度 × 底面積 = 立方體的體積。<br>例如底面積 100 cm² 時水位升高 2.16 cm:100 × 2.16 = 216 cm³。',m3:'水剛好淹過立方體時,拿出立方體,水位下降的部分就是立方體的體積。<br>水位下降的高度 × 底面積 = 立方體的體積。<br>例如底面積 100 cm² 時水位下降 2.16 cm:100 × 2.16 = 216 cm³。',m4:'長方體的長、寬、高要從不同的視圖量:5 cm、4 cm、8 cm。<br>體積 = 5 × 4 × 8 = 160 cm³。',m5:'阿基米德的形狀不規則,要用水測量。<br>讓水淹過他的頭,水位升高的高度 × 底面積 = 阿基米德的體積。<br>例如底面積 100 cm² 時水位升高 4 cm:100 × 4 = 400 cm³。'};
+function mSeen(k){S.seen[k]=1;save()}
+function renderMission(){setTimeout(gateChk);syncLab();renderProg();
 const m=curMission();
-if(!m){$('#mT').textContent='Act 2 完成!';$('#mX').innerHTML='阿基米德的體積 = <b>400 cm³</b>。帶著這個數字前往 Act 3。<br><button class="btn gold" data-go="act3" style="margin-top:8px">前往 Act 3 →</button>';$('#mRow').hidden=true;syncEdM();return}
-$('#mRow').hidden=false;$('#mT').textContent=m.t;$('#mX').textContent=m.x;syncEdM()}
-$('#mChk').addEventListener('click',()=>{const m=curMission();if(!m)return;const was=!!S.done[m.id];const v=parseFloat($('#mAns').value),fb=$('#mFb');fb.className='fb no';$('#mDone').hidden=true;
-if(isNaN(v)){fb.textContent='請輸入數字。';return}
-if(m.essay){const er=essayIssue(m.id);if(er){fb.textContent=er;return}}
-if(Math.abs(v-m.ans)<=(m.tol||.5)){S.done[m.id]=true;const dn=$('#mDone');dn.hidden=false;let t=`${m.t.split(':')[0]}:正確!${m.ans} cm³。`;fb.textContent='';$('#mAns').value='';
+$('#mission').hidden=!m;if(!m){syncEdM();return}
+$('#mRow').hidden=$('#mChkRow').hidden=false;$('#mT').textContent=m.t;$('#mX').textContent='';$('#mX').hidden=true;syncEdM()}
+$('#mChk').addEventListener('click',()=>{const m=curMission();if(!m)return;const was=!!S.done[m.id];const v=parseFloat($('#mAns').value),fb=$('#mFb');fb.className='fb no';$('#mDone').hidden=true;hideResp('#mResp');
+const rs=m.essay?$('#edT').value.trim():'',noR=m.essay&&rs.length<8;
+if(isNaN(v)||noR){fb.textContent=!m.essay?'請輸入數字。':isNaN(v)&&noR?'請填入答案(數字),並寫下你的理由。':isNaN(v)?'請在答案欄填入數字。':'請在理由欄寫下你的理由或算式。';if(noR&&!edOn)toggleEd(true);return}
+if(m.essay){S.essays=S.essays.filter(x=>x.m!==m.id);S.essays.unshift({m:m.id,t:`(1) ${v} cm³\n(2) ${rs}`,at:stamp()});save();renderWall()}
+if(Math.abs(v-m.ans)<=(m.tol||.5)){S.done[m.id]=true;const dn=$('#mDone');dn.hidden=true;fb.textContent='';if(m.essay){$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}}
 for(const k of UNLOCK[m.id]||[]){if(!S.unlocked.includes(k))S.unlocked.push(k);S.newT.push(k)}
-if(UNLOCK[m.id])t+=' 解鎖:'+UNLOCK[m.id].map(k=>({editor:'數學作文編輯器',box:'長方體',arch:'阿基米德公仔'})[k]).join('、')+'!';dn.textContent=t;
-save();renderMission();renderTools();renderProps();renderStage();renderA3();if(!was)conquer(m.id,2200);return}
-const A=S.A;fb.textContent=Math.abs(v*A-m.ans)<=(m.tol||1)?`這是水位的變化(cm)。別忘了乘上底面積 ${A} cm²。`:m.id==='m1'&&(v===6||v===36)?'這是邊長或面積。體積 = 長 × 寬 × 高。':'再試一次。'+(m.id==='m4'?'長方體的深度要從側視圖或俯視圖量。':'')}
+
+save();renderTools();renderProps();renderStage();renderA3();resp('#mResp',{ok:1,marks:[[$('#mAns'),1]],btn:'#mChkRow',why:MWHY[m.id],cont:()=>{dn.hidden=true;$('#mAns').value='';goNext(m.id,!was)}});return}
+const A=S.A;fb.textContent=Math.abs(v*A-m.ans)<=(m.tol||1)?`這是水位的變化(cm)。別忘了乘上底面積 ${A} cm²。`:m.id==='m1'&&(v===6||v===36)?'這是邊長或面積。體積 = 長 × 寬 × 高。':'不正確。'+(m.id==='m4'?'長方體的深度要從側視圖或俯視圖量。':'');
+resp('#mResp',{marks:[[$('#mAns'),0]],btn:'#mChkRow',ans:`正確答案:${m.ans} cm³`,why:MWHY[m.id],seen:()=>mSeen(m.id),skip:()=>{fb.textContent='';$('#mAns').value='';S.done[m.id]=true;save();goNext(m.id,0)},retry:()=>{fb.textContent='';const a=$('#mAns');a.focus();a.select();if(m.essay&&!edOn)toggleEd(true)},cont:()=>{fb.textContent='';$('#mAns').value='';S.done[m.id]=true;save();goNext(m.id,0)}})}
 );
 
-const SYM=['×','÷','−','+','=','²','³','(',')','cm','cm²','cm³','→'];
+const SYM=['×','÷','−','+','=','²','³','(',')','cm','cm²','cm³'];
 $('#sym').innerHTML=SYM.map(s=>`<button type="button">${s}</button>`).join('');
 $('#sym').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=$('#edT'),i=t.selectionStart,s=b.textContent;t.value=t.value.slice(0,i)+s+t.value.slice(t.selectionEnd);t.focus();t.selectionStart=t.selectionEnd=i+s.length;if(s==='=')autoEq(t)});
 function tailVal(pre){const m=pre.match(/(?:[\d.+\-*/×÷−()²³\s]|cm)+$/);if(!m)return null;const raw=m[0];
@@ -1017,18 +1092,16 @@ for(let j=0;j<raw.length;j++){if(!/[\d(]/.test(raw[j]))continue;const ex=raw.sli
 if(!/\d/.test(ex)||!/[-+*/]/.test(ex.replace(/^-/,''))||!/^[\d+\-*/().\s]+$/.test(ex))continue;let r;try{r=Function('return ('+ex+')')()}catch(_){continue}if(Number.isFinite(r))return{v:r,raw:raw.slice(j).trim()}}return null}
 function autoEq(t){const i=t.selectionStart,pre=t.value.slice(0,i-1),q=tailVal(pre);if(!q)return;
 const v=String(Math.round(q.v*1e6)/1e6),ins=(/\s$/.test(pre)?' ':'')+v;t.value=t.value.slice(0,i)+ins+t.value.slice(i);t.selectionStart=t.selectionEnd=i+ins.length;t.dispatchEvent(new Event('input'))}
-function essayIssue(id){return S.essays.some(x=>x.m===id)?'':'請先在上面的數學作文寫下過程並上傳。'}
 $('#edT').addEventListener('input',e=>{if(e.inputType==='insertText'&&(e.data==='='||e.data==='＝'))autoEq(e.target)});
 try{$('#edT').value=localStorage.getItem(KEY+'-draft')||''}catch(e){}
 $('#edT').addEventListener('input',e=>{try{localStorage.setItem(KEY+'-draft',e.target.value)}catch(_){}});
 const stamp=()=>{const d=new Date();return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-$('#edUp').addEventListener('click',()=>{const t=$('#edT').value.trim();if(t.length<8){$('#edFb').className='fb no';$('#edFb').textContent='寫完整一點再上傳。';return}
-S.essays.unshift({m:$('#edM').value,t,at:stamp()});$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}$('#edFb').className='fb ok';$('#edFb').textContent='已上傳到下方作文牆(存在這台裝置)。';save();renderWall()});
 const MN={m2:'Mission 2',m3:'Mission 3',m5:'Mission 5',a3:'Act 3'};
 function renderWall(){const cm=$('#edM').value;$('#wall').innerHTML=S.essays.map((e,i)=>e.m!==cm?'':`<div class="essay"><button class="x" data-i="${i}" aria-label="刪除">刪除</button><b>${MN[e.m]||esc(e.m)}</b> · ${esc(e.at)}<pre translate="no">${esc(e.t)}</pre></div>`).join('')}
 $('#wall').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){S.essays.splice(+b.dataset.i,1);save();renderWall()}});
-let ed3=false;
-function syncEdM(){const ed=$('#pEd'),a3=!$('#act3').hidden;$('#edUp').parentNode.hidden=a3;if(a3){$('#edHost3').appendChild(ed);ed.hidden=!ed3;$('#edM').value='a3'}else{const m=curMission();$('#edHost2').appendChild(ed);ed.hidden=!(m&&m.essay);if(m&&m.essay)$('#edM').value=m.id}renderWall()}
+let edOn=false;
+function edAvail(){if(!$('#act3').hidden)return true;const m=curMission();return !$('#act2').hidden&&!!(m&&m.essay)}
+function syncEdM(){const ed=$('#pEd'),a3=!$('#act3').hidden,m=curMission(),av=edAvail();ed.querySelector('h3').textContent=a3?'數學作文(上傳答案與詳解)':'說明你的理由';if(a3)$('#edM').value='a3';else if(m&&m.essay)$('#edM').value=m.id;const was=ed.hidden;ed.hidden=!(edOn&&av);if(was&&!ed.hidden)placeF(ed);$('#edHost2').hidden=!(!a3&&m&&m.essay);['#q2Ed','#edOpen2'].forEach(x=>{$(x).classList.toggle('on',edOn);$(x).setAttribute('aria-pressed',edOn)});renderWall()}
 
 const KEYS=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C','⌫','(',')'];
 $('#calc').insertAdjacentHTML('beforeend',KEYS.map(k=>`<button type="button">${k}</button>`).join(''));
@@ -1037,34 +1110,33 @@ $('#calc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#cD').addEventListener('keydown',e=>{if(e.key==='Enter')calcEval()});
 
 const s3=$('#s3').querySelector('.sc');let a3L=0;
-function renderA3(){
+function renderA3(){setTimeout(gateChk);
 const v=S.done.m5?'400 cm³':'___(先完成 Act 2 的 Mission 5)';$('#aVol').textContent=v;
 let s=floor(-40,80)+vessel({cx:9,A:100,Hc:16,L:0,obj:'arch',ticks:false,label:'原來 100 cm²'})+vessel({cx:28,A:160,Hc:16,L:a3L,obj:'arch',ticks:false,label:'新浴缸 160 cm²'});
 s+=`<line x1="19.5" y1="-12" x2="37" y2="-12" stroke="var(--gold)" stroke-width=".12" stroke-dasharray=".5 .3"/><text x="37.3" y="-11.6" class="tl" style="fill:var(--ink)">12</text>`;
 s+=`<line x1="3.4" y1="-18.9" x2="5.6" y2="-18.9" stroke="var(--gold)" stroke-width=".12" stroke-dasharray=".5 .3"/><text x="6" y="-18.45" class="lab">阿基米德頭頂的高度為 12 cm</text>`;
-s3.innerHTML=s}
+s3.innerHTML=s;$('#q2Box').hidden=!S.a3.q1}
 $('#q1').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const fb=$('#q1Fb');$$('#q1 .btn').forEach(x=>x.classList.toggle('on',x===b));
-if(b.dataset.v==='more'){fb.className='fb ok';fb.textContent='對!新浴缸比較寬,同樣淹到 12 cm,要裝更多水(阿基米德占掉的體積一樣)。';S.a3.q1=1;save()}else{fb.className='fb no';fb.textContent='想想看:兩個浴缸都要淹到 12 cm,哪一個比較寬?'}});
-function toggleEd3(){ed3=!ed3;$('#q2Ed').classList.toggle('on',ed3);$('#q2Ed').setAttribute('aria-pressed',ed3);syncEdM();if(ed3)$('#edT').focus()}
-$('#q2Ed').addEventListener('click',toggleEd3);
-$('#q2SolB').addEventListener('click',()=>{$('#q2Sol').hidden=false});
-$('#q2Chk').addEventListener('click',()=>{const v=parseFloat($('#q2').value),t=$('#edT').value.trim(),fb=$('#q2Fb');fb.className='fb no';$('#q2Next').hidden=true;
+const W1='新浴缸比較寬。兩個浴缸都要淹到 12 cm,阿基米德占掉的體積一樣,所以寬的浴缸要裝更多水。';if(b.dataset.v==='more'){fb.className='fb';fb.textContent='';resp('#q1Resp',{ok:1,marks:[[b,1]],why:W1,cont:()=>{fb.textContent='';q1Pass()}})}else{fb.className='fb no';fb.textContent='不正確。';resp('#q1Resp',{marks:[[b,0]],ans:'正確答案:比較多',why:W1,retry:()=>{fb.textContent='';$$('#q1 .btn').forEach(x=>x.classList.remove('on'))},cont:()=>{fb.textContent='';$$('#q1 .btn').forEach(x=>x.classList.toggle('on',x.dataset.v==='more'));q1Pass()}})}});
+function q1Pass(){S.a3.q1=1;save();renderA3();hgStart()}
+function toggleEd(on){edOn=on===undefined?!edOn:on;syncEdM();renderTools();if(edOn)$('#edT').focus()}
+$('#q2Ed').addEventListener('click',()=>toggleEd());$('#edOpen2').addEventListener('click',()=>toggleEd());
+$('#q2Chk').addEventListener('click',()=>{const v=parseFloat($('#q2').value),t=$('#edT').value.trim(),fb=$('#q2Fb');fb.className='fb no';hideResp('#q2Resp');
 if(isNaN(v)){fb.textContent='請在 (1) 填入答案。';return}
-if(t.length<8){fb.textContent='請在 (2) 按「數學文字編輯器」寫下你的理由或算式。';if(!ed3)toggleEd3();return}
+if(t.length<8){fb.textContent='請在 (2) 按「數學文字編輯器」寫下你的理由或算式。';if(!edOn)toggleEd(true);return}
 S.essays.unshift({m:'a3',t:`(1) ${v} cm³\n(2) ${t}`,at:stamp()});save();renderWall();
-if(Math.abs(v-1520)<=1){fb.className='fb ok';fb.textContent='正確!1520 cm³。';$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}S.a3.q2=1;save();renderA3();renderProg();pour(1520);conquer('a3',3200)}
-else{fb.textContent='不正確。'+(v===1920?'1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。':v===800?'800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。':'');$('#q2Next').hidden=false}});
-let pr=0;function pour(V){const tgt=levelOf(V,160,OBJ.arch),fb=$('#q2Fb');cancelAnimationFrame(pr);const t0=performance.now(),dur=reduce?1:2200;
-const step=t=>{const p=Math.min(1,(t-t0)/dur);a3L=Math.min(16,tgt*p);renderA3();if(p<1)pr=requestAnimationFrame(step);else if(!S.a3.q2||V!==1520){fb.className='fb '+(Math.abs(tgt-12)<.03?'ok':'no');fb.textContent=tgt>16?'水太多,溢出浴缸了!':Math.abs(tgt-12)<.03?`剛好淹到頭頂!(水位 ${f2(tgt)} cm)`:tgt<12?`還沒淹過頭,水位只有 ${f2(tgt)} cm。`:`水太多,水位 ${f2(tgt)} cm。`}};pr=requestAnimationFrame(step)}
-$('#q2Pour').addEventListener('click',()=>{const v=parseFloat($('#q2').value);if(isNaN(v)||v<0){$('#q2Fb').className='fb no';$('#q2Fb').textContent='先輸入你算出的水量。';return}pour(v)});
+if(Math.abs(v-1520)<=1){fb.className='fb';fb.textContent='';$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}S.a3.q2=1;save();renderA3();renderProg();pour(1520);resp('#q2Resp',{ok:1,marks:[[$('#q2'),1]],btn:Q2ROW,why:$('#q2Sol').innerHTML,cont:()=>goNext('a3',1)})}
+else{fb.textContent='不正確。'+(v===1920?'1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。':v===800?'800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。':'');resp('#q2Resp',{marks:[[$('#q2'),0]],btn:Q2ROW,ans:'正確答案:1520 cm³',why:$('#q2Sol').innerHTML,seen:()=>mSeen('a3'),skip:()=>{fb.textContent='';S.a3.q2=1;save();renderA3();goNext('a3',0)},retry:()=>{fb.textContent='';const a=$('#q2');a.focus();a.select();if(!edOn)toggleEd(true)},cont:()=>{fb.textContent='';S.a3.q2=1;save();renderA3();goNext('a3',0)}})}});
+let pr=0;function pour(V){const tgt=levelOf(V,160,OBJ.arch);cancelAnimationFrame(pr);const t0=performance.now(),dur=reduce?1:2200;
+const step=t=>{const p=Math.min(1,(t-t0)/dur);a3L=Math.min(16,tgt*p);renderA3();if(p<1)pr=requestAnimationFrame(step)};pr=requestAnimationFrame(step)}
 
 const HINTS=['需要的水位高度為何?','如果全部都是水,水量有多少?','如果阿基米德變成液體,但不改變體積,阿基米德的形狀變成容器的形狀,此時的高度為何?','浴缸中原本有阿基米德,把水加到淹過阿基米德的頭,高度 H。想像阿基米德溶化為水,高度為 h,水位變化從 h 升高為 H。'];
 let hgEl=0,hgLast=0,hgN=0,hgTimer=0;const DUR=300;
 function hgDraw(p){$('#hg').innerHTML=`<path d="M6 3H34M6 57H34" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M9 4C9 20 18 24 18 30C18 36 9 40 9 56H31C31 40 22 36 22 30C22 24 31 20 31 4Z" fill="color-mix(in srgb,var(--water) 10%,transparent)" stroke="var(--glass)" stroke-width="1.2"/>${p<1?`<path d="M${9+8*p} ${4+22*p}H${31-8*p}L20 29Z" fill="var(--gold)"/>`:''}<path d="M${20-11*p} 56Q20 ${56-22*p} ${20+11*p} 56Z" fill="var(--gold)"/>${p>0&&p<1?'<line x1="20" y1="29" x2="20" y2="55" stroke="var(--gold)" stroke-width="1"/>':''}`}
 function hgStart(){if(hgTimer||hgEl>=DUR)return;hgLast=Date.now();hgTimer=setInterval(hgTick,500);hgTick()}
-function hgTick(){const now=Date.now(),dt=Math.min(1,(now-hgLast)/1000);hgLast=now;if($('#act3').hidden||document.hidden)return;hgEl=Math.min(DUR,hgEl+dt);const left=Math.ceil(DUR-hgEl);$('#clock').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'時間到';hgDraw(hgEl/DUR);
+function hgTick(){const now=Date.now(),dt=Math.min(1,(now-hgLast)/1000);hgLast=now;if($('#act3').hidden||$('#q2Box').hidden||document.hidden)return;hgEl=Math.min(DUR,hgEl+dt);const left=Math.ceil(DUR-hgEl);$('#clock').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'時間到';hgDraw(hgEl/DUR);
 const n=Math.min(HINTS.length,Math.floor(hgEl/60));if(n>hgN){hgN=n;renderHints()}if(!left){clearInterval(hgTimer);hgTimer=0}}
-function renderHints(){$('#hints').innerHTML=HINTS.map((h,i)=>i<hgN?`<li class="on"><b>提示 ${i+1}</b> ${esc(h)}</li>`:`<li><b>提示 ${i+1}</b> 剩 ${HINTS.length-i} 分鐘時出現</li>`).join('')}
+function renderHints(){const h=$('#hints');h.hidden=!hgN;h.innerHTML=HINTS.slice(0,hgN).map((x,i)=>`<li class="on"><b>提示 ${i+1}</b> ${esc(x)}</li>`).join('')}
 hgDraw(0);renderHints();
 
 const s4=$('#s4'),s4h=$('#s4h');let iStep=1,iRaf=0,hRaf=0;
@@ -1102,9 +1174,11 @@ $$('#pad [data-w]').forEach(b=>b.addEventListener('click',()=>{pW=+b.dataset.w;$
 $('#padUndo').addEventListener('click',()=>{const h=pHist.pop();if(h)px.putImageData(h,0,0)});
 $('#padClr').addEventListener('click',()=>{pHist.push(px.getImageData(0,0,pc.width,pc.height));padClear();pInk=false});
 $('#padSave').addEventListener('click',()=>{const a=document.createElement('a');a.href=pc.toDataURL('image/png');a.download='imagination.png';a.click()});
-$('#padUp').addEventListener('click',()=>{const fb=$('#padFb');if(!pInk){fb.className='fb no';fb.textContent='畫一點東西再上傳。';return}fb.textContent='';pad.close();upPic(pc.toDataURL('image/png'),$('#imFb'))});
-$('#padX').addEventListener('click',()=>pad.close());
-$('#imDraw').addEventListener('click',()=>{$('#padFb').textContent='';pad.showModal()});
+$('#padUp').addEventListener('click',()=>{const fb=$('#padFb');if(!pInk){fb.className='fb no';fb.textContent='畫一點東西再上傳。';return}fb.textContent='';closeF(pad);upPic(pc.toDataURL('image/png'),$('#imFb'))});
+$('#padX').addEventListener('click',()=>closeF(pad));
+function openPad(b){$('#padFb').textContent='';openF(pad,b)}
+$('#imDraw').addEventListener('click',e=>{if(pad.hidden)openPad(e.currentTarget);else closeF(pad)});
+$('#recOpen').addEventListener('click',e=>{const p=$('#pRec');if(p.hidden)openF(p,e.currentTarget);else closeF(p)});
 let rec=null,recBlob=null,recSR=null,recTm=0,recT0=0;
 const recFb=(c,t)=>{$('#recFb').className='fb'+(c?' '+c:'');$('#recFb').textContent=t};
 function recShow(src){const a=$('#recA');a.src=src;a.hidden=false}
@@ -1118,13 +1192,13 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('#recT').tex
 $('#recBtn').addEventListener('click',()=>{if(rec&&rec.state==='recording')rec.stop();else recStart()});
 $('#recUp').addEventListener('click',()=>{if(!recBlob)return;const r=new FileReader();r.onload=()=>{if(!lsSet('-chant',{d:r.result,t:$('#recT').textContent,at:stamp()})){recFb('no','錄音存不下來,請錄短一點。');return}$('#recUp').disabled=true;recFb('ok','已上傳錄音。');imDone('imC',$('#recFb'))};r.readAsDataURL(recBlob)});
 {const c=lsGet('-chant');if(c&&c.d){recShow(c.d);if(c.t){$('#recT').textContent=c.t;$('#recH').hidden=false}}}
-const myWork=name=>({app:'archimedes',v:1,name,at:new Date().toISOString(),done:S.done,a3:S.a3,essays:S.essays,im:lsGet('-im'),chant:lsGet('-chant')});
+const myWork=name=>({app:'archimedes',v:1,name,at:new Date().toISOString(),done:S.done,seen:S.seen||{},a3:S.a3,essays:S.essays,im:lsGet('-im'),chant:lsGet('-chant')});
 $('#expBtn').addEventListener('click',()=>{let n='';try{n=localStorage.getItem(KEY+'-name')||''}catch(e){}n=prompt(tr('請輸入你的座號與姓名'),n);if(n===null)return;n=n.trim()||'student';try{localStorage.setItem(KEY+'-name',n)}catch(e){}
 const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify(myWork(n))],{type:'application/json'}));a.download=`archimedes-${n.replace(/[\\/:*?"<>|\s]+/g,'_')}-${d.getMonth()+1}${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
-const ESN={m2:'Mission 2',m3:'Mission 3',m5:'Mission 5',a3:'Mission:換一個浴缸'};
+const ESN={m2:'Mission 2',m3:'Mission 3',m5:'Mission 5',a3:'Mission 6:換一個浴缸'};
 function stuCard(w){const L=PL(),ok=k=>k==='a3'?!!(w.a3||{}).q2:!!(w.done||{})[k],img=w.im&&/^data:image\//.test(w.im.d)?w.im.d:'',au=w.chant&&/^data:audio\//.test(w.chant.d)?w.chant.d:'';
 return `<div class="stu"><h3 translate="no">${esc(w.name||'?')}</h3><p class="meta">${esc(tr('匯出時間'))}: ${esc(new Date(w.at).toLocaleString())}</p>
-<div class="done">${L.map(([k,t])=>`<span class="${ok(k)?'on':''}">${ok(k)?'✓ ':''}${esc(tr(t))}</span>`).join('')}</div>
+<div class="done">${L.map(([k,t])=>`<span class="${ok(k)?'on':''}">${ok(k)?'✓ ':''}${esc(tr(t))}${(w.seen||{})[k]?' ('+esc(tr('看過答案'))+')':''}</span>`).join('')}</div>
 <div class="grid"><div><h4>Imagination</h4>${img?`<img src="${img}" alt="${esc(tr('手繪圖'))}"><p class="meta">${esc(w.im.at||'')}</p>`:`<p class="meta">${esc(tr('沒有上傳'))}</p>`}</div>
 <div><h4>Chanting</h4>${au?`<audio controls src="${au}"></audio>${w.chant.t?`<p class="meta">${esc(tr('聽到:'))} <span translate="no">${esc(w.chant.t)}</span></p>`:''}<p class="meta">${esc(w.chant.at||'')}</p>`:`<p class="meta">${esc(tr('沒有上傳'))}</p>`}</div>
 <div><h4>${esc(tr('數學作文'))}</h4>${(w.essays||[]).length?(w.essays||[]).map(e=>`<div class="essay"><b>${esc(tr(ESN[e.m]||e.m))}</b> · ${esc(e.at)}<pre translate="no">${esc(e.t)}</pre></div>`).join(''):`<p class="meta">${esc(tr('沒有上傳'))}</p>`}</div></div></div>`}
@@ -1192,11 +1266,11 @@ const line=s=>{let x=0,out='';for(const c of s){if(c===' '){x+=3.2;continue}cons
 const W=m.clientWidth;let L=[line(txt)];if(W/L[0][1]<2.6&&txt.includes(' + ')){const i=txt.indexOf(' + ');L=[line(txt.slice(0,i+2)),line(txt.slice(i+3))]}
 const mw=Math.max(...L.map(l=>l[1])),sc=Math.min(4.3,W/(mw+1));
 m.innerHTML=`<svg viewBox="-.5 -10.5 ${(mw+1).toFixed(2)} ${L.length*15}" width="${((mw+1)*sc).toFixed(1)}" height="${(L.length*15*sc).toFixed(1)}" aria-label="${esc(txt)}" role="img">${L.map((l,i)=>`<g transform="translate(0 ${i*15})">${l[0]}</g>`).join('')}</svg>`;
-const ps=[...m.querySelectorAll('.mk')];let t=0;const tl=ps.map(p=>{const a=t+ +p.dataset.p,d=Math.max(.06,p.getTotalLength()*p.dataset.k/(p.dataset.k==1?28:48));t=a+d;return[p,a,d]});
+const ps=[...m.querySelectorAll('.mk')];let t=0;const tl=ps.map(p=>{const a=t+p.dataset.p/1.5,d=Math.max(.04,p.getTotalLength()*p.dataset.k/(p.dataset.k==1?28:48)/1.5);t=a+d;return[p,a,d]});
 if(reduce){ps.forEach(p=>{p.style.opacity=1;p.style.strokeDashoffset=0});return}
 const t0=performance.now(),f=now=>{if(gen!==mGen)return;const s=(now-t0)/1000;for(const[p,a,d]of tl){p.style.opacity=s>a?1:0;p.style.strokeDashoffset=1-cl((s-a)/d)}if(s<t)mRaf=requestAnimationFrame(f);else if(!$('#eureka').hidden)mT=setTimeout(writeMantra,2500)};mRaf=requestAnimationFrame(f)}
 $('#sp').innerHTML=floor(-2,32)+vessel({cx:8,A:100,Hc:14,L:6,obj:'cube',ticks:false,label:'Base area 100 cm²'})+objSvg('cube',22)+`<text x="22" y="2.6" class="lab" text-anchor="middle">6 cm</text>`;
-$('#pChk').addEventListener('click',()=>{const a=parseFloat($('#p1').value),b=parseFloat($('#p2').value),fb=$('#pFb');const ok1=Math.abs(a-384)<.5,ok2=Math.abs(b-3.84)<.005;fb.className='fb '+(ok1&&ok2?'ok':'no');if(ok1&&ok2&&!S.done.eu){S.done.eu=true;save();renderProg();conquer('eu',1800)}fb.textContent=ok1&&ok2?'兩題都對!Eureka!':`(1) ${ok1?'正確':'再想想:目標水位 6 cm,扣掉立方體'};(2) ${ok2?'正確':'再想想:水量不變,除以底面積'}`});
+$('#pChk').addEventListener('click',()=>{const a=parseFloat($('#p1').value),b=parseFloat($('#p2').value),fb=$('#pFb');const ok1=Math.abs(a-384)<.5,ok2=Math.abs(b-3.84)<.005;fb.className='fb '+(ok1&&ok2?'ok':'no');const was=!!S.done.eu;if(ok1&&ok2){S.done.eu=true;save();renderProg();resp('#pResp',{ok:1,marks:[[$('#p1'),1],[$('#p2'),1]],btn:'#pChk',why:$('#pSol').innerHTML,cont:()=>{fb.textContent='';if(!was)conquer('eu',0)}})}else resp('#pResp',{marks:[[$('#p1'),ok1],[$('#p2'),ok2]],btn:'#pChk',ans:'正確答案:(1) 384 cm³;(2) 3.84 cm',why:$('#pSol').innerHTML,seen:()=>mSeen('eu'),retry:()=>{fb.textContent='';const a=$(ok1?'#p2':'#p1');a.focus();a.select()},cont:()=>{fb.textContent='';if(!S.done.eu){S.done.eu=true;save();renderProg();conquer('eu',0)}}});fb.textContent=ok1&&ok2?'':`(1) ${ok1?'正確':'再想想:目標水位 6 cm,扣掉立方體'};(2) ${ok2?'正確':'再想想:水量不變,除以底面積'}`});
 
 const s1=$('#s1');let a1Raf=0;
 const BG1=`<rect width="160" height="50" fill="var(--wall)"/><rect y="6" width="160" height="4" fill="url(#key)"/>${[6,144].map(x=>`<rect x="${x}" y="12" width="10" height="38" fill="var(--marble)" stroke="var(--marble2)" stroke-width=".4"/><rect x="${x-1.5}" y="10" width="13" height="3" fill="var(--marble2)"/>${[2.5,5,7.5].map(d=>`<line x1="${x+d}" y1="14" x2="${x+d}" y2="49" stroke="var(--marble2)" stroke-width=".3"/>`).join('')}`).join('')}<rect y="50" width="160" height="42" fill="var(--marble)"/><rect x="60" y="50" width="74" height="38" fill="var(--wall)" opacity=".7"/><path d="M60 62H68V88H60ZM68 75H76V88H68Z" fill="var(--marble2)"/>`;
@@ -1219,7 +1293,8 @@ function show(act){if(!['act1','act2','act3','eureka','back','teacher'].includes
 const ak={act1:'story',act2:(curMission()||{id:'m5'}).id,act3:'a3',eureka:'im',back:'eu'}[act];if(ak&&!isOpen(ak)){vM=null;renderMission();act=goOf(PL()[firstOpen()][0])}
 $$('.act').forEach(s=>s.hidden=s.id!==act);renderProg();
 if(host[act]){$(host[act]).appendChild($('#panels'));$('#pThree').hidden=act==='act3'||!TV.on;if(act==='act2'&&TV.on&&V3)V3.wake()}
-if(act==='act3'){renderA3();hgStart()}if(act==='eureka'){goStep(iStep,false);writeMantra()}syncEdM();renderTools();if(location.hash!=='#'+act)history.replaceState(null,'','#'+act)}
+if(!['act2','act3'].includes(act))$('#pCalc').hidden=true;if(act!=='eureka'){$('#pad').hidden=true;$('#pRec').hidden=true}if(act!=='act2'&&TV.pick)setPick(false);
+if(act==='act3'){renderA3();if(S.a3.q1)hgStart()}if(act==='eureka'){goStep(iStep,false);writeMantra()}syncEdM();renderTools();if(location.hash!=='#'+act)history.replaceState(null,'','#'+act)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){clearTimeout(cT);hintOn=false;$('#cele').hidden=true;if(b.dataset.m&&b.dataset.m!==vM){vM=b.dataset.m;$('#mDone').hidden=true;$('#mFb').textContent='';renderMission()}show(b.dataset.go);scrollTo(0,0)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let rs=0;$('#reset').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='再按一次確認重設';setTimeout(()=>{rs=0;e.target.textContent='重設全部進度'},3000);return}try{localStorage.removeItem(KEY)}catch(_){}location.hash='';location.reload()});
