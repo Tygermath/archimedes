@@ -84,6 +84,7 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .mkw.ok::after,.mkw.no::after,.btn.mk-ok::after,.btn.mk-no::after{content:'✓';position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:6px;background:#2bb24c;color:#fff;font:800 13px/20px system-ui,sans-serif;text-align:center;pointer-events:none}
 .mkw.no::after,.btn.mk-no::after{content:'✕';background:#e04444}
 .btn.mk-ok,.btn.mk-no{position:relative}.btn.mk-ok{border:2px solid #2bb24c}.btn.mk-no{border:2px solid #e04444}
+#cap1:empty{display:none}
 .resp{margin:6px 0 10px}.resp .rb{display:flex;gap:8px;flex-wrap:wrap}.resp .rb .btn{min-width:110px;font-weight:800}.resp .go{background:#2bb24c;border-color:#1f9a3e;color:#fff}.resp .retry{background:#f5c02c;border-color:#d9a514;color:#3a2a00}.resp .why{background:#3a3a3a;border-color:#222;color:#fff}.resp .ra{margin:4px 0 8px;font-weight:700}.resp .rw{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--goldbg);line-height:1.6}
 .fb.ok{color:var(--ok)}
 #mDone::before{content:"✓ "}
@@ -285,7 +286,7 @@ body.tdrag,body.tdrag *{cursor:grabbing!important}
 <div><svg id="s1" viewBox="0 0 160 92" role="img" aria-label="阿基米德走進浴缸,加水淹過頭,喊出 Eureka"></svg></div>
 <div class="card">
 <h2>Story</h2>
-<p class="cap" id="cap1">按「播放」看故事。</p>
+<p class="cap" id="cap1"></p>
 <div class="choice"><button class="btn pri" id="play1">播放</button></div>
 </div>
 </div>
@@ -444,7 +445,7 @@ const LI=LANG==='en'?0:LANG==='fr'?1:-1;
 const I18N=new Map([
 ["測量阿基米德",["Measuring Archimedes","Mesurer Archimède"]],
 ["學習進度",["Progress","Progression"]],
-["按「播放」看故事。",["Press “Play” to watch the story.","Appuyez sur « Lecture » pour voir l’histoire."]],
+
 ["播放",["Play","Lecture"]],
 ["再播一次",["Play again","Rejouer"]],
 ["工具箱",["Toolbox","Boîte à outils"]],
@@ -1286,7 +1287,7 @@ else{wy=55;fig=stand(88,88,0,true);cap='「Eureka!」(我發現了!)';ex=`<path 
 s1.innerHTML=BG1+fig+`<rect x="60" y="${wy}" width="74" height="${88-wy}" fill="var(--water)" fill-opacity=".45"/>${wy<88?`<line x1="60" y1="${wy}" x2="134" y2="${wy}" stroke="var(--water)" stroke-width=".5"/>`:''}`+(open?`<rect x="127.3" y="45" width="1.4" height="${wy-45}" class="stream"/>`:'')+FRONT1+ex;$('#cap1').textContent=cap}
 function play1(){cancelAnimationFrame(a1Raf);if(reduce){a1(99);passStory();return}const t0=performance.now();const f=t=>{const s=(t-t0)/1000;a1(s);if(s<12.5)a1Raf=requestAnimationFrame(f);else passStory()};a1Raf=requestAnimationFrame(f)}
 $('#play1').addEventListener('click',()=>{$('#play1').textContent='再播一次';play1()});
-a1(0);$('#cap1').textContent='按「播放」看故事。';
+a1(0);$('#cap1').textContent='';
 
 const host={act2:'#panelHost2',act3:'#panelHost3'};
 function show(act){if(!['act1','act2','act3','eureka','back','teacher'].includes(act))act='act1';
