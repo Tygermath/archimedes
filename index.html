@@ -26,17 +26,28 @@ header{background:var(--blue);color:#fff;padding:18px max(4vw,16px) 16px;margin-
 h1{margin:0;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 .top p{margin:0;opacity:.85}
 .langs{margin-left:auto;display:flex;gap:4px}
+.hb+.langs{margin-left:0}
 .langs button{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:8px;padding:6px 10px;min-height:36px;font:600 14px/1 inherit;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:var(--blue)}
-.prog{display:flex;align-items:center;margin-left:auto;align-self:center;padding:4px 0}
-.prog i{width:16px;height:2px;background:rgba(255,255,255,.35)}
+.prog{display:flex;align-items:center;margin-top:14px;padding:4px 0}
+.prog i{width:22px;height:2px;background:rgba(255,255,255,.35)}
 .prog i.on{background:var(--gold)}
 .dot{position:relative;width:16px;height:16px;border-radius:50%;background:#9aa6b2;border:2px solid rgba(255,255,255,.6);cursor:pointer;flex:none}
 .dot.cur{outline:3px solid #fff;outline-offset:3px}
+.dot.lock{cursor:not-allowed;opacity:.55}
 .dot:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .dot.on{background:var(--gold);border-color:#fff;box-shadow:0 0 8px var(--gold)}
-.dot::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:-6px;white-space:nowrap;background:var(--ink);color:#fff;font:600 13px/1.3 inherit;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.dot::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:-6px;white-space:nowrap;background:var(--ink);color:#fff;font:600 13px/1.3 inherit;padding:5px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
 .dot:hover::after,.dot:focus-visible::after{opacity:1}
+.dot.next{animation:nglow 1s ease-in-out infinite alternate}
+@keyframes nglow{from{box-shadow:0 0 2px 1px rgba(255,255,255,.5)}to{box-shadow:0 0 12px 6px #fff,0 0 22px 8px var(--gold);background:#fff3c4}}
+.dot.hint::after{content:attr(data-hint);opacity:1;background:var(--gold);color:var(--ink)}
+.cele{margin:10px 0 0;font:900 20px/1.3 inherit;color:var(--gold);text-shadow:0 1px 6px rgba(0,0,0,.35);animation:cpop .5s ease-out}
+
+.prog:has(.hint)+.cele{margin-top:42px}
+@keyframes cpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#fw{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){.dot.next,.cele{animation:none}.dot.next{box-shadow:0 0 12px 6px #fff}}
 
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{padding:18px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
@@ -69,10 +80,6 @@ input[type=text],select,textarea{border:1px solid var(--line);background:var(--b
 .fb.ok{color:var(--ok)}
 #mDone::before{content:"✓ "}
 .fb.no{color:var(--bad)}
-.mlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
-.mlist li::before{content:"○ ";color:var(--line)}
-.mlist li.done::before{content:"✓ ";color:var(--ok);font-weight:900}
-.mlist li.cur{color:var(--ink);font-weight:700}
 .kit{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:var(--bg);padding:8px 0 10px;margin:-8px 0 10px;border-bottom:1px solid var(--line)}
 .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .grp h3{margin:0;font-size:15px;color:var(--muted);white-space:nowrap}
@@ -146,7 +153,6 @@ textarea::placeholder{color:var(--muted);opacity:.45}
 .essay{border-left:4px solid var(--gold);background:var(--panel);padding:8px 10px;border-radius:0 8px 8px 0;font-size:14px}
 .essay pre{margin:4px 0 0;font:17px/1.55 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere}
 .essay .x{float:right;border:0;background:none;color:var(--muted);cursor:pointer;min-height:32px}
-.log{margin:6px 0 0;padding-left:1.2em;font-size:14px;max-height:180px;overflow:auto}
 .choice{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .glass{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
 .glass svg{width:90px;height:130px}
@@ -159,7 +165,36 @@ textarea::placeholder{color:var(--muted);opacity:.45}
 .cap{font-size:20px;font-weight:700;min-height:2.4em;margin:12px 0}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .mantra{font:700 clamp(26px,3.6vw,38px)/1.3 var(--hand);margin:6px 0}
-.mantra b{color:var(--gold)}
+.card h2.ctitle{font:900 22px/1 "Noto Sans TC",sans-serif;color:var(--gold);letter-spacing:.02em;margin:0 0 12px}
+.mantra{color:var(--ink)}
+.mantra svg{display:block;color:var(--ink);overflow:visible}
+.card.pass{margin-top:12px}
+.pass h3{font-size:17px}
+aside .pass{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+#imPic{display:block;max-width:100%;max-height:260px;margin-top:10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+#recA{display:block;width:100%;margin-top:10px}
+.heard{margin:10px 0 0;color:var(--muted)}
+#pad{border:0;border-radius:14px;padding:12px;width:min(96vw,1000px);background:var(--panel);color:var(--ink)}
+#pad::backdrop{background:#0009}
+.padbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.padbar b{margin-right:6px}
+.sw{display:flex;gap:4px;margin-right:6px}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);cursor:pointer;outline:1px solid var(--line)}
+.sw button{background:var(--c)}
+.sw button.on{outline:3px solid var(--water)}
+.tview{max-width:1100px;margin:0 auto}
+.stu{border-top:2px solid var(--line);padding-top:14px;margin-top:14px}
+.stu h3{font-size:20px;margin:0 0 4px}
+.stu .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.stu .done{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px}
+.stu .done span{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.stu .done span.on{background:var(--goldbg);border-color:var(--gold);color:var(--ink)}
+.stu .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.stu img{max-width:100%;border-radius:8px;border:1px solid var(--line);background:#fff}
+.stu audio{width:100%}
+#padC{display:block;width:min(100%,calc((100vh - 200px)*1.5));height:auto;margin:0 auto;background:#fff;border-radius:8px;border:1px solid var(--line);touch-action:none;cursor:crosshair}
+.app.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sandl{fill:#d6ae66}
 .hand{font-family:var(--hand);font-size:19px;line-height:1.7}
 .prob{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 details summary{cursor:pointer;font-weight:700;min-height:32px}
@@ -218,15 +253,16 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 .tape [data-part=case]{cursor:grab}
 .tape [data-part=lock]{cursor:pointer}
 @media(min-width:981px) and (min-height:700px){.kit{position:sticky;top:0;z-index:5}}
-@media(max-width:980px){.app,.story{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.app,.app.half,.story{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage svg{height:clamp(260px,52vh,420px)}#s2{height:auto;aspect-ratio:50/38.5}.bar{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.tool.new{animation:none}}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1>測量阿基米德</h1><div class="langs" translate="no"><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button></div><nav class="prog" id="prog" aria-label="學習進度"></nav></div>
+<div class="top"><h1>測量阿基米德</h1><div class="langs hb"><button id="expBtn">匯出作品</button><button data-go="teacher">老師檢視</button></div><div class="langs" translate="no"><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button><button data-lang="fr" lang="fr">Français</button></div></div><nav class="prog" id="prog" aria-label="學習進度"></nav><p class="cele" id="cele" role="status" hidden></p>
 </header>
+<canvas id="fw" hidden aria-hidden="true"></canvas>
 <main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="tcase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e04040"/><stop offset="1" stop-color="#9e1b1b"/></linearGradient>
@@ -241,7 +277,7 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <div class="card">
 <h2>Story</h2>
 <p class="cap" id="cap1">按「播放」看故事。</p>
-<div class="choice"><button class="btn pri" id="play1">播放</button><button class="btn" data-go="act2">Mission 1</button></div>
+<div class="choice"><button class="btn pri" id="play1">播放</button></div>
 </div>
 </div>
 </section>
@@ -268,12 +304,8 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 <div id="edHost2"></div>
 <div class="ans" id="mRow"><label for="mAns">答案</label><input type="text" id="mAns" inputmode="decimal" autocomplete="off"><span>cm³</span><button class="btn pri" id="mChk">檢查</button></div>
 <p class="fb" id="mFb"></p>
-<ol class="mlist" id="mList"></ol>
 </div>
 <div id="panelHost2"></div>
-<div class="card">
-<details open><summary>觀測紀錄</summary><ol class="log" id="log"></ol></details>
-</div>
 </aside>
 </div>
 </section>
@@ -309,23 +341,63 @@ body.pick3 #s2,body.pick3 #s2 *{cursor:none!important}
 </section>
 
 <section id="eureka" class="act" hidden>
-<div class="app">
+<div class="app half">
 <div>
 <div class="stage">
-<div class="ititle">Imagination</div><svg id="s4" viewBox="-3 -19 30 22.5" role="img" aria-label="Imagination 步驟圖"><g class="sc"></g></svg>
-<svg id="s4h" viewBox="0 0 120 100" role="img" aria-label="手繪圖:圓柱內下方為阿基米德液體,上方為水" hidden></svg>
+<div class="ititle">Imagination</div><svg id="s4" viewBox="-3 -19 30 22.5" role="img" aria-label="Imagination 動畫:阿基米德像沙雕崩解成沙"><g class="bk"></g><g class="gr"></g><g class="fr"></g></svg>
+<svg id="s4h" viewBox="0 -14 160 126" role="img" aria-label="手繪圖:水淹過阿基米德的頭,高度 H;阿基米德崩解成沙,沙的高度 h" hidden></svg>
 <div class="bar"><div class="steps" id="steps"></div></div>
-<p class="cap" id="capI" style="padding:0 14px"></p>
+</div>
+<div class="card pass">
+<h3>通關:畫出你想像的畫面並上傳</h3>
+<div class="ans"><label class="btn" for="imFile">拍照/上傳照片</label><input type="file" id="imFile" accept="image/*" hidden><button class="btn" id="imDraw">開啟繪圖板</button></div>
+<img id="imPic" alt="已上傳的圖" hidden>
+<p id="imFb" class="fb"></p>
 </div>
 </div>
 <aside>
 <div class="card">
-<h2>Mantra</h2>
-<p class="mantra"><b>目標</b> = 現況 + 所需的變化</p>
+<h2 class="ctitle">Chanting</h2>
+<p class="mantra" id="mantra" translate="no"></p>
+<div class="pass">
+<h3>通關:大聲唸出口訣,錄音後上傳</h3>
+<div class="ans"><button class="btn" id="recBtn">● 開始錄音</button><button class="btn gold" id="recUp" disabled>上傳</button></div>
+<p class="heard" id="recH" hidden><span>聽到:</span><span id="recT" translate="no"></span></p>
+<audio id="recA" controls hidden></audio>
+<p id="recFb" class="fb"></p>
 </div>
+</div>
+</aside>
+</div>
+</section>
+
+<dialog id="pad" aria-label="繪圖板">
+<div class="padbar"><b>繪圖板</b>
+<span class="sw" id="padCol"><button data-c="#2547a8" style="--c:#2547a8" class="on" aria-label="藍色筆"></button><button data-c="#10233a" style="--c:#10233a" aria-label="黑色筆"></button><button data-c="#c4302b" style="--c:#c4302b" aria-label="紅色筆"></button><button data-c="#d99a00" style="--c:#d99a00" aria-label="金色筆"></button></span>
+<button class="btn on" data-w="4">細筆</button><button class="btn" data-w="10">粗筆</button><button class="btn" data-w="0">橡皮擦</button>
+<button class="btn" id="padUndo">復原</button><button class="btn" id="padClr">清除</button><button class="btn" id="padSave">存檔</button><button class="btn gold" id="padUp">上傳</button><button class="btn" id="padX">關閉</button></div>
+<canvas id="padC" width="1200" height="800" aria-label="繪圖區"></canvas>
+<p id="padFb" class="fb"></p>
+</dialog>
+
+<section id="teacher" class="act" hidden>
+<div class="card tview">
+<h2>老師檢視</h2>
+<p>選擇學生用「匯出作品」交來的檔案(可一次選多個),查看手繪圖、數學作文與錄音。</p>
+<div class="ans"><label class="btn pri" for="tFiles">開啟學生檔案</label><input type="file" id="tFiles" accept=".json,application/json" multiple hidden><button class="btn" id="tMine">看這台裝置的作品</button></div>
+<p id="tFb" class="fb no"></p>
+<div id="tList"></div>
+</div>
+</section>
+
+<section id="back" class="act" hidden>
+<div class="app">
+<div>
+<div class="stage"><svg viewBox="-1 -17 32 20" aria-hidden="true" id="sp"></svg></div>
+</div>
+<aside>
 <div class="card">
 <h2>回到原題</h2>
-<svg viewBox="-1 -17 32 20" style="width:100%;height:auto" aria-hidden="true" id="sp"></svg>
 <p class="prob" lang="en">A cylindrical container with a base area of 100 cm² is empty. A metal cube of edge 6 cm is placed flat at the bottom of the container.<br>(1) At least how much water (in cm³) must be poured into the container so that the cube is completely covered by water?<br>(2) If the cube is then taken out of the container, what will be the height of the water (in cm)?</p>
 <div class="ans"><label for="p1">(1)</label><input type="text" id="p1" inputmode="decimal" autocomplete="off"><span>cm³</span></div>
 <div class="ans"><label for="p2">(2)</label><input type="text" id="p2" inputmode="decimal" autocomplete="off"><span>cm</span><button class="btn pri" id="pChk">檢查</button></div>
@@ -366,7 +438,6 @@ const I18N=new Map([
 ["打開工具箱的「抓取物件」,用磁鐵把待測物拖進或拖出容器。左上角可以切換待測物。",["Open “Grab” in the toolbox and use the magnet to drag the object into or out of the container. Switch objects at the top left.","Ouvrez « Saisir » dans la boîte à outils et utilisez l’aimant pour placer l’objet dans le récipient ou l’en sortir. Changez d’objet en haut à gauche."]],
 ["答案",["Answer","Réponse"]],
 ["檢查",["Check","Vérifier"]],
-["觀測紀錄",["Observation log","Journal des mesures"]],
 ["Mission:換一個浴缸",["Mission: a new bathtub","Mission : une nouvelle baignoire"]],
 ["在 Act 2 中已知阿基米德的體積為",["In Act 2 we found that the volume of Archimedes is","Dans l’acte 2, on a trouvé que le volume d’Archimède est"]],
 ["。在新浴缸(底面積 160 cm²)中,要讓水剛好淹過阿基米德(頭頂高 12 cm)。",[". In the new bathtub (base area 160 cm²), the water must just cover Archimedes (top of head 12 cm).",". Dans la nouvelle baignoire (aire de base 160 cm²), l’eau doit juste recouvrir Archimède (haut de la tête à 12 cm)."]],
@@ -393,6 +464,9 @@ const I18N=new Map([
 ["目標",["Goal","But"]],
 ["= 現況 + 所需的變化",["= Now + Change needed","= Situation actuelle + Changement nécessaire"]],
 ["回到原題",["Back to the problem","Retour au problème"]],
+["攻克!",["conquered!","conquis !"]],
+["全部關卡都攻克了!",["All stages conquered!","Toutes les étapes sont conquises !"]],
+["點這裡進入下一關",["Click here for the next stage","Cliquez ici pour l’étape suivante"]],
 ["看詳解",["See the solution","Voir la solution"]],
 ["(1) 目標:水位 6 cm。全部是水要 100 × 6 = 600 cm³,立方體占 6³ = 216 cm³,所以至少要 600 − 216 = 384 cm³。",["(1) Goal: water level 6 cm. All water would be 100 × 6 = 600 cm³; the cube takes 6³ = 216 cm³, so at least 600 − 216 = 384 cm³.","(1) But : niveau d’eau 6 cm. Tout en eau : 100 × 6 = 600 cm³ ; le cube occupe 6³ = 216 cm³, donc au moins 600 − 216 = 384 cm³."]],
 ["(2) 取出立方體,水量不變:384 ÷ 100 = 3.84 cm。",["(2) Take out the cube; the amount of water stays the same: 384 ÷ 100 = 3.84 cm.","(2) On retire le cube ; la quantité d’eau ne change pas : 384 ÷ 100 = 3.84 cm."]],
@@ -420,12 +494,50 @@ const I18N=new Map([
 ["Mission 5 阿基米德",["Mission 5 Archimedes","Mission 5 Archimède"]],
 ["Act 3 新浴缸",["Act 3 New bathtub","Acte 3 Nouvelle baignoire"]],
 ["上傳",["Upload","Envoyer"]],
+["通過前面的關卡才能打開",["Pass the earlier levels to open this","Réussissez les niveaux précédents pour l’ouvrir"]],
+["匯出作品",["Export my work","Exporter mon travail"]],
+["老師檢視",["Teacher view","Vue enseignant"]],
+["選擇學生用「匯出作品」交來的檔案(可一次選多個),查看手繪圖、數學作文與錄音。",["Choose the files students handed in with “Export my work” (you can pick several at once) to see their drawings, math writing and recordings.","Choisissez les fichiers rendus par les élèves avec « Exporter mon travail » (plusieurs à la fois possible) pour voir leurs dessins, rédactions mathématiques et enregistrements."]],
+["開啟學生檔案",["Open student files","Ouvrir les fichiers des élèves"]],
+["看這台裝置的作品",["See the work on this device","Voir le travail sur cet appareil"]],
+["請輸入你的座號與姓名",["Enter your class number and name","Entrez votre numéro et votre nom"]],
+["匯出時間",["Exported","Exporté le"]],
+["手繪圖",["Drawing","Dessin"]],
+["沒有上傳",["Nothing uploaded","Rien envoyé"]],
+["數學作文",["Math writing","Rédaction mathématique"]],
+["這些檔案讀不出來:",["These files couldn’t be read:","Impossible de lire ces fichiers :"]],
+["這台裝置",["This device","Cet appareil"]],
+["通關:畫出你想像的畫面並上傳",["To pass: draw what you imagine and upload it","Pour réussir : dessinez ce que vous imaginez et envoyez-le"]],
+["拍照/上傳照片",["Take / upload a photo","Prendre / envoyer une photo"]],
+["開啟繪圖板",["Open drawing board","Ouvrir la tablette de dessin"]],
+["已上傳的圖",["Uploaded picture","Image envoyée"]],
+["繪圖板",["Drawing board","Tablette de dessin"]],
+["繪圖區",["Drawing area","Zone de dessin"]],
+["藍色筆",["Blue pen","Stylo bleu"]],["黑色筆",["Black pen","Stylo noir"]],["紅色筆",["Red pen","Stylo rouge"]],["金色筆",["Gold pen","Stylo doré"]],
+["細筆",["Thin","Fin"]],["粗筆",["Thick","Épais"]],["橡皮擦",["Eraser","Gomme"]],["復原",["Undo","Annuler"]],["清除",["Clear","Effacer tout"]],["存檔",["Save","Enregistrer"]],["關閉",["Close","Fermer"]],
+["畫一點東西再上傳。",["Draw something before uploading.","Dessinez quelque chose avant d’envoyer."]],
+["圖片存不下來,請換一張小一點的。",["The picture is too big to save. Try a smaller one.","L’image est trop grande pour être enregistrée. Essayez-en une plus petite."]],
+["這個檔案不是圖片。",["This file is not a picture.","Ce fichier n’est pas une image."]],
+["已上傳圖片。",["Picture uploaded.","Image envoyée."]],
+["通關:大聲唸出口訣,錄音後上傳",["To pass: read the chant out loud, record it and upload","Pour réussir : lisez la formule à voix haute, enregistrez-la et envoyez-la"]],
+["● 開始錄音",["● Start recording","● Démarrer l’enregistrement"]],
+["■ 停止錄音",["■ Stop recording","■ Arrêter l’enregistrement"]],
+["聽到:",["Heard: ","Entendu : "]],
+["錄音中…(最長 30 秒)",["Recording… (up to 30 s)","Enregistrement… (30 s max)"]],
+["錄好了,聽聽看,沒問題就按「上傳」。",["Done. Listen to it, then press “Upload”.","C’est fait. Écoutez-le, puis appuyez sur « Envoyer »."]],
+["錄音太短了,再唸一次。",["The recording is too short. Read it again.","L’enregistrement est trop court. Relisez-le."]],
+["這個瀏覽器不支援錄音。",["This browser can’t record audio.","Ce navigateur ne peut pas enregistrer le son."]],
+["無法使用麥克風:請允許瀏覽器使用麥克風。",["Can’t use the microphone: please allow the browser to use it.","Impossible d’utiliser le micro : autorisez le navigateur à l’utiliser."]],
+["錄音存不下來,請錄短一點。",["The recording is too big to save. Record a shorter one.","L’enregistrement est trop grand pour être enregistré. Faites-en un plus court."]],
+["已上傳錄音。",["Recording uploaded.","Enregistrement envoyé."]],
+["Imagination 完成!再完成 Chanting 就攻克 Eureka!",["Imagination done! Finish Chanting to conquer Eureka!","Imagination réussie ! Terminez Chanting pour conquérir Eureka !"]],
+["Chanting 完成!再完成 Imagination 就攻克 Eureka!",["Chanting done! Finish Imagination to conquer Eureka!","Chanting réussi ! Terminez Imagination pour conquérir Eureka !"]],
 ["刪除",["Delete","Supprimer"]],
 ["阿基米德走進浴缸,加水淹過頭,喊出 Eureka",["Archimedes gets into the bathtub, the water covers his head, and he shouts Eureka","Archimède entre dans la baignoire, l’eau recouvre sa tête et il crie Eureka"]],
 ["圓柱形容器與道具",["Cylindrical container and objects","Récipient cylindrique et objets"]],
 ["原來的浴缸與新浴缸",["The old bathtub and the new bathtub","L’ancienne et la nouvelle baignoire"]],
-["Imagination 步驟圖",["Imagination steps","Étapes d’Imagination"]],
-["手繪圖:圓柱內下方為阿基米德液體,上方為水",["Sketch: liquid Archimedes at the bottom of the cylinder, water on top","Croquis : Archimède liquide au fond du cylindre, eau au-dessus"]],
+["Imagination 動畫:阿基米德像沙雕崩解成沙",["Imagination animation: Archimedes crumbles like a sand sculpture","Animation d’Imagination : Archimède s’effondre comme une sculpture de sable"]],
+["手繪圖:水淹過阿基米德的頭,高度 H;阿基米德崩解成沙,沙的高度 h",["Sketch: water covers Archimedes’ head at height H; Archimedes crumbles into sand of height h","Croquis : l’eau recouvre la tête d’Archimède à la hauteur H ; Archimède s’effondre en sable de hauteur h"]],
 ["計算機顯示",["Calculator display","Écran de la calculatrice"]],
 ["關閉三視圖",["Close 3 views","Fermer les 3 vues"]],
 ["立體模型,拖曳旋轉",["3D model, drag to rotate","Modèle 3D, glisser pour tourner"]],
@@ -506,10 +618,12 @@ const I18N=new Map([
 ["浴缸中原本有阿基米德,把水加到淹過阿基米德的頭,高度 H。想像阿基米德溶化為水,高度為 h,水位變化從 h 升高為 H。",["Archimedes is in the tub; add water up to just over his head, height H. Imagine he melts into a liquid of height h. The water fills the change from h up to H.","Archimède est dans la baignoire ; on ajoute de l’eau jusqu’au-dessus de sa tête, hauteur H. Imaginez qu’il fond en un liquide de hauteur h. L’eau comble le passage de h à H."]],
 ["阿基米德坐在浴缸中(底面積 160 cm²),浴缸還沒有水。",["Archimedes sits in the bathtub (base area 160 cm²). There is no water yet.","Archimède est assis dans la baignoire (aire de base 160 cm²). Il n’y a pas encore d’eau."]],
 ["把水加到剛好淹過阿基米德的頭,水位 H = 12 cm。",["Add water until it just covers his head: water level H = 12 cm.","Ajoutez de l’eau jusqu’à recouvrir juste sa tête : niveau H = 12 cm."]],
-["想像阿基米德融化成液體,沉到浴缸底。體積不變:400 ÷ 160 = 2.5 cm,總高度還是 12 cm。",["Imagine Archimedes melts into a liquid and sinks to the bottom. Same volume: 400 ÷ 160 = 2.5 cm, and the total height is still 12 cm.","Imaginez qu’Archimède fond et coule au fond. Même volume : 400 ÷ 160 = 2.5 cm, et la hauteur totale reste 12 cm."]],
-["畫成一張圖:固態阿基米德的頭頂高 H,融化成液體後的頂高 h,上面都是水。水量 = (固態頭頂 − 液態頭頂) × 底面積 = (H − h) × 底面積。",["Draw it: the top of solid Archimedes is at H, the top of liquid Archimedes is at h, and the rest is water. Water = (solid top − liquid top) × base area = (H − h) × base area.","Dessinez-le : le haut d’Archimède solide est à H, le haut d’Archimède liquide est à h, le reste est de l’eau. Eau = (haut solide − haut liquide) × aire de base = (H − h) × aire de base."]],
+["想像阿基米德是一座沙雕,崩解成沙子,沉到浴缸底。體積不變:400 ÷ 160 = 2.5 cm,總高度還是 12 cm。",["Imagine Archimedes is a sand sculpture that crumbles into sand and sinks to the bottom. Same volume: 400 ÷ 160 = 2.5 cm, and the total height is still 12 cm.","Imaginez qu’Archimède est une sculpture de sable qui s’effondre et coule au fond. Même volume : 400 ÷ 160 = 2.5 cm, et la hauteur totale reste 12 cm."]],
+["時光倒轉,沙子重新凝聚成阿基米德。",["Time runs backwards: the sand gathers back into Archimedes.","Le temps remonte : le sable se rassemble pour redevenir Archimède."]],
+["水慢慢退去,回到一開始的樣子。",["The water slowly drains away, back to the start.","L’eau se retire lentement, comme au début."]],
 ["水",["Water","Eau"]],
-["阿基米德(液體)",["Archimedes (liquid)","Archimède (liquide)"]],
+["水 = (H − h) · b",["Water = (H − h) · b","Eau = (H − h) · b"]],
+["沙 = h · b",["Sand = h · b","Sable = h · b"]],
 ["兩題都對!Eureka!",["Both correct! Eureka!","Les deux sont justes ! Eureka !"]],
 ["正確",["correct","correct"]],
 ["再想想:目標水位 6 cm,扣掉立方體",["think again: goal level 6 cm, subtract the cube","réfléchissez : niveau visé 6 cm, retirez le cube"]],
@@ -610,7 +724,7 @@ const TOOLS=[
 const isUn=k=>['grab','tape','calc','three','lens'].includes(k)||S.unlocked.includes(k);
 
 const s2=$('#s2'),sc2=s2.querySelector('.sc');
-function curMission(){return MS.find(m=>!S.done[m.id])}
+let vM=null;function curMission(){return(vM&&MS.find(m=>m.id===vM))||MS.find(m=>!S.done[m.id])}
 function renderStage(){
 const L=levelOf(S.V,S.A,O(S.inC));
 let s=floor(-40,90)+vessel({cx:10,A:S.A,Hc:S.Hc,L,obj:S.inC===S.dragK?null:S.inC,ticks:false,tap:{v:S.tapV,dr:S.drV},label:`底面積 ${S.A} cm²`});
@@ -626,7 +740,7 @@ if(S.inC===k){S.inC=null;const a=lvl();addLog(k,'out',b,a)}
 else{if(Math.max(...o.layers.map(l=>l[1]))>=S.A*.85){msg('容器太窄,放不進去。請把底面積調大。','warn');return}
 S.inC=k;const max=waterFor(S.Hc,S.A,o);let sp=false;if(S.V>max){S.V=max;sp=true}addLog(k,'in',b,lvl());if(sp)msg('水溢出來了!溢出的水不見了,水位停在容器口。','warn')}
 renderStage();renderProps()}
-function addLog(k,act,b,a){S.log.push({k,act,b,a});const li=document.createElement('li');li.textContent=`${act==='in'?'放入':'拿出'}${OBJ[k].name}:水位 ${f2(b)} → ${f2(a)} cm`+(S.V===0?'(容器內沒有水)':'');$('#log').prepend(li);if(S.V>0&&act)msg(li.textContent)}
+function addLog(k,act,b,a){S.log.push({k,act,b,a});const li=document.createElement('li');li.textContent=`${act==='in'?'放入':'拿出'}${OBJ[k].name}:水位 ${f2(b)} → ${f2(a)} cm`+(S.V===0?'(容器內沒有水)':'');if(S.V>0&&act)msg(li.textContent)}
 let raf=0,last=0;
 const rate=v=>150*(v/100)**2;
 function flowTick(t){if(!S.tapV&&!S.drV){raf=0;return}const dt=last?Math.min(.1,(t-last)/1000):0;last=t;const max=waterFor(S.Hc,S.A,O(S.inC));S.V=Math.min(max,Math.max(0,S.V+(rate(S.tapV)-rate(S.drV))*dt));
@@ -871,21 +985,27 @@ const up=()=>{d=null};hd.addEventListener('pointerup',up);hd.addEventListener('p
 $('#act2 .stage').appendChild($('#pThree'));
 const LZ={on:false};
 
-function renderProg(){const L=[['story','Story'],...MS.map(m=>[m.id,m.t]),['a3','Mission:換一個浴缸'],['eu','Eureka!']],ok=k=>k==='a3'?!!S.a3.q2:!!S.done[k],go=k=>k==='story'?'act1':k==='a3'?'act3':k==='eu'?'eureka':'act2',act=([...document.querySelectorAll('.act')].find(x=>!x.hidden)||{}).id,cur={act1:'story',act2:(curMission()||{id:'m5'}).id,act3:'a3',eureka:'eu'}[act];$('#prog').innerHTML=L.map(([k,t],i)=>(i?`<i class="${ok(k)?'on':''}"></i>`:'')+`<span class="dot${ok(k)?' on':''}${k===cur?' cur':''}" role="link" tabindex="0" data-go="${go(k)}"${k===cur?' aria-current="page"':''} data-tip="${esc(tr(t))}" aria-label="${esc(tr(t))}"></span>`).join('')}
+const PL=()=>[['story','Story'],...MS.map(m=>[m.id,m.t]),['a3','Mission:換一個浴缸'],['im','Eureka!'],['eu','回到原題']],pOk=k=>k==='a3'?!!S.a3.q2:!!S.done[k];let hintOn=false;
+const goOf=k=>({story:'act1',a3:'act3',im:'eureka',eu:'back'})[k]||'act2',firstOpen=()=>{const L=PL(),i=L.findIndex(([k])=>!pOk(k));return i<0?L.length-1:i},isOpen=k=>PL().findIndex(x=>x[0]===k)<=firstOpen();
+function renderProg(){const L=PL(),ok=pOk,nx=(L.find(([k])=>!ok(k))||[])[0],go=goOf,act=([...document.querySelectorAll('.act')].find(x=>!x.hidden)||{}).id,cur={act1:'story',act2:(curMission()||{id:'m5'}).id,act3:'a3',eureka:'im',back:'eu'}[act];$('#prog').innerHTML=L.map(([k,t],i)=>(i?`<i class="${ok(k)?'on':''}"></i>`:'')+`<span class="dot${ok(k)?' on':''}${k===cur?' cur':''}${k===nx?' next':''}${k===nx&&hintOn?' hint':''}${isOpen(k)?'':' lock'}" role="link" tabindex="0" data-k="${k}"${isOpen(k)?` data-go="${go(k)}"${go(k)==='act2'?` data-m="${k}"`:''}`:' aria-disabled="true"'}${k===cur?' aria-current="page"':''} data-tip="${esc(tr(t)+(isOpen(k)?'':' 🔒 '+tr('通過前面的關卡才能打開')))}" data-hint="${esc(tr('點這裡進入下一關'))}" aria-label="${esc(tr(t))}"></span>`).join('')}
+let cT=0;function conquer(k,delay){clearTimeout(cT);cT=setTimeout(()=>{vM=null;renderMission();show('act1');scrollTo(0,0);const L=PL(),t=(L.find(x=>x[0]===k)||[,k])[1],done=L.every(([q])=>pOk(q));hintOn=!done;renderProg();const c=$('#cele');c.hidden=false;c.textContent=done?tr('全部關卡都攻克了!'):tr(t)+' '+tr('攻克!');c.style.animation='none';c.offsetWidth;c.style.animation='';const d=$(`#prog .dot[data-k="${k}"]`);if(d&&!reduce)fireworks(d.getBoundingClientRect(),done?14:7)},delay)}
+function fireworks(r,n){const cv=$('#fw'),g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,P=[],col=['#ffd23f','#ff5d5d','#5dd3ff','#8dff6a','#ff9df0','#ffffff'];cv.hidden=false;
+const burst=(x,y)=>{const c=col[Math.random()*col.length|0];for(let i=0;i<80;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*4.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?'#fff':c})}};
+burst(r.left+r.width/2,r.top+r.height/2);for(let i=1;i<n;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4)),i*320);
+const t0=performance.now(),end=n*320+1800;const f=t=>{g.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;if(p.l>0){g.globalAlpha=p.l;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,2.2,0,7);g.fill()}}g.globalAlpha=1;if(t-t0<end)requestAnimationFrame(f);else{g.clearRect(0,0,W,H);cv.hidden=true}};requestAnimationFrame(f)}
 $('#prog').addEventListener('keydown',e=>{const d=e.target.closest('.dot');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}});
-function passStory(){if(!S.done.story){S.done.story=true;save();renderProg()}}
+function passStory(){if(!S.done.story){S.done.story=true;save();renderProg();conquer('story',800)}}
 function renderMission(){renderProg();
 const m=curMission();
-$('#mList').innerHTML=MS.map(x=>`<li class="${S.done[x.id]?'done':''}${x===m?' cur':''}">${esc(x.t)}</li>`).join('');
 if(!m){$('#mT').textContent='Act 2 完成!';$('#mX').innerHTML='阿基米德的體積 = <b>400 cm³</b>。帶著這個數字前往 Act 3。<br><button class="btn gold" data-go="act3" style="margin-top:8px">前往 Act 3 →</button>';$('#mRow').hidden=true;syncEdM();return}
 $('#mRow').hidden=false;$('#mT').textContent=m.t;$('#mX').textContent=m.x;syncEdM()}
-$('#mChk').addEventListener('click',()=>{const m=curMission();if(!m)return;const v=parseFloat($('#mAns').value),fb=$('#mFb');fb.className='fb no';$('#mDone').hidden=true;
+$('#mChk').addEventListener('click',()=>{const m=curMission();if(!m)return;const was=!!S.done[m.id];const v=parseFloat($('#mAns').value),fb=$('#mFb');fb.className='fb no';$('#mDone').hidden=true;
 if(isNaN(v)){fb.textContent='請輸入數字。';return}
 if(m.essay){const er=essayIssue(m.id);if(er){fb.textContent=er;return}}
 if(Math.abs(v-m.ans)<=(m.tol||.5)){S.done[m.id]=true;const dn=$('#mDone');dn.hidden=false;let t=`${m.t.split(':')[0]}:正確!${m.ans} cm³。`;fb.textContent='';$('#mAns').value='';
 for(const k of UNLOCK[m.id]||[]){if(!S.unlocked.includes(k))S.unlocked.push(k);S.newT.push(k)}
 if(UNLOCK[m.id])t+=' 解鎖:'+UNLOCK[m.id].map(k=>({editor:'數學作文編輯器',box:'長方體',arch:'阿基米德公仔'})[k]).join('、')+'!';dn.textContent=t;
-save();renderMission();renderTools();renderProps();renderStage();renderA3();return}
+save();renderMission();renderTools();renderProps();renderStage();renderA3();if(!was)conquer(m.id,2200);return}
 const A=S.A;fb.textContent=Math.abs(v*A-m.ans)<=(m.tol||1)?`這是水位的變化(cm)。別忘了乘上底面積 ${A} cm²。`:m.id==='m1'&&(v===6||v===36)?'這是邊長或面積。體積 = 長 × 寬 × 高。':'再試一次。'+(m.id==='m4'?'長方體的深度要從側視圖或俯視圖量。':'')}
 );
 
@@ -932,7 +1052,7 @@ $('#q2Chk').addEventListener('click',()=>{const v=parseFloat($('#q2').value),t=$
 if(isNaN(v)){fb.textContent='請在 (1) 填入答案。';return}
 if(t.length<8){fb.textContent='請在 (2) 按「數學文字編輯器」寫下你的理由或算式。';if(!ed3)toggleEd3();return}
 S.essays.unshift({m:'a3',t:`(1) ${v} cm³\n(2) ${t}`,at:stamp()});save();renderWall();
-if(Math.abs(v-1520)<=1){fb.className='fb ok';fb.textContent='正確!1520 cm³。';$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}S.a3.q2=1;save();renderA3();renderProg();pour(1520)}
+if(Math.abs(v-1520)<=1){fb.className='fb ok';fb.textContent='正確!1520 cm³。';$('#edT').value='';try{localStorage.removeItem(KEY+'-draft')}catch(e){}S.a3.q2=1;save();renderA3();renderProg();pour(1520);conquer('a3',3200)}
 else{fb.textContent='不正確。'+(v===1920?'1920 是浴缸裡「全部都是水」的量,還要扣掉阿基米德的體積。':v===800?'800 是原來浴缸要的水量。新浴缸底面積是 160 cm²。':'');$('#q2Next').hidden=false}});
 let pr=0;function pour(V){const tgt=levelOf(V,160,OBJ.arch),fb=$('#q2Fb');cancelAnimationFrame(pr);const t0=performance.now(),dur=reduce?1:2200;
 const step=t=>{const p=Math.min(1,(t-t0)/dur);a3L=Math.min(16,tgt*p);renderA3();if(p<1)pr=requestAnimationFrame(step);else if(!S.a3.q2||V!==1520){fb.className='fb '+(Math.abs(tgt-12)<.03?'ok':'no');fb.textContent=tgt>16?'水太多,溢出浴缸了!':Math.abs(tgt-12)<.03?`剛好淹到頭頂!(水位 ${f2(tgt)} cm)`:tgt<12?`還沒淹過頭,水位只有 ${f2(tgt)} cm。`:`水太多,水位 ${f2(tgt)} cm。`}};pr=requestAnimationFrame(step)}
@@ -947,30 +1067,136 @@ const n=Math.min(HINTS.length,Math.floor(hgEl/60));if(n>hgN){hgN=n;renderHints()
 function renderHints(){$('#hints').innerHTML=HINTS.map((h,i)=>i<hgN?`<li class="on"><b>提示 ${i+1}</b> ${esc(h)}</li>`:`<li><b>提示 ${i+1}</b> 剩 ${HINTS.length-i} 分鐘時出現</li>`).join('')}
 hgDraw(0);renderHints();
 
-const s4=$('#s4'),sc4=s4.querySelector('.sc'),s4h=$('#s4h');let iStep=1,iRaf=0;
-const CAPS=['阿基米德坐在浴缸中(底面積 160 cm²),浴缸還沒有水。','把水加到剛好淹過阿基米德的頭,水位 H = 12 cm。','想像阿基米德融化成液體,沉到浴缸底。體積不變:400 ÷ 160 = 2.5 cm,總高度還是 12 cm。','畫成一張圖:固態阿基米德的頭頂高 H,融化成液體後的頂高 h,上面都是水。水量 = (固態頭頂 − 液態頭頂) × 底面積 = (H − h) × 底面積。'];
-function dim(x,h0,h1,t){return `<line x1="${x}" y1="${-h0}" x2="${x}" y2="${-h1}" stroke="var(--ink)" stroke-width=".1"/><path d="M${x-.35} ${-h1+.6}L${x} ${-h1}L${x+.35} ${-h1+.6}M${x-.35} ${-h0-.6}L${x} ${-h0}L${x+.35} ${-h0-.6}" fill="none" stroke="var(--ink)" stroke-width=".1"/><text x="${x+.6}" y="${-(h0+h1)/2+.4}" class="lab">${t}</text>`}
-function iFrame(st,p){const r=Math.sqrt(160/Math.PI);let s=floor(-40,70);
-if(st===1)s+=vessel({cx:10,A:160,Hc:16,obj:'arch'});
-if(st===2)s+=vessel({cx:10,A:160,Hc:16,L:12*p,obj:'arch'})+(p===1?dim(10+r+1.2,0,12,'H = 12'):'');
-if(st===3)s+=vessel({cx:10,A:160,Hc:16,L:12,obj:'arch',objOp:1-p,melt:2.5*p})+dim(10+r+1.2,0,12,'H = 12')+(p===1?dim(10-r-2,0,2.5,'')+`<text x="${10-r-2.6}" y="-0.6" class="lab" text-anchor="end">h</text>`:'');
-sc4.innerHTML=s}
+const s4=$('#s4'),s4h=$('#s4h');let iStep=1,iRaf=0,hRaf=0;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+const ACX=10,AR=Math.sqrt(160/Math.PI),ARY=Math.max(.45,AR*.15),cl=x=>Math.max(0,Math.min(1,x));
+const inPoly=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const segD=(x,y,[ax,ay],[bx,by])=>{const dx=bx-ax,dy=by-ay,t=cl(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy));return Math.hypot(x-ax-t*dx,y-ay-t*dy)};
+const inArch=(x,y)=>(x>=-4&&x<=4&&y>=-4&&y<=0)||inPoly(x,y,[[-3.6,-3.9],[.9,-3.9],[1.3,-8.9],[-3.2,-9]])||(x>=-1.25&&x<=-.35&&y>=-9.6&&y<=-8.7)||Math.hypot(x+.8,y+10.5)<=1.5||segD(x,y,[.6,-8.5],[2,-6.2])<.43||segD(x,y,[2,-6.2],[3.4,-4.6])<.43||((x-3.9)/.9)**2+((y+.35)/.4)**2<=1;
+const GR=(()=>{seed=11;const N=900,src=[],tg=[];while(src.length<N){const x=-4+(rnd()+.5)*9,y=-12+(rnd()+.5)*12;if(inArch(x,y))src.push([ACX+x,y])}
+const rr=AR-.2;while(tg.length<N){const u=rnd()*2*rr,v=rnd()*2*rr;if(u*u+v*v>rr*rr)continue;const z=(rnd()+.5)*2.35+.08;tg.push([ACX+u,-z+v*ARY/AR,z])}src.sort((a,b)=>b[1]-a[1]);tg.sort((a,b)=>a[2]-b[2]);
+return src.map(([sx,sy],i)=>({sx,sy,tx:tg[i][0],ty:tg[i][1],d:.5*(-sy/12)+.12*(rnd()+.5),w:rnd()*1.2,c:`hsl(${38+rnd()*10} ${52+rnd()*20}% ${56+rnd()*20}%)`}))})();
+const gG=s4.querySelector('.gr');gG.innerHTML=GR.map(g=>`<circle r=".17" fill="${g.c}"/>`).join('');const gC=[...gG.children];
+function aFrame(t){const L=t<.8?0:t<4.3?12*(t-.8)/3.5:t<14?12:t<17?12*(1-(t-14)/3):0,fo=t<5?1:t<6?6-t:t<13?0:t<14?t-13:1,q=t<6?0:t<9?(t-6)/3:t<10?1:t<13?1-(t-10)/3:0,sl=cl((q-.75)/.25);
+s4.querySelector('.bk').innerHTML=floor(-40,70)+vessel({cx:ACX,A:160,Hc:16,ticks:false,obj:'arch',objOp:fo})+(sl?`<g opacity="${sl}">${liquid(ACX,AR,ARY,0,2.5,'sandl')}</g>`:'');
+gG.setAttribute('opacity',1-fo);if(fo<1)GR.forEach((g,i)=>{const u=cl((q-g.d)/.38),e=u*u*(3-2*u);gC[i].setAttribute('cx',(g.sx+(g.tx-g.sx)*e+Math.sin(u*Math.PI)*g.w).toFixed(3));gC[i].setAttribute('cy',(g.sy+(g.ty-g.sy)*u*u).toFixed(3))});
+s4.querySelector('.fr').innerHTML=L>0?liquid(ACX,AR,ARY,0,L,'water'):''}
 function wl(x1,y1,x2,y2){let d=`M${x1} ${y1}`;for(let i=1;i<=6;i++){const t=i/6;d+=`L${(x1+(x2-x1)*t+rnd()*.9).toFixed(2)} ${(y1+(y2-y1)*t+rnd()*.9).toFixed(2)}`}return d}
 function we(cx,cy,rx,ry,a0,a1){let d='';for(let i=0;i<=18;i++){const a=a0+(a1-a0)*i/18;d+=`${i?'L':'M'}${(cx+rx*Math.cos(a)+rnd()*.6).toFixed(2)} ${(cy+ry*Math.sin(a)+rnd()*.6).toFixed(2)}`}return d}
-function hand(){seed=7;const cx=50,rx=26,ry=6,yb=88,k=4.4,yw=yb-12*k,yg=yb-2.5*k,yt=yb-16*k,P='fill="none" stroke="var(--ink)" stroke-width=".7" stroke-linecap="round"',T='font-family="LXGW WenKai TC,serif" fill="var(--ink)"';let hatch='';for(let x=cx-rx+2;x<cx+rx;x+=3.2)hatch+=`<path d="${wl(x,yg+1,x-3,yb+3)}" stroke="var(--gold)" stroke-width=".8" fill="none"/>`;
-s4h.innerHTML=`<path d="M${cx-rx} ${yw}V${yb}A${rx} ${ry} 0 0 0 ${cx+rx} ${yb}V${yw}Z" fill="var(--water)" fill-opacity=".25"/><path d="M${cx-rx} ${yg}V${yb}A${rx} ${ry} 0 0 0 ${cx+rx} ${yb}V${yg}A${rx} ${ry} 0 0 1 ${cx-rx} ${yg}Z" fill="var(--gold)" fill-opacity=".35"/>${hatch}<path d="${we(cx,yt,rx,ry,0,Math.PI*2)}" ${P}/><path d="${wl(cx-rx,yt,cx-rx,yb)}" ${P}/><path d="${wl(cx+rx,yt,cx+rx,yb)}" ${P}/><path d="${we(cx,yb,rx,ry,0,Math.PI)}" ${P}/><path d="${we(cx,yb,rx,ry,Math.PI,Math.PI*2)}" ${P} stroke-dasharray="2 2"/><path d="${we(cx,yw,rx,ry,0,Math.PI*2)}" fill="none" stroke="var(--water)" stroke-width=".8"/><path d="${we(cx,yg,rx,ry,0,Math.PI)}" fill="none" stroke="var(--gold)" stroke-width=".8"/>
-<text x="${cx}" y="${(yw+yg)/2+2}" ${T} font-size="7" text-anchor="middle">水</text><text x="${cx}" y="${yb+.5}" ${T} font-size="5" text-anchor="middle">阿基米德(液體)</text>
-<path d="${wl(cx+rx+6,yb,cx+rx+6,yw)}" ${P}/><path d="M${cx+rx+4.5} ${yw+3}L${cx+rx+6} ${yw}L${cx+rx+7.5} ${yw+3}M${cx+rx+4.5} ${yb-3}L${cx+rx+6} ${yb}L${cx+rx+7.5} ${yb-3}" ${P}/><text x="${cx+rx+8.5}" y="${(yw+yb)/2+2}" ${T} font-size="6">H</text>
-<path d="${wl(cx-rx-5,yb,cx-rx-5,yg)}" ${P}/><text x="${cx-rx-7}" y="${yb-2.5}" ${T} font-size="5.5" text-anchor="end">h</text>
-<path d="${wl(cx-rx-5,yg,cx-rx-5,yw)}" ${P}/><path d="M${cx-rx-6.5} ${yw+3}L${cx-rx-5} ${yw}L${cx-rx-3.5} ${yw+3}" ${P}/><text x="${cx-rx-7}" y="${(yw+yg)/2+2}" ${T} font-size="5.5" text-anchor="end">H − h</text>`}
-function goStep(n,anim=true){iStep=n;cancelAnimationFrame(iRaf);$$('#steps .btn').forEach((b,i)=>b.classList.toggle('on',i+1===n));$('#capI').textContent=CAPS[n-1];
-const h=n===4;s4.toggleAttribute('hidden',h);s4h.toggleAttribute('hidden',!h);if(h){hand();return}
-if(!anim||reduce||n===1){iFrame(n,1);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1800);iFrame(n,p);if(p<1)iRaf=requestAnimationFrame(f)};iRaf=requestAnimationFrame(f)}
-$('#steps').innerHTML=[1,2,3,4].map(i=>`<button class="btn" data-s="${i}">Step ${i}</button>`).join('');
+function passIm(){if(!S.done.im){S.done.im=true;save();renderProg();conquer('im',2200)}}
+const lsSet=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch(e){return false}},lsGet=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}};
+function imDone(part,fb){S.done[part]=true;save();if(S.done.imI&&S.done.imC)passIm();else fb.textContent=(part==='imI'?'Imagination 完成!再完成 Chanting 就攻克 Eureka!':'Chanting 完成!再完成 Imagination 就攻克 Eureka!')}
+function showPic(d){const i=$('#imPic');if(d){i.src=d;i.hidden=false}}
+function upPic(src,fb){const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.75);
+if(!lsSet('-im',{d,at:stamp()})){fb.className='fb no';fb.textContent='圖片存不下來,請換一張小一點的。';return}showPic(d);fb.className='fb ok';fb.textContent='已上傳圖片。';imDone('imI',fb)};im.onerror=()=>{fb.className='fb no';fb.textContent='這個檔案不是圖片。'};im.src=src}
+$('#imFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>upPic(r.result,$('#imFb'));r.readAsDataURL(f)});
+showPic((lsGet('-im')||{}).d);
+const pad=$('#pad'),pc=$('#padC'),px=pc.getContext('2d');let pCol='#2547a8',pW=4,pHist=[],pInk=false,pDown=null;
+function padClear(){px.fillStyle='#fff';px.fillRect(0,0,pc.width,pc.height)}padClear();
+const pPt=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)*pc.width/r.width,(e.clientY-r.top)*pc.height/r.height]};
+pc.addEventListener('pointerdown',e=>{e.preventDefault();pc.setPointerCapture(e.pointerId);pHist.push(px.getImageData(0,0,pc.width,pc.height));if(pHist.length>30)pHist.shift();pDown=pPt(e);px.lineCap=px.lineJoin='round';px.strokeStyle=pW?pCol:'#fff';px.lineWidth=pW||40;px.beginPath();px.moveTo(...pDown);px.lineTo(pDown[0]+.01,pDown[1]);px.stroke();if(pW)pInk=true});
+pc.addEventListener('pointermove',e=>{if(!pDown)return;const q=pPt(e);px.beginPath();px.moveTo(...pDown);px.lineTo(...q);px.stroke();pDown=q});
+['pointerup','pointercancel'].forEach(t=>pc.addEventListener(t,()=>pDown=null));
+$('#padCol').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;pCol=b.dataset.c;$$('#padCol button').forEach(x=>x.classList.toggle('on',x===b));if(!pW){pW=4;$$('#pad [data-w]').forEach(x=>x.classList.toggle('on',x.dataset.w==='4'))}});
+$$('#pad [data-w]').forEach(b=>b.addEventListener('click',()=>{pW=+b.dataset.w;$$('#pad [data-w]').forEach(x=>x.classList.toggle('on',x===b))}));
+$('#padUndo').addEventListener('click',()=>{const h=pHist.pop();if(h)px.putImageData(h,0,0)});
+$('#padClr').addEventListener('click',()=>{pHist.push(px.getImageData(0,0,pc.width,pc.height));padClear();pInk=false});
+$('#padSave').addEventListener('click',()=>{const a=document.createElement('a');a.href=pc.toDataURL('image/png');a.download='imagination.png';a.click()});
+$('#padUp').addEventListener('click',()=>{const fb=$('#padFb');if(!pInk){fb.className='fb no';fb.textContent='畫一點東西再上傳。';return}fb.textContent='';pad.close();upPic(pc.toDataURL('image/png'),$('#imFb'))});
+$('#padX').addEventListener('click',()=>pad.close());
+$('#imDraw').addEventListener('click',()=>{$('#padFb').textContent='';pad.showModal()});
+let rec=null,recBlob=null,recSR=null,recTm=0,recT0=0;
+const recFb=(c,t)=>{$('#recFb').className='fb'+(c?' '+c:'');$('#recFb').textContent=t};
+function recShow(src){const a=$('#recA');a.src=src;a.hidden=false}
+async function recStart(){if(!navigator.mediaDevices||!window.MediaRecorder){recFb('no','這個瀏覽器不支援錄音。');return}
+let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){recFb('no','無法使用麥克風:請允許瀏覽器使用麥克風。');return}
+const ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(recTm);$('#recBtn').textContent='● 開始錄音';$('#recBtn').classList.remove('on');try{recSR&&recSR.stop()}catch(e){}
+if(performance.now()-recT0<1500){recFb('no','錄音太短了,再唸一次。');return}recBlob=new Blob(ch,{type:rec.mimeType});recShow(URL.createObjectURL(recBlob));$('#recUp').disabled=false;recFb('','錄好了,聽聽看,沒問題就按「上傳」。');rec=null};
+recBlob=null;$('#recUp').disabled=true;rec.start();recT0=performance.now();recTm=setTimeout(()=>rec&&rec.state==='recording'&&rec.stop(),30000);$('#recBtn').textContent='■ 停止錄音';$('#recBtn').classList.add('on');recFb('','錄音中…(最長 30 秒)');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('#recT').textContent='';$('#recH').hidden=true;if(SR){try{recSR=new SR();recSR.lang={zh:'zh-TW',en:'en-US',fr:'fr-FR'}[LANG];recSR.continuous=true;recSR.interimResults=true;recSR.onresult=e=>{$('#recT').textContent=[...e.results].map(r=>r[0].transcript).join(' ');$('#recH').hidden=false};recSR.start()}catch(e){recSR=null}}}
+$('#recBtn').addEventListener('click',()=>{if(rec&&rec.state==='recording')rec.stop();else recStart()});
+$('#recUp').addEventListener('click',()=>{if(!recBlob)return;const r=new FileReader();r.onload=()=>{if(!lsSet('-chant',{d:r.result,t:$('#recT').textContent,at:stamp()})){recFb('no','錄音存不下來,請錄短一點。');return}$('#recUp').disabled=true;recFb('ok','已上傳錄音。');imDone('imC',$('#recFb'))};r.readAsDataURL(recBlob)});
+{const c=lsGet('-chant');if(c&&c.d){recShow(c.d);if(c.t){$('#recT').textContent=c.t;$('#recH').hidden=false}}}
+const myWork=name=>({app:'archimedes',v:1,name,at:new Date().toISOString(),done:S.done,a3:S.a3,essays:S.essays,im:lsGet('-im'),chant:lsGet('-chant')});
+$('#expBtn').addEventListener('click',()=>{let n='';try{n=localStorage.getItem(KEY+'-name')||''}catch(e){}n=prompt(tr('請輸入你的座號與姓名'),n);if(n===null)return;n=n.trim()||'student';try{localStorage.setItem(KEY+'-name',n)}catch(e){}
+const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify(myWork(n))],{type:'application/json'}));a.download=`archimedes-${n.replace(/[\\/:*?"<>|\s]+/g,'_')}-${d.getMonth()+1}${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+const ESN={m2:'Mission 2',m3:'Mission 3',m5:'Mission 5',a3:'Mission:換一個浴缸'};
+function stuCard(w){const L=PL(),ok=k=>k==='a3'?!!(w.a3||{}).q2:!!(w.done||{})[k],img=w.im&&/^data:image\//.test(w.im.d)?w.im.d:'',au=w.chant&&/^data:audio\//.test(w.chant.d)?w.chant.d:'';
+return `<div class="stu"><h3 translate="no">${esc(w.name||'?')}</h3><p class="meta">${esc(tr('匯出時間'))}: ${esc(new Date(w.at).toLocaleString())}</p>
+<div class="done">${L.map(([k,t])=>`<span class="${ok(k)?'on':''}">${ok(k)?'✓ ':''}${esc(tr(t))}</span>`).join('')}</div>
+<div class="grid"><div><h4>Imagination</h4>${img?`<img src="${img}" alt="${esc(tr('手繪圖'))}"><p class="meta">${esc(w.im.at||'')}</p>`:`<p class="meta">${esc(tr('沒有上傳'))}</p>`}</div>
+<div><h4>Chanting</h4>${au?`<audio controls src="${au}"></audio>${w.chant.t?`<p class="meta">${esc(tr('聽到:'))} <span translate="no">${esc(w.chant.t)}</span></p>`:''}<p class="meta">${esc(w.chant.at||'')}</p>`:`<p class="meta">${esc(tr('沒有上傳'))}</p>`}</div>
+<div><h4>${esc(tr('數學作文'))}</h4>${(w.essays||[]).length?(w.essays||[]).map(e=>`<div class="essay"><b>${esc(tr(ESN[e.m]||e.m))}</b> · ${esc(e.at)}<pre translate="no">${esc(e.t)}</pre></div>`).join(''):`<p class="meta">${esc(tr('沒有上傳'))}</p>`}</div></div></div>`}
+$('#tFiles').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const ws=[],bad=[];for(const f of fs){try{const w=JSON.parse(await f.text());if(w.app!=='archimedes')throw 0;ws.push(w)}catch(_){bad.push(f.name)}}
+ws.sort((a,b)=>String(a.name).localeCompare(String(b.name),'zh-Hant',{numeric:true}));$('#tList').innerHTML=ws.map(stuCard).join('');$('#tFb').textContent=bad.length?tr('這些檔案讀不出來:')+' '+bad.join(', '):''});
+$('#tMine').addEventListener('click',()=>{let n='';try{n=localStorage.getItem(KEY+'-name')||''}catch(e){}$('#tFb').textContent='';$('#tList').innerHTML=stuCard(myWork(n||tr('這台裝置')))});
+function hand(anim){cancelAnimationFrame(hRaf);seed=7;const INK='#2547a8',P=`fill="none" stroke="${INK}" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round"`,TS=`fill="${INK}" style="font-family:var(--hand)"`;
+let tm=.3,n=0,body='';const hid=anim?' style="opacity:0"':'';
+const st=(d,dur)=>{body+=`<g data-k="s" data-t="${tm.toFixed(2)}" data-d="${dur}"${hid}><path d="${d}" pathLength="1" ${P} style="stroke-dasharray:1;stroke-dashoffset:${anim?1:0}"/></g>`;tm+=dur+.08};
+const fd=(inner,dur)=>{body+=`<g data-k="o" data-t="${tm.toFixed(2)}" data-d="${dur}"${hid}>${inner}</g>`;tm+=dur+.08};
+const tx=(x,y,size,t,dur)=>{n++;body+=`<g data-k="c" data-t="${tm.toFixed(2)}" data-d="${dur}"><clipPath id="hc${n}"><rect x="${x-1}" y="${y-size*1.2}" width="${anim?0:300}" height="${size*1.6}"/></clipPath><text x="${x}" y="${y}" font-size="${size}" ${TS} clip-path="url(#hc${n})">${t}</text></g>`;tm+=dur+.08};
+const dimT=(x,y0,y1)=>{st(`M${x-3} ${y0}H${x+3}`,.2);st(`M${x-3} ${y1}H${x+3}`,.2);st(wl(x,y0,x,y1),.45);st(`M${x-1.6} ${y1+3}L${x} ${y1}L${x+1.6} ${y1+3}M${x-1.6} ${y0-3}L${x} ${y0}L${x+1.6} ${y0-3}`,.3)};
+const cx=112,rx=24,ry=5.5,yt=14,yb=74,k=3.75,yH=yb-12*k,yh=yb-2.5*k,c2=38,r2=24;
+st(we(c2,yt,r2,ry,0,Math.PI*2),.6);st(wl(c2-r2,yt,c2-r2,yb),.35);st(wl(c2+r2,yt,c2+r2,yb),.35);st(we(c2,yb,r2,ry,0,Math.PI),.45);fd(`<path d="${we(c2,yb,r2,ry,Math.PI,Math.PI*2)}" ${P} stroke-dasharray="2 2"/>`,.3);
+const B=[[-3.8,0],[-3.7,2.6],[-3.2,3.6],[-2.8,4],[-2.9,7],[-2.6,8.6],[-1.8,9.2],[-2.1,10.4],[-1.4,11.5],[-.4,11.8],[.6,11.3],[.7,10],[.2,9.3],[1.2,8.8],[2.4,6.6],[3.3,4.8],[3.9,3.8],[4.2,2],[4.3,0]].map(([x,y])=>[c2+x*k+rnd()*.5,yb-y*k+rnd()*.5]);
+let bd=`M${B[0][0].toFixed(2)} ${B[0][1].toFixed(2)}`;for(let i=1;i<B.length-1;i++)bd+=`Q${B[i][0].toFixed(2)} ${B[i][1].toFixed(2)} ${((B[i][0]+B[i+1][0])/2).toFixed(2)} ${((B[i][1]+B[i+1][1])/2).toFixed(2)}`;bd+=`L${B.at(-1)[0].toFixed(2)} ${B.at(-1)[1].toFixed(2)}`;
+st(bd,1.1);st(we(c2,yH,r2*.97,ry,0,Math.PI*2),.6);
+st(we(cx,yt,rx,ry,0,Math.PI*2),.7);st(wl(cx-rx,yt,cx-rx,yb),.4);st(wl(cx+rx,yt,cx+rx,yb),.4);st(we(cx,yb,rx,ry,0,Math.PI),.5);fd(`<path d="${we(cx,yb,rx,ry,Math.PI,Math.PI*2)}" ${P} stroke-dasharray="2 2"/>`,.3);
+st(we(cx,yH,rx*.97,ry,0,Math.PI*2),.6);st(we(cx,yh,rx*.97,ry,0,Math.PI*2),.6);tx(cx-2,yb+ry+5.5,8,'b',.3);
+dimT(cx-rx-7,yb,yh);tx(cx-rx-17,(yb+yh)/2+3,9,'h',.3);dimT(cx+rx+7,yb,yH);tx(cx+rx+10,(yb+yH)/2+3,9,'H',.3);
+tx(18,98,8,'水 = (H − h) · b',.9);tx(18,109,8,'沙 = h · b',.7);
+let hatch='';for(let x=cx-rx+2;x<cx+rx;x+=3.2)hatch+=`<path d="${wl(x,yh+1,x-3,yb+3)}" stroke="var(--gold)" stroke-width=".7" fill="none"/>`;
+const fills=`<g data-k="o" data-t="${tm.toFixed(2)}" data-d=".8"${hid}><path d="M${cx-rx} ${yH}V${yh}A${rx} ${ry} 0 0 0 ${cx+rx} ${yh}V${yH}Z" fill="var(--water)" fill-opacity=".2"/><ellipse cx="${cx}" cy="${yH}" rx="${rx}" ry="${ry}" fill="var(--water)" fill-opacity=".12"/><path d="M${cx-rx} ${yh}V${yb}A${rx} ${ry} 0 0 0 ${cx+rx} ${yb}V${yh}A${rx} ${ry} 0 0 1 ${cx-rx} ${yh}Z" fill="var(--gold)" fill-opacity=".3"/>${hatch}<path d="M${c2-r2} ${yH}V${yb}A${r2} ${ry} 0 0 0 ${c2+r2} ${yb}V${yH}Z" fill="var(--water)" fill-opacity=".2"/><path d="${bd}Z" fill="var(--gold)" fill-opacity=".3"/></g>`;
+s4h.innerHTML=`<rect y="-14" width="160" height="126" fill="#fbfaf4"/>${fills}${body}`;
+const items=[...s4h.querySelectorAll('[data-k]')];
+const setP=(e,p)=>{const kd=e.dataset.k;if(kd==='s'){e.style.opacity=p>0?1:0;e.firstChild.style.strokeDashoffset=1-p}else if(kd==='o')e.style.opacity=p;else{e.querySelector('rect').setAttribute('width',p<1?p*(e.querySelector('text').getBBox().width+3):300)}};
+if(!anim)return;if(reduce){items.forEach(e=>setP(e,1));return}
+const t0=performance.now();const f=t=>{const s=(t-t0)/1000;let done=true;items.forEach(e=>{const p=cl((s-e.dataset.t)/e.dataset.d);if(p<1)done=false;setP(e,p)});if(!done)hRaf=requestAnimationFrame(f)};hRaf=requestAnimationFrame(f)}
+function goStep(n,anim=true){iStep=n;cancelAnimationFrame(iRaf);cancelAnimationFrame(hRaf);$$('#steps .btn').forEach(b=>b.classList.toggle('on',+b.dataset.s===n));
+const h=n===4;s4.toggleAttribute('hidden',h);s4h.toggleAttribute('hidden',!h);if(h){hand(anim);return}
+if(!anim){aFrame(0);return}if(reduce){aFrame(9.5);return}const t0=performance.now();const f=t=>{const s=(t-t0)/1000;aFrame(s);if(s<17.5)iRaf=requestAnimationFrame(f)};iRaf=requestAnimationFrame(f)}
+$('#steps').innerHTML=[[1,'Animation'],[4,'Image']].map(([i,t])=>`<button class="btn" data-s="${i}">${t}</button>`).join('');
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)goStep(+b.dataset.s)});
-$('#sp').innerHTML=floor(-2,32)+vessel({cx:8,A:100,Hc:14,L:6,obj:'cube',label:'Base area 100 cm²'})+objSvg('cube',22)+`<text x="22" y="2.6" class="lab" text-anchor="middle">6 cm</text>`;
-$('#pChk').addEventListener('click',()=>{const a=parseFloat($('#p1').value),b=parseFloat($('#p2').value),fb=$('#pFb');const ok1=Math.abs(a-384)<.5,ok2=Math.abs(b-3.84)<.005;fb.className='fb '+(ok1&&ok2?'ok':'no');if(ok1&&ok2&&!S.done.eu){S.done.eu=true;save();renderProg()}fb.textContent=ok1&&ok2?'兩題都對!Eureka!':`(1) ${ok1?'正確':'再想想:目標水位 6 cm,扣掉立方體'};(2) ${ok2?'正確':'再想想:水量不變,除以底面積'}`});
+const GL={G:[6.8,['M6 -7.5C5 -9.2 1.5 -9.4 .6 -6C-.3 -2.5 1.5 0 3.6 0C5.4 0 6.3 -1.4 6.3 -3.6L3.8 -3.6']],
+o:[4.6,['M2.4 -5C.6 -5 0 -3.4 0 -2.4C0 -.8 1 0 2.2 0C3.6 0 4.4 -1.2 4.4 -2.6C4.4 -4 3.6 -5 2.4 -5']],
+a:[5.2,['M4.2 -3.6C3.8 -4.8 2.8 -5.1 2 -5C.6 -4.8 0 -3.4 0 -2.2C0 -.7 .9 0 1.9 0C3 0 3.9 -1 4.2 -2.4','M4.3 -5L4.3 -1C4.3 -.3 4.6 0 5 0']],
+d:[5.2,['M4.2 -3.6C3.8 -4.8 2.8 -5.1 2 -5C.6 -4.8 0 -3.4 0 -2.2C0 -.7 .9 0 1.9 0C3 0 3.9 -1 4.2 -2.4','M4.3 -9.2L4.3 -1C4.3 -.3 4.6 0 5 0']],
+l:[2,['M.6 -9.2L.6 -1C.6 -.3 1 0 1.6 0']],
+'=':[5,['M.5 -3.6H4.5','M.5 -1.6H4.5']],
+'+':[5,['M2.5 -4.8V-.4','M.3 -2.6H4.7']],
+N:[6.6,['M.5 0V-9L6 0V-9']],
+w:[6.8,['M0 -5L1.6 0L3.3 -4L5 0L6.6 -5']],
+C:[6.4,['M6 -7.4C5 -9.2 1.6 -9.4 .6 -6C-.3 -2.6 1.4 0 3.4 0C4.8 0 5.7 -.8 6.2 -1.8']],
+h:[4.8,['M.5 -9.2V0','M.5 -3C1 -4.6 2.2 -5 3 -5C3.9 -5 4.4 -4.3 4.4 -3.2V0']],
+n:[4.8,['M.5 -5V0','M.5 -3C1 -4.6 2.2 -5 3 -5C3.9 -5 4.4 -4.3 4.4 -3.2V0']],
+m:[7.4,['M.5 -5V0','M.5 -3C.9 -4.5 1.8 -5 2.5 -5C3.3 -5 3.8 -4.4 3.8 -3.3V0','M3.8 -3.3C4.2 -4.5 5 -5 5.8 -5C6.6 -5 7.1 -4.4 7.1 -3.3V0']],
+g:[5,['M4.2 -3.8C3.8 -4.8 2.9 -5.1 2.1 -5C.7 -4.8 0 -3.6 0 -2.5C0 -1.1 .9 -.4 2 -.4C3.1 -.4 3.9 -1.3 4.2 -2.6','M4.3 -5V1.6C4.3 3.2 3.2 3.8 2.1 3.8C1.1 3.8 .4 3.3 .1 2.6']],
+e:[4.6,['M.3 -2.5H4.3C4.3 -4 3.4 -5 2.3 -5C1 -5 0 -3.8 0 -2.4C0 -.9 1 0 2.4 0C3.3 0 4 -.4 4.4 -1.1']],
+'é':[4.6,['M.3 -2.5H4.3C4.3 -4 3.4 -5 2.3 -5C1 -5 0 -3.8 0 -2.4C0 -.9 1 0 2.4 0C3.3 0 4 -.4 4.4 -1.1','M1.9 -6L3.2 -7.6']],
+c:[4.4,['M4.2 -4C3.8 -4.7 3.1 -5 2.4 -5C1 -5 0 -3.8 0 -2.4C0 -.9 1 0 2.4 0C3.3 0 4 -.4 4.4 -1.1']],
+B:[6,['M.6 0V-9','M.6 -9H3C4.5 -9 5.2 -8.2 5.2 -7C5.2 -5.6 4.2 -4.8 3 -4.8H.6','M3 -4.8C4.8 -4.8 5.8 -3.8 5.8 -2.4C5.8 -.9 4.7 0 3.2 0H.6']],
+S:[5.8,['M5.2 -7.8C4.6 -8.8 3.6 -9.2 2.8 -9.2C1.4 -9.2 .5 -8.4 .5 -7.2C.5 -4.6 5.6 -5 5.6 -2.3C5.6 -.8 4.4 0 3 0C1.8 0 .8 -.5 .3 -1.5']],
+u:[5,['M.4 -5V-1.8C.4 -.6 1.1 0 2.1 0C3.2 0 4 -.8 4.3 -2','M4.4 -5V-.9C4.4 -.3 4.7 0 5.1 0']],
+t:[3.4,['M1.3 -8V-1C1.3 -.3 1.8 0 2.5 0C2.9 0 3.2 -.1 3.4 -.3','M0 -5H3.2']],
+i:[1.8,['M.8 -5V-.8C.8 -.3 1.1 0 1.6 0','M.8 -7.3L.85 -7.1']],
+s:[4.1,['M3.8 -4.2C3.4 -4.8 2.8 -5 2.1 -5C1.1 -5 .4 -4.5 .4 -3.7C.4 -2.2 3.9 -2.7 3.9 -1.2C3.9 -.4 3.1 0 2.1 0C1.3 0 .6 -.3 .2 -.9']],
+r:[3.6,['M.5 -5V0','M.5 -2.8C1 -4.4 2 -5 3.4 -4.9']]};
+const HZ={},hz=c=>HZ[c]||(HZ[c]=fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(c)}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete HZ[c];throw e}));
+let mT=0,mRaf=0,mGen=0;
+async function writeMantra(){clearTimeout(mT);cancelAnimationFrame(mRaf);const m=$('#mantra'),gen=++mGen;if($('#eureka').hidden)return;
+const txt=tr('目標')+' '+tr('= 現況 + 所需的變化');let H;
+try{H=Object.fromEntries(await Promise.all([...new Set([...txt].filter(c=>CJK.test(c)))].map(c=>hz(c).then(d=>[c,d]))))}catch(e){if(gen===mGen)m.textContent=txt;return}
+if(gen!==mGen)return;const K=10.4/1024,SW='stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"';let n=0;
+const line=s=>{let x=0,out='';for(const c of s){if(c===' '){x+=3.2;continue}const d=H[c];if(d){out+=`<g transform="translate(${x.toFixed(2)} -9.4) scale(${K}) scale(1 -1) translate(0 -900)">`+d.strokes.map((st,i)=>{n++;return `<clipPath id="mz${gen}_${n}"><path d="${st}"/></clipPath><path class="mk" data-k="${K}" data-p="${i?.05:.175}" clip-path="url(#mz${gen}_${n})" d="M${d.medians[i].map(p=>p.join(' ')).join('L')}" stroke-width="150" ${SW}/>`}).join('')+'</g>';x+=11.2}else{const g=GL[c]||[4,[]];out+=`<g transform="translate(${x.toFixed(2)} 0) skewX(-8)">`+g[1].map((p,i)=>`<path class="mk" data-k="1" data-p="${i?.06:.15}" d="${p}" stroke-width="1.1" ${SW}/>`).join('')+'</g>';x+=g[0]+.9}}return[out,x]};
+const W=m.clientWidth;let L=[line(txt)];if(W/L[0][1]<2.6&&txt.includes(' + ')){const i=txt.indexOf(' + ');L=[line(txt.slice(0,i+2)),line(txt.slice(i+3))]}
+const mw=Math.max(...L.map(l=>l[1])),sc=Math.min(4.3,W/(mw+1));
+m.innerHTML=`<svg viewBox="-.5 -10.5 ${(mw+1).toFixed(2)} ${L.length*15}" width="${((mw+1)*sc).toFixed(1)}" height="${(L.length*15*sc).toFixed(1)}" aria-label="${esc(txt)}" role="img">${L.map((l,i)=>`<g transform="translate(0 ${i*15})">${l[0]}</g>`).join('')}</svg>`;
+const ps=[...m.querySelectorAll('.mk')];let t=0;const tl=ps.map(p=>{const a=t+ +p.dataset.p,d=Math.max(.06,p.getTotalLength()*p.dataset.k/(p.dataset.k==1?28:48));t=a+d;return[p,a,d]});
+if(reduce){ps.forEach(p=>{p.style.opacity=1;p.style.strokeDashoffset=0});return}
+const t0=performance.now(),f=now=>{if(gen!==mGen)return;const s=(now-t0)/1000;for(const[p,a,d]of tl){p.style.opacity=s>a?1:0;p.style.strokeDashoffset=1-cl((s-a)/d)}if(s<t)mRaf=requestAnimationFrame(f);else if(!$('#eureka').hidden)mT=setTimeout(writeMantra,2500)};mRaf=requestAnimationFrame(f)}
+$('#sp').innerHTML=floor(-2,32)+vessel({cx:8,A:100,Hc:14,L:6,obj:'cube',ticks:false,label:'Base area 100 cm²'})+objSvg('cube',22)+`<text x="22" y="2.6" class="lab" text-anchor="middle">6 cm</text>`;
+$('#pChk').addEventListener('click',()=>{const a=parseFloat($('#p1').value),b=parseFloat($('#p2').value),fb=$('#pFb');const ok1=Math.abs(a-384)<.5,ok2=Math.abs(b-3.84)<.005;fb.className='fb '+(ok1&&ok2?'ok':'no');if(ok1&&ok2&&!S.done.eu){S.done.eu=true;save();renderProg();conquer('eu',1800)}fb.textContent=ok1&&ok2?'兩題都對!Eureka!':`(1) ${ok1?'正確':'再想想:目標水位 6 cm,扣掉立方體'};(2) ${ok2?'正確':'再想想:水量不變,除以底面積'}`});
 
 const s1=$('#s1');let a1Raf=0;
 const BG1=`<rect width="160" height="50" fill="var(--wall)"/><rect y="6" width="160" height="4" fill="url(#key)"/>${[6,144].map(x=>`<rect x="${x}" y="12" width="10" height="38" fill="var(--marble)" stroke="var(--marble2)" stroke-width=".4"/><rect x="${x-1.5}" y="10" width="13" height="3" fill="var(--marble2)"/>${[2.5,5,7.5].map(d=>`<line x1="${x+d}" y1="14" x2="${x+d}" y2="49" stroke="var(--marble2)" stroke-width=".3"/>`).join('')}`).join('')}<rect y="50" width="160" height="42" fill="var(--marble)"/><rect x="60" y="50" width="74" height="38" fill="var(--wall)" opacity=".7"/><path d="M60 62H68V88H60ZM68 75H76V88H68Z" fill="var(--marble2)"/>`;
@@ -989,11 +1215,12 @@ $('#play1').addEventListener('click',()=>{$('#play1').textContent='再播一次'
 a1(0);$('#cap1').textContent='按「播放」看故事。';
 
 const host={act2:'#panelHost2',act3:'#panelHost3'};
-function show(act){if(!['act1','act2','act3','eureka'].includes(act))act='act1';
+function show(act){if(!['act1','act2','act3','eureka','back','teacher'].includes(act))act='act1';
+const ak={act1:'story',act2:(curMission()||{id:'m5'}).id,act3:'a3',eureka:'im',back:'eu'}[act];if(ak&&!isOpen(ak)){vM=null;renderMission();act=goOf(PL()[firstOpen()][0])}
 $$('.act').forEach(s=>s.hidden=s.id!==act);renderProg();
 if(host[act]){$(host[act]).appendChild($('#panels'));$('#pThree').hidden=act==='act3'||!TV.on;if(act==='act2'&&TV.on&&V3)V3.wake()}
-if(act==='act3'){renderA3();hgStart()}if(act==='eureka')goStep(iStep,false);syncEdM();renderTools();if(location.hash!=='#'+act)history.replaceState(null,'','#'+act)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='act2'&&b.closest('#act1'))passStory();show(b.dataset.go);scrollTo(0,0)}});
+if(act==='act3'){renderA3();hgStart()}if(act==='eureka'){goStep(iStep,false);writeMantra()}syncEdM();renderTools();if(location.hash!=='#'+act)history.replaceState(null,'','#'+act)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){clearTimeout(cT);hintOn=false;$('#cele').hidden=true;if(b.dataset.m&&b.dataset.m!==vM){vM=b.dataset.m;$('#mDone').hidden=true;$('#mFb').textContent='';renderMission()}show(b.dataset.go);scrollTo(0,0)}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let rs=0;$('#reset').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='再按一次確認重設';setTimeout(()=>{rs=0;e.target.textContent='重設全部進度'},3000);return}try{localStorage.removeItem(KEY)}catch(_){}location.hash='';location.reload()});
 
